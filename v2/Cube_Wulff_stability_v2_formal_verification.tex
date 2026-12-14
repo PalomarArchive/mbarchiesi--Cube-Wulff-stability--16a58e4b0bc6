@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Formal verification of the cube Wulff stability results (second version)},
+  pdfauthor={Marco Barchiesi},pdfsubject={Supplementary material}}
+\urlstyle{tt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\topic}[1]{\par\addvspace{.6\baselineskip}\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\parindent}{1em}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Formal verification\par}
+  \vspace{.5em}
+  {\large Supplement to \emph{Quantitative stability of the cube Wulff inequality\\
+    with optimal dimensional dependence} (second version)\par}
+  \vspace{.7em}
+  M.~Barchiesi
+\end{center}
+
+\noindent Lean~4 proves Theorem~1, Propositions~1 and~2, and Lemmas~1--5
+using the distributional cube perimeter. Theorem~2 assumes the Barchiesi--Julin
+parallel-set inequality for the cube. The stability bound in Theorem~3 assumes
+the Figalli--Maggi--Pratelli inequality in factor dimension $d\ge2$.
+Lean proves the input for $d=1$.
+
+For Lemma~6, Lean proves the slicing, deficit and entropy statements for
+bounded Borel representatives. It proves Lemma~7 for Borel sets under the
+same factor inequality, and the normalized-indicator case of Lemma~8 used in
+Theorem~3. The pointwise converse in Remark~4 assumes the classical outer
+Minkowski-content identity. Remark~5 follows from Theorem~2. Of Remarks~1--3,
+6 and~7, the formalization covers the dilation law for the perimeter in
+Remark~6 and the comparison of constants in Remark~7.
+Numbering refers to the manuscript dated 26~November~2026.
+
+\topic{Perimeter and asymmetry}
+Write $Q_n=(-1/2,1/2)^n$ and let $|\cdot|$ denote Lebesgue measure.
+For $E\subset\R^n$ measurable in the Lebesgue completion, Lean uses the
+distributional perimeter in (2),
+\[
+  P_n(E)=\frac12\sum_{i=1}^n |D_i\chi_E|(\R^n),\qquad
+  |D_i\chi_E|(\R^n)=
+    \sup_{\substack{\varphi\in C_c^1(\R^n)\\|\varphi|\le1}}
+    \left|\int_E\partial_i\varphi\,dx\right|.
+\]
+For $|E|=1$ the asymmetry is
+$\alpha_n(E)=\inf_{x\in\R^n}|E\mathbin{\triangle}(x+Q_n)|$.
+
+\topic{Theorem 1 and Proposition 1}
+For every $n\ge2$ and every set $E$ of unit volume and finite perimeter, with
+$D=P_n(E)-n$,
+\[
+  D\ \ge\ \frac{\alpha_n(E)^2}{4n},\qquad
+  \alpha_n(E)^2\le\big(2(n+1)+4\beta\,(n-1)\big)\,D,\qquad
+  \alpha_n(E)\le\sqrt{2nD}+2nD .
+\]
+Here $\beta$ is any constant with $(1-e^{-t})^2\le\beta t$ for all $t>0$.
+Lean proves that the supremum $b$ in (5) is attained, is the least such
+$\beta$, and satisfies $0.4072<b\le12/25$. Both inequalities in (6) hold with
+this $b$. The paper separately identifies the critical point and gives the
+decimal expansions. Lean also proves the equivalent form (9) of (8).
+The declaration \path{CubeWulffV2.theoremOne} also proves that any admissible
+coefficient in place of $1/(4n)$ is at most $n/(8\lfloor n^2/4\rfloor)$.
+For the volume-preserving boxes in the paper, the ratio
+$\alpha_n(E)^2/(P_n(E)-n)$ tends to $2n$ in even dimensions and to
+$2(n^2-1)/n$ in odd dimensions. The scale-invariant form (7) holds at every
+positive finite volume. At unit volume, $P_n(E)=n$ holds precisely when $E$
+agrees almost everywhere with a translate of $Q_n$.
+
+\topic{Entropy on a grid}
+A finite union of boxes is represented, up to a null set, as a union of cells
+of a finite rectangular grid, and its distributional perimeter equals half the
+total area of the exposed faces. The intervals $C_i(x)$ are the maximal runs
+of occupied cells along the grid lines, and the quantities $M_i$, $S$, $H$,
+$T$ and $w$ of Section~2 are finite sums over cells; Lean proves (15) in the
+form that the exposed faces orthogonal to $e_i$ are the run starts and the run
+ends, each family of total area $M_i$. For Lemma~1 it proves
+\[
+  0\le H\le S\le P_n(E)-n,\qquad 0\le T\le(n-1)\,H .
+\]
+The inequalities $H\ge0$ and $T\le(n-1)H$ are obtained from the chain of
+marginals of the paper; at each step Lean applies $\log x\le x-1$ after a
+reindexing along runs, where the paper uses Jensen's inequality for
+$-s\log s$. Lemma~2, $w^2\le\frac n2(P_n(E)-n-H)$, rests on Pinsker's
+inequality, which is proved in the development for finite weighted sums.
+Lemma~3 is proved as the existence of one choice of runs, one in each
+direction, for which the unit cube $Q$ centred in the corresponding box
+satisfies $|E\cap Q|\ge e^{-S-T}-e^{-S}w$; with (14) this is (29).
+Proposition~2 follows, with (33) for every admissible $\beta$ and (34).
+
+For Lemma~4, thresholding cell averages gives finite unions of open cubes
+$E_k$ with $|E_k\mathbin{\triangle}E|\to0$ and $P_n(E_k)\to P_n(E)$
+for every set of finite volume and finite perimeter in $\R^n$, $n\ge1$.
+If $|E|=1$, the approximants can have volume exactly one for every $k$.
+This part is carried over from the formalization of the first version.
+
+\topic{Theorem 2}
+For every $n\ge2$, every measurable $E$ of unit volume and every $0<t<1$,
+the formal conclusion (10) and its volume corollary (11) read
+\begin{align*}
+  |(1-t)E+tQ_n|^{1/n}
+   &\ge 1+\frac{t(1-t)}{64\,n^2}\,\alpha_n(E)^2,\\
+  |E+rQ_n|
+   &\ge (1+r)^n+\frac{r(1+r)^{n-2}}{64\,n}\,\alpha_n(E)^2
+   \qquad (r>0).
+\end{align*}
+Both sums use the given representative of $E$ and may have infinite volume.
+For each fixed $t$ and even $n$, the excess $|(1-t)R_\varepsilon+tQ_n|^{1/n}-1$
+for the boxes in the paper, divided by $t(1-t)\alpha_n(R_\varepsilon)^2$,
+tends to $1/(2n^2)$ as $\varepsilon\downarrow0$. This proves sharpness of
+the dimensional order and the quadratic power independently of coarea.
+
+The declaration \path{CubeWulffV2.theoremTwo_of_coarea} takes as its sole
+geometric hypothesis Lemma~3 of Barchiesi and Julin~\cite{BJ} applied to the
+cube in each dimension $n\ge2$. For every measurable $F$ of finite volume and every $r>0$ with
+$|F+rQ_n|<\infty$,
+\[
+  |F|+\int_0^r P_n(F+\rho Q_n)\,d\rho\ \le\ |F+rQ_n|.
+\]
+The integrand may take the value $+\infty$. Write $E_\rho=E+\rho Q_n$ and
+$a_\rho=|E_\rho|^{1/n}$. Coarea on intermediate parallel sets gives
+$P_n(E_\rho)\le n a_\rho^{n-1}a'_\rho$ almost everywhere on intervals of
+finite expansion volume. Together with (7) this gives (43), obtained in the
+paper by a Jacobian expansion. For Lemma~5, Lean proves the union estimate
+using the qualitative Brunn--Minkowski inequality. Its Pr\'ekopa--Leindler
+proof is adapted from S.~Armstrong, T.~Kuusi and A.~Loher.
+
+Under the same coarea hypothesis, the proof transfers any admissible
+coefficient $\kappa$ in (7) to $\kappa/16$ in (10). The converse in Remark~4
+for an individual bounded Lipschitz open set $E$ uses the classical
+outer Minkowski-content identity
+\[
+  P_n(E)=\lim_{r\downarrow0}\frac{|E+r\overline{Q_n}|-|E|}{r}
+\]
+as an explicit hypothesis. The anisotropic identity follows from the
+classical Euclidean one by Chambolle, Lisini and Lussardi~\cite[Theorem~3.4
+and Remark~3.6]{CLL}. Lean proves the passage to the open cube and the
+limiting perimeter inequality. Strict approximation transfers a common
+small-radius coefficient on unit-volume grid sets to the perimeter inequality
+for all unit-volume sets of finite perimeter. Remark~5 follows from Theorem~2 by homogeneity
+for cubes of any orientation and all positive volume ratios.
+
+\topic{Theorem 3}
+In the appendix the perimeter with respect to an open, bounded and convex set
+$K\ni0$ is formalized in dual form,
+\[
+  P_K(E)=\sup\Big\{\int_E\operatorname{div}X\,dx:\ X\in C_c^1(\R^N;\R^N),\
+    X(x)\in\overline K\ \text{for every }x\Big\},
+\]
+which for $K=Q_N$ is proved to coincide with $P_N$. Let
+$K=K_1\times\dots\times K_m$ with $K_i\subset\R^d$ as above, $|K_i|=1$ and
+$N=dm$. The declaration \path{CubeWulffV2.products_stability} proves (45)
+with the explicit $c_d$ of (58) for every $m\ge1$ and every Lebesgue-measurable
+set $E$ of finite perimeter with $|E|=1$. The declaration
+\path{CubeWulffV2.theoremThree} uses this $c_d$ as its witness and includes
+the upper bound $1/(2N^2)$ on every admissible coefficient when $m$ is even.
+The geometric hypothesis is the quantitative Wulff inequality in $\R^d$
+with the constant $C_0(d)$ of (51). It requires every $L$ as above with
+$|L|=1$ and every Borel set $F\subset\R^d$ with $0<|F|<\infty$ and
+$P_L(F)<\infty$ to satisfy
+\[
+  \Big(\inf_{z\in\R^d}\frac{|F\mathbin{\triangle}(z+|F|^{1/d}L)|}{|F|}\Big)^2
+  \ \le\ C_0(d)^2\Big(\frac{P_L(F)}{d\,|F|^{(d-1)/d}}-1\Big).
+\]
+For $d\ge2$ this is \cite[Theorem~1.1 and eq.~(1.12)]{FMP} in dual form.
+The classical identification with the reduced-boundary perimeter is external
+to Lean. For $d=1$ Lean proves the input and hence
+\path{CubeWulffV2.theoremThree_one}. The even-$m$ sharpness bound follows
+from explicit products independently of this input, for every $d$.
+
+For bounded Borel $E$ of finite perimeter, Lean proves the two inequalities
+in the slicing identity (49). The lower bound on $P_K(E)$ follows by gluing
+nearly optimal fields on the sections along the remaining variables. For
+each block $i$, the section $E^i_y$ has finite anisotropic perimeter for
+Lebesgue-almost every $y\in\R^{N-d}$. When $|E|=1$, summing the block identities
+gives (47), with the weighted section integrals written as integrals over
+$E$ by (46). Lean also proves the entropy inequalities (48). For Lemma~8,
+it proves (55) on a measure space $(\Omega,\mu)$ for a measurable probability
+density $p$ and $q=\chi_S/\mu(S)$, where $S$ is measurable,
+$0<\mu(S)<\infty$, $p>0$ almost everywhere on $S$ and $\log p$ is integrable
+there. This applies to the sections in Step~1. The paper states (55) for arbitrary probability
+densities with $q=0$ almost everywhere on $\{p=0\}$ and allows infinite
+relative entropy. In Step~2 the truncation is made with a smooth cut-off and a choice of
+radii, in place of the Gauss--Green formula on balls. Step~3 uses
+$P_L(L)\le d\,|L|$, proved through the gauge of $L$. Lean also proves
+$1/108<c_1<1/4$.
+
+\topic{Checking the development}
+The library uses Lean~4 \texttt{v4.35.0-rc2} with Mathlib as its only direct
+dependency. From the \path{v2/lean/} directory, run
+\begin{verbatim}
+lake build
+lake env lean CubeWulffV2/Audit.lean
+ruby scripts/check-manuscript-coverage.rb
+\end{verbatim}
+The coverage check verifies manuscript numbers and labels in
+\path{formalization.yaml} and checks the listed declarations, proof targets
+and axioms. The library and \path{Solution.lean} use only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The five \texttt{sorry}
+placeholders occur only in \path{Challenge.lean}. The Palomar comparator
+checks these standalone statements of Theorem~1 and Proposition~1 against
+the proofs in \path{Solution.lean}.
+Part of the proof was imported from the formalization of the first version.
+The new parts were formalized by Claude Fable~5.2 orchestrating Claude
+Opus~5.5 subagents, and also Gemini~4 Carbon and Gemini~4 Argon subagents.
+ChatGPT~6.2 Astra and GPT~6.2 Sol agents checked the formalization,
+and reviewed it against the paper.
+
+\small
+\begin{thebibliography}{3}
+\setlength{\itemsep}{1pt}
+\bibitem{BJ} M.~Barchiesi and V.~Julin.
+  \href{https://arxiv.org/abs/1608.07990}{Robustness of the Gaussian concentration inequality and the Brunn--Minkowski inequality}.
+  \emph{Calc. Var. Partial Differential Equations} \textbf{56} (2017), Art.~80.
+\bibitem{CLL} A.~Chambolle, S.~Lisini and L.~Lussardi.
+  \href{https://arxiv.org/abs/1203.5190}{A remark on the anisotropic outer Minkowski content}.
+  \emph{Adv. Calc. Var.} \textbf{7} (2014), 241--266.
+\bibitem{FMP} A.~Figalli, F.~Maggi and A.~Pratelli.
+  A mass transportation approach to quantitative isoperimetric inequalities.
+  \emph{Invent. Math.} \textbf{182} (2010), 167--211.
+\end{thebibliography}
+\end{document}

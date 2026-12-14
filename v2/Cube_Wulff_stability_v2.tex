@@ -1,0 +1,952 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,patterns}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[body={16cm,23cm},centering]{geometry}
+
+% All figures are vector drawings embedded in this standalone source.
+\definecolor{figteal}{HTML}{287F87}
+\definecolor{figorange}{HTML}{BD6435}
+\definecolor{figpurple}{HTML}{79649B}
+\definecolor{figgray}{HTML}{59636B}
+\tikzset{
+  fig outline/.style={draw=figteal,line width=0.8pt},
+  fig reference/.style={draw=figgray,densely dashed,line width=0.7pt},
+  fig axis/.style={draw=figgray,line width=0.45pt,-{Latex[length=1.6mm]}},
+  fig title/.style={font=\small\bfseries,anchor=west},
+  fig note/.style={font=\footnotesize,align=center}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hn}{\mathcal{H}^{n-1}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\bC}{\mathbf{C}}
+
+\begin{document}
+
+\title[Quantitative stability of the cube Wulff inequality]{Quantitative stability of the cube Wulff inequality\\ with optimal dimensional dependence}
+\author{M. Barchiesi}
+\address[M. Barchiesi]{
+Dipartimento di Matematica, Informatica e Geoscienze, Universit\`a degli Studi di Trieste,
+Via Weiss 2 - 34128 Trieste, Italy.}
+\email{barchies@gmail.com}
+\date{November 26, 2026}
+\subjclass[2020]{49Q20, 52A40}
+
+% Second abstract-like block, with its own name, printed by \maketitle just before the abstract.
+% Usage, before \maketitle: \begin{preabstract}{Name} ... \end{preabstract}
+% With an empty name, \begin{preabstract}{} ... \end{preabstract}, no label is printed.
+% Font size and side margins of the block: the abstract has \Small and 3pc, the text has \normalsize and 0pc.
+\newcommand{\preabstractsize}{\Small}
+\newcommand{\preabstractmargin}{3pc}
+\makeatletter
+\newbox\preabstractbox
+\newenvironment{preabstract}[1]{%
+\global\setbox\preabstractbox=\vtop\bgroup
+\normalfont\preabstractsize
+\list{}{\labelwidth\z@
+\leftmargin\preabstractmargin \rightmargin\leftmargin
+\listparindent\normalparindent \itemindent\z@
+\parsep\z@ \@plus\p@
+\let\fullwidthdisplay\relax}%
+\ifblank{#1}{\item[]}{\item[\hskip\labelsep\scshape#1.]}%
+}{%
+\endlist\egroup
+\ifx\@setabstract\relax\@setabstracta\fi}
+\pretocmd{\@setabstracta}{%
+\ifvoid\preabstractbox\else
+\skip@10\p@ \advance\skip@-\lastskip
+\advance\skip@-\baselineskip \vskip\skip@
+\box\preabstractbox
+\prevdepth\z@
+\fi}{}{}
+\makeatother
+
+\begin{preabstract}{AI Statement}{ The model ChatGPT~6.2 Astra provided the entropy
+argument of Sections~\ref{sec:entropy} and~\ref{sec:proof}, which
+replaces the induction argument of the original paper and improves the constants of
+Theorem~\ref{thm:main}. Moreover, it provided an extension to Cartesian products in
+Appendix~\ref{sec:products}. }
+\end{preabstract}
+
+\begin{abstract}
+We prove a quantitative Wulff inequality for the cube with optimal dimensional dependence. For every $n\ge2$ and every set $E\subset\R^n$ of finite perimeter and unit volume, the anisotropic perimeter deficit controls the square of its Fraenkel asymmetry with constant $1/(4\,n)$. Rectangular boxes show that the order $1/n$ is optimal and that, in even dimension, the constant cannot exceed $1/(2\,n)$. We prove that the latter value is attained in the limit of small asymmetry. The proof relies on entropy inequalities for the one-dimensional sections of a finite union of boxes, and on an averaging argument in which a cube close to the set is built from randomly chosen sections. We deduce a quantitative Brunn--Minkowski inequality of optimal dimensional order $n^{-2}$ for a cube and an arbitrary measurable summand, valid at every volume ratio. In an appendix we extend the method to Wulff shapes that are Cartesian products of convex sets of a fixed dimension.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The quantitative isoperimetric inequality of Fusco, Maggi and Pratelli \cite{FuMP} states that the isoperimetric deficit of a set controls the square of its distance from a ball, measured by the Fraenkel asymmetry. By mass transportation, Figalli, Maggi and Pratelli \cite{FMP} proved the analogous statement for the anisotropic perimeter $P_K$ associated with a general open, bounded and convex set $K$: for every set $E\subset\R^n$ of finite perimeter with $0<|E|<\infty$,
+\begin{equation}\label{eq:FMP}
+\frac{P_K(E)}{n\,|E|^{(n-1)/n}|K|^{1/n}}-1\ge\frac{A_K(E)^2}{C(n)},
+\qquad
+A_K(E):=\inf_{x\in\R^n}\frac{|E\triangle(x+\lambda K)|}{|E|},
+\end{equation}
+where $\lambda:=(|E|/|K|)^{1/n}$ and $C(n)$ depends only on the dimension.
+The quantity $A_K$ is called \emph{Fraenkel asymmetry}.
+Here and below we denote by $\delta_K(E)$ the left-hand side of \eqref{eq:FMP}, so that \eqref{eq:FMP} reads $A_K(E)^2\le C(n)\,\delta_K(E)$.
+More precisely,
+the estimate obtained in \cite[Theorem~1.1 and eq.~(1.12)]{FMP} gives $C(n)\le C n^{17}$,
+with $C$ an absolute constant.
+
+For convex sets $E$, Segal \cite{Segal} obtained an estimate $C(n)\le Cn^7$. 
+Kolesnikov and Milman also established $C(n)\le Cn^{11/2}$ for every convex set $E$ and every convex Wulff shape $K$; 
+see \cite[Section~12.2 and Theorem~12.9]{KM}.
+
+Harutyunyan \cite[Conjecture 1.4]{Har} conjectured that, for convex sets $E$, the optimal constant in \eqref{eq:FMP}, uniform with respect to the Wulff shape $K$, is of the form $Cn^2$. By testing the Brunn--Minkowski inequality on pairs of boxes, he also observed that the exponent $2$ cannot be lowered. We obtain the conjectured order $n^2$ in the Wulff inequality when $K$ is a cube and $E$ is an arbitrary set of finite perimeter, and in the Brunn--Minkowski inequality when one summand is a cube and the other is measurable. 
+
+In order to describe the main result more precisely, we introduce our setting. Throughout the paper we assume $n\ge2$ and we denote by $Q_n:=(-1/2,1/2)^n$ the open unit cube. Given a set $E\subset\R^n$ of locally finite perimeter, its \emph{anisotropic perimeter} with respect to $Q_n$ is
+\[
+P_n(E):=\int_{\partial^*E}\|\nu_E\|_*\,d\Hn,\qquad \|\nu\|_*:=\sup_{x\in Q_n}\langle x,\nu\rangle=\frac12\sum_{i=1}^n|\nu_i|,
+\]
+where $\partial^*E$ is the reduced boundary of $E$ and $\nu_E$ is the measure-theoretic outer normal (see \cite{Maggi} for an introduction to sets of finite perimeter). Since $D\chi_E=-\nu_E\,\Hn\llcorner\partial^*E$ by De Giorgi's structure theorem, we can equivalently write
+\begin{equation}\label{eq:P}
+P_n(E)=\frac12\sum_{i=1}^n|D_i\chi_E|(\R^n),
+\end{equation}
+where $|D_i\chi_E|$ is the total variation of the distributional derivative of $\chi_E$ in the direction $e_i$. We use formula \eqref{eq:P} throughout the proofs. In particular, $P_n(E)<\infty$ if and only if $E$ has finite perimeter, $P_n(Q_n)=n$, and $P_n(\lambda E)=\lambda^{n-1}P_n(E)$ for every $\lambda>0$. The Wulff inequality for the cube states that $P_n(E)\ge n$ for every set $E$ with $|E|=1$, with equality precisely when $E$ agrees almost everywhere with a translate of $Q_n$ (see \cite{FMP} and the references therein). We recover this inequality in the course of the proof, see Lemma~\ref{lem:entropy} and Lemma~\ref{lem:approx}.
+When $|E|=1$ the Fraenkel asymmetry $A_{Q_n}(E)$ becomes
+\begin{equation}
+\alpha_n(E):=\inf_{x\in\R^n}|E\triangle(x+Q_n)|
+\end{equation}
+which satisfies $0\le\alpha_n(E)\le2$. Both $P_n(E)-n$ and $\alpha_n(E)$ are invariant under translations.
+
+Our main result reads as follows.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$. Every set $E\subset\R^n$ of finite perimeter with $|E|=1$ satisfies
+\begin{equation}\label{eq:main}
+P_n(E)-n\ge\frac{1}{4\,n}\,\alpha_n^2(E).
+\end{equation}
+More precisely, setting
+\begin{equation}\label{eq:b}
+b:=\max_{t>0}\frac{(1-e^{-t})^2}{t}=0.4072\ldots,
+\end{equation}
+we have
+\begin{equation}\label{eq:main-sharper}
+P_n(E)-n\ge\frac{\alpha_n^2(E)}{2(n+1)+4b\,(n-1)}\ge\frac{1}{(3+2b)\,n}\,\alpha_n^2(E).
+\end{equation}
+Moreover, any constant replacing $1/(4\,n)$ in \eqref{eq:main} is at most $n/(8\lfloor n^2/4\rfloor)$.
+\end{theorem}
+
+The maximum in \eqref{eq:b} is attained at the positive solution $t_*=1.2564\ldots$ of the equation $e^t=1+2t$, and $3+2b=3.8145\ldots$. Since $b<1/2$, the first inequality in \eqref{eq:main-sharper} improves \eqref{eq:main} in every dimension.
+
+By scaling, \eqref{eq:main} is equivalent to the following scale-invariant statement: for every set $E$ of finite perimeter with $0<|E|<\infty$,
+\begin{equation}\label{eq:main-scaled}
+\frac{P_n(E)}{n\,|E|^{(n-1)/n}}-1\ge\frac{A_{Q_n}(E)^2}{4\,n^2}.
+\end{equation}
+Thus \eqref{eq:FMP} holds for $K=Q_n$ with $C(n)=4\,n^2$.
+
+The result is sharp in the sense that the order $n^2$ cannot be improved. The example is elementary and of the same kind as the one in \cite[Section 3]{Har}. For even $n$ and $\varepsilon>0$, let $R_\varepsilon$ be the box with $n/2$ sides of length $e^{\varepsilon}$ and $n/2$ sides of length $e^{-\varepsilon}$. Then $P_n(R_\varepsilon)-n=n(\cosh\varepsilon-1)$ and $\alpha_n(R_\varepsilon)=2(1-e^{-n\varepsilon/2})$. Therefore $\alpha_n^2(R_\varepsilon)/(P_n(R_\varepsilon)-n)\to2n$ as $\varepsilon\downarrow0$. For odd $n=2k+1$, we take instead $k$ sides of length $e^{(k+1)\varepsilon}$ and $k+1$ sides of length $e^{-k\varepsilon}$. This volume-preserving deformation gives the limit $2(n^2-1)/n$; both calculations are given at the end of Section~\ref{sec:proof}. 
+
+In even dimension the upper bound provided by the boxes $R_\varepsilon$ is $1/(2\,n)$. The next result shows that this is the optimal constant in the regime of small asymmetry.
+
+\begin{proposition}\label{prop:small}
+Let $n\ge2$. Every set $E\subset\R^n$ of finite perimeter with $|E|=1$ satisfies
+\begin{equation}\label{eq:small}
+\alpha_n(E)\le\sqrt{2\,n\,\big(P_n(E)-n\big)}+2\,n\,\big(P_n(E)-n\big).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:small-equiv}
+P_n(E)-n\ge\frac1{2\,n}\bigg(\frac{2\,\alpha_n(E)}{1+\sqrt{1+4\,\alpha_n(E)}}\bigg)^2 .
+\end{equation}
+\end{proposition}
+
+In particular, for every $a\in(0,2]$ and every set $E$ as above with $\alpha_n(E)\le a$, \eqref{eq:small-equiv} gives
+\[
+P_n(E)-n\ge\frac{2}{n\,\big(1+\sqrt{1+4a}\big)^2}\,\alpha_n^2(E),
+\]
+and the coefficient on the right-hand side converges to $1/(2\,n)$ as $a\downarrow0$. The boxes $R_\varepsilon$ have arbitrarily small positive asymmetry. Hence, for even $n$, the value $1/(2\,n)$ is the optimal constant in the limit of small asymmetry. For odd $n\ge3$, the estimates proved here place the limiting optimal constant between $1/(2\,n)$ and $n/(2(n^2-1))$. The right-hand side of \eqref{eq:small-equiv} exceeds that of \eqref{eq:main} when $0<\alpha_n(E)<2-\sqrt2$ and is smaller when $\alpha_n(E)>2-\sqrt2$. The two bounds coincide at $\alpha_n(E)=0$ and at $\alpha_n(E)=2-\sqrt2$.
+
+Establishing the optimal dimensional dependence in \eqref{eq:FMP} for general convex Wulff shapes remains open.
+In particular, for the Euclidean ball $B$, the conjectured dimensional scale in \eqref{eq:FMP} is $A_B(E)^2\le Cn\,\delta_B(E)$, with $C$ independent of $n$ (see \cite{Gori}). This scale agrees with the second variation at the ball and with Fuglede's estimate for small enough nearly spherical perturbations~\cite{Fuglede}.  The corresponding problem in Gauss space is settled: by \cite[Corollary~1]{BBJ}, the Gaussian isoperimetric deficit controls the square of the Fraenkel asymmetry with respect to half-spaces in a dimension-free way.
+
+Our second result concerns the Euclidean concentration inequality for the cube, namely the Brunn--Minkowski inequality 
+for the Minkowski sum of a set with a cube. Since $Q_n$ is open, $E+rQ_n$ is an open set for every $r>0$. Its measure is understood for the given representative of $E$, and the estimates below hold for every representative.
+Recall that $|E+rQ_n|\ge(1+r)^n$ for every set $E$ with $|E|=1$. In our previous work \cite[Theorem 2]{BJ} we proved that for every convex $K$ and every measurable $E$ with $|K|=|E|=1$, and for every $r>0$, the concentration gap controls $c_n\max\{r^{n-1},r\}\,\alpha^2(E)$. In \cite[Remark 2]{BJ} we described the coefficient supplied by that proof as decaying at most like $9^{-n}$. For the cube, Theorem~\ref{thm:main} and the union estimate in the proof of \cite[Lemma~4]{BJ} give the optimal dimensional order at every radius.
+
+\begin{theorem}\label{thm:BM}
+Let $n\ge2$ and let $E\subset\R^n$ be measurable with $|E|=1$. Then, for every $0<t<1$,
+\begin{equation}\label{eq:BM}
+|(1-t)E+tQ_n|^{1/n}-1\ge\frac{t(1-t)}{64\,n^2}\,\alpha_n^2(E).
+\end{equation}
+\end{theorem}
+
+Since $x^n-1\ge n(x-1)$ for $x\ge1$, \eqref{eq:BM} also gives
+$|(1-t)E+tQ_n|-1\ge t(1-t)\alpha_n^2(E)/(64\,n)$.
+With $t=r/(1+r)$ this volume estimate reads
+\begin{equation}\label{eq:conc}
+|E+rQ_n|-(1+r)^n\ge\frac{r(1+r)^{n-2}}{64\,n}\,\alpha_n^2(E)
+\qquad\text{for every }r>0.
+\end{equation}
+
+The boxes $R_\varepsilon$ introduced above show that the quadratic power of the asymmetry and the order $n^{-2}$ in \eqref{eq:BM} are sharp. Indeed, for even $n$,
+\[
+|(1-t)R_\varepsilon+tQ_n|^{1/n}
+=\sqrt{\big((1-t)e^\varepsilon+t\big)\big((1-t)e^{-\varepsilon}+t\big)}
+=\sqrt{1+2t(1-t)(\cosh\varepsilon-1)} .
+\]
+Since $\alpha_n(R_\varepsilon)\sim n\varepsilon$, for each fixed $0<t<1$ we have
+\[
+\lim_{\varepsilon\downarrow0}
+\frac{|(1-t)R_\varepsilon+tQ_n|^{1/n}-1}{t(1-t)\,\alpha_n^2(R_\varepsilon)}
+=\frac{1}{2n^2}.
+\]
+In the normalization of \cite{FMPconvex,Har}, \eqref{eq:BM} gives the dimensional order predicted by \cite[Conjecture~1.4]{Har} at every volume ratio when one summand is a cube. See Remark~\ref{rem:BMconj}.
+For arbitrary pairs of measurable sets, the sharp stability of the Brunn--Minkowski inequality was established by Figalli, van Hintum and Tiba \cite{FvHT1,FvHT2}, with constants depending on $n$ and $t$.
+
+The proof of Theorem~\ref{thm:main} is based on entropy. Information-theoretic arguments were used by Ellis, Friedgut, Kindler and Yehudayoff \cite{EFKY} to prove stability results for the Loomis--Whitney inequality and for the edge-isoperimetric inequality in the lattice $\mathbb Z^d$. As in the proof of the Brunn--Minkowski inequality due to Hadwiger and Ohmann (see the proof of \cite[Theorem~4.1]{Gardner}), we first establish the inequality for finite unions of boxes, and then we extend it by approximation.
+Let $E$ be a finite union of boxes with $|E|=1$. For $x\in E$ we denote by $a_i(x)$ the reciprocal of the length of the interval through $x$ of the section of $E$ in the direction $e_i$. Then $M_i:=\int_Ea_i\,dx$ is half of the perimeter of $E$ in the direction $e_i$, so that
+\[
+P_n(E)-n=\sum_{i=1}^n(M_i-1).
+\]
+We compare the deficit with three quantities: the number $S:=\sum_i\log M_i$, the quantity $H:=\sum_i\int_E\log a_i\,dx$, which is the opposite of a sum of conditional entropies (see Remark~\ref{rem:prob}), and the relative entropy $T$ of the uniform measure on $E$ with respect to the product of its one-dimensional marginals. In Lemma~\ref{lem:entropy} we show that
+\[
+0\le H\le S\le P_n(E)-n,\qquad 0\le T\le(n-1)\,H .
+\]
+The inequalities $H\ge0$ and $T\le(n-1)H$ express the fact that conditioning reduces the entropy.
+The asymmetry is then estimated by an averaging argument. Independently for every direction $e_i$, we choose at random one of the intervals forming the sections of $E$ in that direction. We consider the box $B$ having these intervals as sides, and the unit cube $Q$ with the same center. In Lemma~\ref{lem:overlap} we show that the average of $|E\cap B|$ is at least $e^{-S-T}$, while the average of $|B\setminus Q|$ is at most $e^{-S}w$, where $w:=\sum_i\int_E(1-a_i)_+\,dx$ measures how much the intervals are longer than one. Thus there exists a unit cube $Q$ such that $|E\cap Q|\ge e^{-S-T}-e^{-S}w$, which gives
+\[
+\frac{\alpha_n(E)}2\le1-e^{-S-T}+e^{-S}\,w .
+\]
+By Pinsker's inequality, $w^2\le n\,(P_n(E)-n-H)/2$ (Lemma~\ref{lem:length}). Combining these estimates we obtain Theorem~\ref{thm:main} and Proposition~\ref{prop:small} for finite unions of boxes. Finally, in Lemma~\ref{lem:approx} we pass from finite unions of boxes to general sets of finite perimeter by an averaged thresholding of cell averages. This approach avoids a preliminary reduction to a dimension-dependent neighborhood of the cube and preserves the constant under strict approximation.
+
+The entropy method is not restricted to the cube. In Appendix~\ref{sec:products} we consider Wulff shapes of the form $K=K_1\times\dots\times K_m$, where $K_1,\dots,K_m$ are convex sets in $\R^d$, and we prove that \eqref{eq:FMP} holds in $\R^N$, $N=dm$, with $C(N)=N^2/c_d$, where $c_d>0$ depends only on $d$ (see Theorem~\ref{thm:products} and Remark~\ref{rem:products-general}). For fixed $d$ the order $N^2$ is optimal. In this setting the one-dimensional sections are replaced by the $d$-dimensional sections parallel to the factors, whose asymmetry is controlled through \eqref{eq:FMP} in dimension $d$.
+
+The paper is organized as follows. In Section~\ref{sec:entropy} we introduce our notation for finite unions of boxes and prove the entropy estimates. Section~\ref{sec:proof} contains the averaging argument, the approximation lemma, and the proofs of Theorem~\ref{thm:main} and Proposition~\ref{prop:small}. In Section~\ref{sec:conc} we deduce Theorem~\ref{thm:BM}. Appendix~\ref{sec:products} is devoted to Cartesian products.
+
+\section{Entropy and one-dimensional sections}\label{sec:entropy}
+
+In this section we fix the notation for finite unions of boxes and prove the entropy estimates on which the proof of Theorem~\ref{thm:main} is based. A \emph{box} is a bounded open rectangle with sides parallel to the coordinate axes. Throughout Sections~\ref{sec:entropy} and~\ref{sec:proof} boundaries are immaterial and sets are identified up to null sets. We write $|\cdot|$ for the Lebesgue measure in the appropriate dimension, and $\chi_F$ for the characteristic function of a set $F$. For every set $F$ of finite perimeter with $|F|=1$, we define its \emph{deficit} as
+\begin{equation}\label{eq:D}
+D_n(F):=P_n(F)-n,
+\end{equation}
+so that \eqref{eq:main} reads $\alpha_n^2(E)\le4\,n\,D_n(E)$. For sets $E$ and $F$ of measure one, the triangle inequality gives
+\begin{equation}\label{eq:lip}
+|\alpha_n(E)-\alpha_n(F)|\le|E\triangle F|.
+\end{equation}
+Moreover, since $|E\triangle(x+Q_n)|=2\big(1-|E\cap(x+Q_n)|\big)$ whenever $|E|=1$, we have
+\begin{equation}\label{eq:overlap-alpha}
+|E\cap(x+Q_n)|\le1-\frac{\alpha_n(E)}2\qquad\text{for every }x\in\R^n.
+\end{equation}
+
+Let $E\subset\R^n$ be a finite union of boxes with $|E|=1$. For $i\in\{1,\dots,n\}$ and $x\in\R^n$ we denote by $\hat x_i\in\R^{n-1}$ the point obtained from $x$ by removing the $i$-th coordinate, and with a slight abuse of notation we write $x=(x_i,\hat x_i)$. For $y\in\R^{n-1}$, the \emph{section} of $E$ in the direction $e_i$ is
+\[
+E^i_y:=\{t\in\R:\ (t,y)\in E\},
+\]
+where $(t,y)$ stands for the point $x$ with $x_i=t$ and $\hat x_i=y$. Every section is a finite union of bounded open intervals. We denote by $\calC_i(y)$ the family of the connected components of the interior of the closure of $E^i_y$. Thus $\calC_i(y)$ is a finite family of bounded open intervals with pairwise disjoint closures, whose union coincides with $E^i_y$ up to a finite set. In other words, two intervals of the section with a common endpoint are counted as a single interval. The hyperplanes containing the faces of the boxes forming $E$ determine a finite grid of $\R^n$, and $E$ agrees up to a null set with a union of open cells of this grid. The section $E^i_y$ and the family $\calC_i(y)$ are constant as $y$ varies in an open cell of the induced grid of $\R^{n-1}$. The section lengths and marginal densities used below are therefore constant on open cells of finite grids, and their entropy integrals reduce to finite sums.
+
+Let $\varphi\in C^1_c(\R^n)$. By Fubini's theorem and the fundamental theorem of calculus,
+\[
+\int_E\partial_i\varphi\,dx=\int_{\R^{n-1}}\sum_{(c^-,c^+)\in\calC_i(y)}\big[\varphi(c^+,y)-\varphi(c^-,y)\big]\,dy .
+\]
+Each endpoint difference is at most two when $|\varphi|\le1$. To approach this bound simultaneously, on each transverse grid cell with nonempty section choose a smooth, compactly supported function of $x_i$, bounded by one in absolute value, taking the values $-1$ at all left endpoints and $1$ at all right endpoints. This is possible because the intervals have disjoint closures. Multiply by a smooth cutoff supported inside the cell, with values in $[0,1]$ and integral arbitrarily close to the cell's measure. Summing over the cells gives an admissible test function because the transverse supports are disjoint. Taking the supremum yields
+\begin{equation}\label{eq:M}
+M_i:=\frac12|D_i\chi_E|(\R^n)=\int_{\R^{n-1}}\#\calC_i(y)\,dy ,
+\qquad
+\sum_{i=1}^nM_i=n+D_n(E),
+\end{equation}
+where the last identity follows from \eqref{eq:P}.
+
+For almost every $x\in E$ we denote by $C_i(x)$ the interval of $\calC_i(\hat x_i)$ containing $x_i$, and we set
+\begin{equation}\label{eq:a}
+a_i(x):=\frac1{|C_i(x)|}.
+\end{equation}
+Integrating first with respect to $x_i$ we see that, for every function $g:(0,\infty)\to\R$,
+\begin{equation}\label{eq:fubini-a}
+\int_E a_i(x)\,g\big(a_i(x)\big)\,dx=\int_{\R^{n-1}}\sum_{C\in\calC_i(y)}g\big(|C|^{-1}\big)\,dy .
+\end{equation}
+In particular, by \eqref{eq:M},
+\begin{equation}\label{eq:M-a}
+M_i=\int_Ea_i\,dx .
+\end{equation}
+We also consider the one-dimensional marginals of $E$, namely the functions
+\begin{equation}\label{eq:marginals}
+p_i(t):=\HH^{n-1}\big(\{y\in\R^{n-1}:\ (t,y)\in E\}\big),\qquad t\in\R .
+\end{equation}
+They are step functions with compact support, $p_i(x_i)>0$ for every $x\in E$, and
+\begin{equation}\label{eq:fubini-p}
+\int_Eg(x_i)\,dx=\int_\R g(t)\,p_i(t)\,dt
+\end{equation}
+for every bounded Borel function $g:\R\to\R$. In particular, $\int_\R p_i\,dt=1$. Finally, we define
+\begin{equation}\label{eq:SHT}
+S:=\sum_{i=1}^n\log M_i,\qquad
+H:=\sum_{i=1}^n\int_E\log a_i\,dx,\qquad
+T:=-\sum_{i=1}^n\int_\R p_i\log p_i\,dt ,
+\end{equation}
+with the convention $0\log0=0$. By \eqref{eq:fubini-p},
+\begin{equation}\label{eq:T}
+T=-\int_E\log\Big(\prod_{i=1}^np_i(x_i)\Big)\,dx ,
+\end{equation}
+that is, $T$ is the relative entropy of the uniform measure on $E$ with respect to the product of its marginals. The next lemma collects the relations among these quantities and the deficit.
+
+\begin{lemma}\label{lem:entropy}
+Let $E\subset\R^n$ be a finite union of boxes with $|E|=1$. Then
+\begin{equation}\label{eq:budget}
+0\le H\le S\le D_n(E),\qquad 0\le T\le(n-1)\,H .
+\end{equation}
+In particular, $P_n(E)\ge n$.
+\end{lemma}
+
+\begin{proof}
+Since $|E|=1$, Jensen's inequality and \eqref{eq:M-a} give $\int_E\log a_i\,dx\le\log M_i$, hence $H\le S$. Since $\log s\le s-1$ for $s>0$, by \eqref{eq:M} we have $S\le\sum_i(M_i-1)=D_n(E)$. By \eqref{eq:T}, Jensen's inequality and Fubini's theorem,
+\[
+-T\le\log\int_E\prod_{i=1}^np_i(x_i)\,dx\le\log\prod_{i=1}^n\int_\R p_i\,dt=0 .
+\]
+It remains to prove that $H\ge0$ and $T\le(n-1)H$.
+
+For $A\subset\{1,\dots,n\}$ and $x\in\R^n$ we denote by $x_A\in\R^A$ the vector of the coordinates $x_i$ with $i\in A$, and we consider the marginal
+\[
+p_A(z):=\HH^{n-\#A}\big(\{x\in E:\ x_A=z\}\big),\qquad z\in\R^A ,
+\]
+with the conventions $p_\emptyset:=1$ and $p_{\{1,\dots,n\}}:=\chi_E$. Thus $p_{\{i\}}=p_i$. As in \eqref{eq:fubini-p}, $\int_Eg(x_A)\,dx=\int_{\R^A}g\,p_A\,dz$ for every bounded Borel function $g$, and $p_A(x_A)>0$ for every $x\in E$. We claim that, for every $j\in\{1,\dots,n\}$ and every $A\subset\{1,\dots,n\}\setminus\{j\}$,
+\begin{equation}\label{eq:cond}
+\int_E\log\frac{p_A(x_A)}{p_{A\cup\{j\}}(x_{A\cup\{j\}})}\,dx\ge-\int_E\log a_j\,dx .
+\end{equation}
+To prove the claim, fix $z\in\R^A$ with $p_A(z)>0$ and let $E_z:=\{x\in E:\ x_A=z\}$, so that $\HH^{n-\#A}(E_z)=p_A(z)$. For $t\in\R$ we denote by $(z,t)$ the point of $\R^{A\cup\{j\}}$ with coordinates $z$ in $\R^A$ and $t$ in the direction $e_j$. Fix $y=\hat x_j$ with $y_A=z$. For each $C\in\calC_j(y)$ the selected interval $C_j(x)$ equals $C$ as $x_j$ ranges over $E^j_y\cap C$. Integrating $a_j(x)\chi_{C_j(x)}(t)$ over this part of the section gives $|E^j_y\cap C|\,\chi_C(t)/|C|=\chi_C(t)$. Summing over $C$ gives $\chi_{E^j_y}(t)$ for almost every $t$. Integrating over the remaining coordinates of $y$ gives, for almost every such $z$ and $t$,
+\[
+\int_{E_z}a_j(x)\,\chi_{C_j(x)}(t)\,d\HH^{n-\#A}(x)=\HH^{n-\#A-1}\big(\{x\in E_z:\ x_j=t\}\big)=p_{A\cup\{j\}}(z,t).
+\]
+Therefore the probability density $u_z(t):=p_{A\cup\{j\}}(z,t)/p_A(z)$ is the average of the densities $t\mapsto a_j(x)\chi_{C_j(x)}(t)$ with respect to the probability measure $p_A(z)^{-1}\HH^{n-\#A}\llcorner E_z$. Since the function $s\mapsto-s\log s$ is concave on $[0,\infty)$, Jensen's inequality gives
+\[
+-u_z(t)\log u_z(t)\ge-\frac1{p_A(z)}\int_{E_z}a_j(x)\log a_j(x)\,\chi_{C_j(x)}(t)\,d\HH^{n-\#A}(x).
+\]
+We integrate with respect to $t$, recalling that $\int_\R\chi_{C_j(x)}(t)\,dt=1/a_j(x)$, and we obtain
+\[
+-\int_\R u_z\log u_z\,dt\ge-\frac1{p_A(z)}\int_{E_z}\log a_j\,d\HH^{n-\#A}.
+\]
+Finally, we multiply by $p_A(z)$ and integrate with respect to $z\in\R^A$. By Fubini's theorem the right-hand side becomes $-\int_E\log a_j\,dx$, while the left-hand side becomes
+\[
+-\int_{\R^{A\cup\{j\}}}p_{A\cup\{j\}}(z,t)\,\log\frac{p_{A\cup\{j\}}(z,t)}{p_A(z)}\,dz\,dt
+=\int_E\log\frac{p_A(x_A)}{p_{A\cup\{j\}}(x_{A\cup\{j\}})}\,dx .
+\]
+This proves \eqref{eq:cond}.
+
+Fix now $i\in\{1,\dots,n\}$ and an enumeration $j_1,\dots,j_n$ of $\{1,\dots,n\}$ with $j_1=i$. Set $A_0:=\emptyset$ and $A_k:=\{j_1,\dots,j_k\}$. Since $p_{A_0}=1$ and $p_{A_n}=1$ on $E$,
+\[
+\sum_{k=1}^n\int_E\log\frac{p_{A_{k-1}}(x_{A_{k-1}})}{p_{A_k}(x_{A_k})}\,dx=0 .
+\]
+By \eqref{eq:fubini-p}, the term with $k=1$ equals $-\int_\R p_i\log p_i\,dt$. Applying \eqref{eq:cond} to the terms with $k\ge2$, with $A=A_{k-1}$ and $j=j_k$, we get
+\begin{equation}\label{eq:chain}
+-\int_\R p_i\log p_i\,dt\le\sum_{j\ne i}\int_E\log a_j\,dx .
+\end{equation}
+On the other hand, \eqref{eq:cond} with $A=\emptyset$ and $j=i$ reads
+\begin{equation}\label{eq:first}
+-\int_\R p_i\log p_i\,dt\ge-\int_E\log a_i\,dx .
+\end{equation}
+Comparing \eqref{eq:chain} and \eqref{eq:first} we obtain $H\ge0$. Summing \eqref{eq:chain} over $i$ we obtain $T\le(n-1)H$.
+\end{proof}
+
+\begin{remark}\label{rem:prob}
+The quantities in \eqref{eq:SHT} have a probabilistic meaning. Let $X$ be a random point uniformly distributed in $E$, and let $Y_i$ be the pair formed by $\hat X_i$ and by the interval $C_i(X)$. Given $Y_i$, the coordinate $X_i$ is uniformly distributed in $C_i(X)$, so that $-\int_E\log a_i\,dx$ is the conditional entropy of $X_i$ given $Y_i$. The left-hand side of \eqref{eq:cond} is the conditional entropy of $X_j$ given $X_A$. Since $X_A$ is a function of $Y_j$, \eqref{eq:cond} states that conditioning reduces the entropy, and the identity preceding \eqref{eq:chain} is the chain rule for the entropy of $X$, which is zero. The inequality $P_n(E)\ge n$ is thus obtained in the spirit of the proof of the Loomis--Whitney inequality through Shearer's lemma; see \cite{EFKY} and the references therein.
+\end{remark}
+
+The quantity $H$ does not control how much the intervals forming the sections are longer than one. This is the purpose of the next lemma.
+
+\begin{lemma}\label{lem:length}
+Let $E\subset\R^n$ be a finite union of boxes with $|E|=1$, and set
+\begin{equation}\label{eq:w}
+w:=\sum_{i=1}^n\int_E(1-a_i)_+\,dx .
+\end{equation}
+Then
+\begin{equation}\label{eq:length}
+w^2\le\frac n2\,\big(D_n(E)-H\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the set $\Omega:=\{1,\dots,n\}\times E$ we consider the probability measure $\pi$ defined by
+\[
+\int_\Omega f\,d\pi:=\frac1n\sum_{i=1}^n\int_Ef(i,x)\,dx ,
+\]
+and the function $f(i,x):=a_i(x)/\bar a$, where, by \eqref{eq:M} and \eqref{eq:M-a},
+\[
+\bar a:=\frac1n\sum_{i=1}^n\int_Ea_i\,dx=1+\frac{D_n(E)}n\ge1 .
+\]
+Then $f>0$ and $\int_\Omega f\,d\pi=1$, so that $\pi':=f\pi$ is a probability measure on $\Omega$ and $\pi$ is absolutely continuous with respect to $\pi'$. By Pinsker's inequality (see \cite[Lemma~2.5]{Tsybakov}),
+\[
+\bigg(\int_\Omega(1-f)_+\,d\pi\bigg)^2=\Big(\sup_{G\subset\Omega}|\pi(G)-\pi'(G)|\Big)^2\le\frac12\int_\Omega\log\frac1f\,d\pi .
+\]
+Since $\log\bar a\le\bar a-1$, the right-hand side is
+\[
+\frac12\Big(\log\bar a-\frac Hn\Big)\le\frac{D_n(E)-H}{2\,n} .
+\]
+Since $\bar a\ge1$, we have $(1-a_i)_+\le(1-a_i/\bar a)_+$, and therefore the left-hand side is at least $(w/n)^2$. This proves \eqref{eq:length}.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+In this section we prove Theorem~\ref{thm:main} and Proposition~\ref{prop:small}. We begin with the averaging argument, which estimates the asymmetry of a finite union of boxes in terms of the quantities $S$, $T$ and $w$ introduced in \eqref{eq:SHT} and \eqref{eq:w}. See Figure~\ref{fig:random-box}.
+
+\begin{lemma}\label{lem:overlap}
+Let $E\subset\R^n$ be a finite union of boxes with $|E|=1$. Then
+\begin{equation}\label{eq:overlap}
+\frac{\alpha_n(E)}2\le1-e^{-S-T}+e^{-S}\,w .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\calI$ be the set of the bounded open intervals of $\R$. For every $i\in\{1,\dots,n\}$ we define a measure $\mu_i$ on $\calI$ by setting
+\[
+\int_\calI F\,d\mu_i:=\frac1{M_i}\int_{\R^{n-1}}\sum_{C\in\calC_i(y)}F(C)\,dy
+\]
+for every function $F:\calI\to\R$. Since $\calC_i(y)$ takes finitely many values, $\mu_i$ is a finite combination of Dirac masses, and $\mu_i(\calI)=1$ by \eqref{eq:M}. In other words, we choose at random one of the intervals forming the sections of $E$ in the direction $e_i$, with a probability proportional to the measure of the set of points $y$ at which the interval occurs. We claim that
+\begin{equation}\label{eq:mu}
+\begin{gathered}
+\int_\calI\chi_C(t)\,d\mu_i(C)=\frac{p_i(t)}{M_i},\qquad
+\int_\calI|C|\,d\mu_i(C)=\frac1{M_i},\\
+\int_\calI(|C|-1)_+\,d\mu_i(C)=\frac1{M_i}\int_E(1-a_i)_+\,dx,
+\end{gathered}
+\end{equation}
+where the first identity holds for all but finitely many $t\in\R$. Indeed, $\sum_{C\in\calC_i(y)}\chi_C(t)=\chi_{E^i_y}(t)$ for all but finitely many $t$, and the first identity follows by integrating with respect to $y$ and recalling \eqref{eq:marginals}. The other two identities follow from \eqref{eq:fubini-a} with $g(s)=1/s$ and $g(s)=(1/s-1)_+$, respectively.
+
+Let $\mu:=\mu_1\otimes\dots\otimes\mu_n$ be the product measure on $\calI^n$. For every $\bC=(C_1,\dots,C_n)\in\calI^n$ we consider the box and the unit cube
+\[
+B_\bC:=C_1\times\dots\times C_n,\qquad Q_\bC:=x_\bC+Q_n ,
+\]
+where $x_\bC$ is the center of $B_\bC$. By Fubini's theorem, the first identity in \eqref{eq:mu}, Jensen's inequality and \eqref{eq:T},
+\begin{equation}\label{eq:avg-box}
+\int_{\calI^n}|E\cap B_\bC|\,d\mu(\bC)
+=\int_E\prod_{i=1}^n\frac{p_i(x_i)}{M_i}\,dx
+\ge e^{-S}\exp\bigg(\int_E\log\Big(\prod_{i=1}^np_i(x_i)\Big)\,dx\bigg)=e^{-S-T}.
+\end{equation}
+Next, if $x\in B_\bC\setminus Q_\bC$, then there exists $i$ such that $x_i$ belongs to $C_i$ but not to the interval of length one with the same center. The set of such points $x_i$ has length $(|C_i|-1)_+$. Hence
+\[
+|B_\bC\setminus Q_\bC|\le\sum_{i=1}^n(|C_i|-1)_+\prod_{j\ne i}|C_j| .
+\]
+Integrating with respect to $\mu$ and using the last two identities in \eqref{eq:mu}, we get
+\begin{equation}\label{eq:avg-cut}
+\int_{\calI^n}|B_\bC\setminus Q_\bC|\,d\mu(\bC)\le\sum_{i=1}^n\frac1{M_i}\int_E(1-a_i)_+\,dx\,\prod_{j\ne i}\frac1{M_j}=e^{-S}\,w .
+\end{equation}
+Since $|E\cap Q_\bC|\ge|E\cap B_\bC|-|B_\bC\setminus Q_\bC|$, from \eqref{eq:overlap-alpha}, \eqref{eq:avg-box} and \eqref{eq:avg-cut} we obtain
+\[
+1-\frac{\alpha_n(E)}2\ge\int_{\calI^n}|E\cap Q_\bC|\,d\mu(\bC)\ge e^{-S-T}-e^{-S}\,w ,
+\]
+which is \eqref{eq:overlap}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.6cm,y=3.6cm,line cap=round,line join=round]
+% the set E
+\fill[figteal!14] (0,0) rectangle (1.5,0.4);
+\fill[figteal!14] (0.3,0.4) rectangle (0.7,0.9);
+\fill[figteal!14] (1.0,0.4) rectangle (1.4,0.9);
+% the part of the box outside the cube
+\fill[pattern=north east lines,pattern color=figgray!80] (0,0) rectangle (0.25,0.9);
+\fill[pattern=north east lines,pattern color=figgray!80] (1.25,0) rectangle (1.5,0.9);
+\draw[fig outline] (0,0)--(1.5,0)--(1.5,0.4)--(1.4,0.4)--(1.4,0.9)--(1.0,0.9)--(1.0,0.4)--(0.7,0.4)--(0.7,0.9)--(0.3,0.9)--(0.3,0.4)--(0,0.4)--cycle;
+% a section with two intervals
+\draw[figgray,line width=0.45pt,densely dotted] (-0.12,0.72)--(1.62,0.72);
+\draw[figteal,line width=1.5pt] (0.3,0.72)--(0.7,0.72) (1.0,0.72)--(1.4,0.72);
+\node[fig note,anchor=west,text=figgray] at (1.63,0.72) {$E^1_y$};
+% the box
+\draw[fig reference] (0,0) rectangle (1.5,0.9);
+\node[fig note,anchor=south west,text=figgray] at (0,0.9) {$B_\bC$};
+% the cube
+\draw[draw=figorange,line width=0.9pt] (0.25,-0.05) rectangle (1.25,0.95);
+\node[fig note,anchor=south east,text=figorange] at (1.25,0.95) {$Q_\bC$};
+% the two chosen intervals
+\draw[figpurple,line width=1.5pt] (0,0.18)--(1.5,0.18);
+\node[fig note,anchor=north,text=figpurple] at (0.95,0.17) {$C_1$};
+\draw[figpurple,line width=1.5pt] (0.5,0)--(0.5,0.9);
+\node[fig note,anchor=west,text=figpurple] at (0.51,0.55) {$C_2$};
+\node[fig note,text=figteal] at (0.85,0.3) {$E$};
+\end{tikzpicture}
+\caption{A finite union of boxes $E\subset\R^2$ with $|E|=1$ (shaded). The section $E^1_y$ consists of two intervals. The intervals $C_1$ and $C_2$ are the sides of the box $B_\bC$ (dashed), and $Q_\bC$ is the unit cube with the same center. The hatched region is $B_\bC\setminus Q_\bC$.}
+\label{fig:random-box}
+\end{figure}
+
+By combining Lemma~\ref{lem:entropy}, Lemma~\ref{lem:length} and Lemma~\ref{lem:overlap}, we now prove Theorem~\ref{thm:main} and Proposition~\ref{prop:small} for finite unions of boxes.
+
+\begin{proposition}\label{prop:boxes}
+Let $n\ge2$ and let $E\subset\R^n$ be a finite union of boxes with $|E|=1$. Then
+\begin{equation}\label{eq:boxes}
+\alpha_n^2(E)\le\big(2(n+1)+4b\,(n-1)\big)\,D_n(E),
+\end{equation}
+where $b$ is the constant defined in \eqref{eq:b}, and
+\begin{equation}\label{eq:boxes-lin}
+\alpha_n(E)\le\sqrt{2\,n\,D_n(E)}+2\,n\,D_n(E).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $\alpha:=\alpha_n(E)$ and $D:=D_n(E)$. For every $s\ge0$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:exp-CS}
+1-e^{-s}=\int_0^se^{-\tau}\,d\tau\le\sqrt s\,\bigg(\int_0^se^{-2\tau}\,d\tau\bigg)^{1/2}=\sqrt{\frac s2}\,\sqrt{1-e^{-2s}} .
+\end{equation}
+We write \eqref{eq:overlap} in the form $\alpha/2\le(1-e^{-S})+e^{-S}(1-e^{-T}+w)$ and we apply \eqref{eq:exp-CS} with $s=S$. Since the vector $\big(\sqrt{1-e^{-2S}},e^{-S}\big)$ has norm one, the Cauchy--Schwarz inequality in $\R^2$ gives
+\begin{equation}\label{eq:alpha-sq}
+\frac{\alpha^2}4\le\frac S2+\big(1-e^{-T}+w\big)^2 .
+\end{equation}
+By the definition of $b$ we have $1-e^{-T}\le\sqrt{b\,T}$. Thus \eqref{eq:budget}, \eqref{eq:length} and the Cauchy--Schwarz inequality yield
+\[
+1-e^{-T}+w\le\sqrt{b\,(n-1)\,H}+\sqrt{\frac n2\,(D-H)}\le\sqrt{b\,(n-1)+\frac n2}\;\sqrt D .
+\]
+Since $S\le D$ by \eqref{eq:budget}, from \eqref{eq:alpha-sq} we obtain
+\[
+\frac{\alpha^2}4\le\Big(\frac{n+1}2+b\,(n-1)\Big)\,D ,
+\]
+which is \eqref{eq:boxes}.
+
+To prove \eqref{eq:boxes-lin}, we use the inequality $1-e^{-s}\le s$ in \eqref{eq:overlap}. By \eqref{eq:budget} and \eqref{eq:length} we get
+\[
+\frac\alpha2\le S+T+w\le D+(n-1)\,H+\sqrt{\frac n2\,(D-H)}\le n\,D+\sqrt{\frac{n\,D}2} ,
+\]
+where in the last inequality we used $0\le H\le D$.
+\end{proof}
+
+To pass from finite unions of boxes to general sets of finite perimeter, we use the following approximation lemma.
+
+\begin{lemma}\label{lem:approx}
+Let $E\subset\R^n$ be a set of finite perimeter with $|E|<\infty$. Then there exists a sequence of finite unions of cubes $E_k\subset\R^n$ such that
+\begin{equation}\label{eq:strict}
+\lim_{k\to\infty}|E_k\triangle E|=0,\qquad \lim_{k\to\infty}P_n(E_k)=P_n(E).
+\end{equation}
+Moreover, if $|E|=1$, then the sets $E_k$ can be chosen with $|E_k|=1$.
+\end{lemma}
+
+\begin{proof}
+For every $h>0$, let $f_h$ be the function that equals the average of $\chi_E$ on each half-open cube of the grid $h\big([0,1)^n+\mathbb Z^n\big)$. Then $0\le f_h\le1$ and $f_h\to\chi_E$ in $L^1(\R^n)$ as $h\to0$. Since translation by $he_i$ maps the grid onto itself, it commutes with the averaging operator, which is a contraction in $L^1(\R^n)$. Consequently,
+\begin{equation}\label{eq:shift}
+\|f_h(\cdot+he_i)-f_h\|_{L^1}\le\|\chi_E(\cdot+he_i)-\chi_E\|_{L^1}\le h\,|D_i\chi_E|(\R^n).
+\end{equation}
+For every $\theta\in(0,1)$, set $E_{h,\theta}:=\{f_h>\theta\}$. Since every grid cube contained in $E_{h,\theta}$ contains more than $\theta h^n$ of the mass of $E$, the set $E_{h,\theta}$ is a finite union of cubes. Moreover, for every finite union $G$ of grid cubes,
+\[
+P_n(G)=\frac1{2h}\sum_{i=1}^n\|\chi_G(\cdot+he_i)-\chi_G\|_{L^1},
+\]
+because $\|\chi_G(\cdot+he_i)-\chi_G\|_{L^1}$ equals $h$ times the area of the faces of $G$ orthogonal to $e_i$. Integrating in $\theta$ and using the layer-cake formula together with \eqref{eq:shift}, we obtain
+\begin{align}
+\int_0^1|E_{h,\theta}\triangle E|\,d\theta&=\|f_h-\chi_E\|_{L^1}=:\tau_h\to0,\label{eq:avg-err}\\
+\int_0^1P_n(E_{h,\theta})\,d\theta&=\frac1{2h}\sum_{i=1}^n\|f_h(\cdot+he_i)-f_h\|_{L^1}\le P_n(E).\label{eq:avg-per}
+\end{align}
+Choose $\lambda_h\to\infty$ with $\lambda_h\tau_h\to0$, and select $\theta_h\in(0,1)$ such that the value of $P_n(E_{h,\theta})+\lambda_h|E_{h,\theta}\triangle E|$ at $\theta=\theta_h$ does not exceed its average over $(0,1)$. By \eqref{eq:avg-err} and \eqref{eq:avg-per} we get
+\[
+|E_{h,\theta_h}\triangle E|\le\frac{P_n(E)+\lambda_h\tau_h}{\lambda_h}\to0,\qquad
+\limsup_{h\to0}P_n(E_{h,\theta_h})\le P_n(E).
+\]
+By the lower semicontinuity of $|D_i\,\cdot\,|(\R^n)$ with respect to $L^1$ convergence, we obtain \eqref{eq:strict} along any sequence $h_k\to0$.
+
+If $|E|=1$, the approximants have positive measure for small $h$. Dilating $E_{h,\theta_h}$ by the factor $|E_{h,\theta_h}|^{-1/n}$ gives volume one and preserves the perimeter convergence, since these factors tend to one. Continuity of dilations in $L^1$, together with the triangle inequality, preserves the $L^1$ convergence as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Proposition~\ref{prop:small}]
+Let $E\subset\R^n$ be a set of finite perimeter with $|E|=1$, and let $E_k$ be the sequence of finite unions of cubes given by Lemma~\ref{lem:approx}, with $|E_k|=1$. Proposition~\ref{prop:boxes} gives \eqref{eq:boxes} and \eqref{eq:boxes-lin} for every $E_k$. By \eqref{eq:lip} and \eqref{eq:strict}, $\alpha_n(E_k)\to\alpha_n(E)$ and $D_n(E_k)\to D_n(E)$. Passing to the limit we obtain \eqref{eq:small} and the first inequality in \eqref{eq:main-sharper}.
+
+By \eqref{eq:exp-CS} we have $(1-e^{-t})^2<t/2$ for every $t>0$, hence $b<1/2$. The second inequality in \eqref{eq:main-sharper} is equivalent to $(n-2)(1-2b)\ge0$, while \eqref{eq:main} follows from the first inequality in \eqref{eq:main-sharper}, since $2(n+1)+4b\,(n-1)\le4\,n$. Moreover, setting $s:=\sqrt{2\,n\,D_n(E)}$, \eqref{eq:small} reads $s^2+s\ge\alpha_n(E)$, that is,
+\[
+s\ge\frac{\sqrt{1+4\,\alpha_n(E)}-1}2=\frac{2\,\alpha_n(E)}{1+\sqrt{1+4\,\alpha_n(E)}} ,
+\]
+which is \eqref{eq:small-equiv}.
+
+To prove the upper bound on the constant, let $n$ be even, let $\varepsilon>0$, and let $R_\varepsilon$ be the centered box with $n/2$ sides of length $e^{\varepsilon}$ and $n/2$ sides of length $e^{-\varepsilon}$. Then $|R_\varepsilon|=1$. Since the perimeter of a unit-volume box with sides $\ell_1,\dots,\ell_n$ is $\sum_i1/\ell_i$, we have
+\[
+P_n(R_\varepsilon)-n=\frac n2\big(e^{\varepsilon}+e^{-\varepsilon}\big)-n=n(\cosh\varepsilon-1).
+\]
+On the other hand, the largest intersection of $R_\varepsilon$ with a translate of $Q_n$ has measure $e^{-n\varepsilon/2}$. Therefore
+\[
+\alpha_n(R_\varepsilon)=2\big(1-e^{-n\varepsilon/2}\big),\qquad
+\lim_{\varepsilon\downarrow0}\frac{\alpha_n^2(R_\varepsilon)}{P_n(R_\varepsilon)-n}=\lim_{\varepsilon\downarrow0}\frac{4\big(1-e^{-n\varepsilon/2}\big)^2}{n(\cosh\varepsilon-1)}=2n,
+\]
+so the constant in \eqref{eq:main} cannot exceed $1/(2n)$.
+
+Similarly, for odd $n=2k+1$, let $R_\varepsilon$ have $k$ sides of length $e^{(k+1)\varepsilon}$ and $k+1$ sides of length $e^{-k\varepsilon}$. Again $|R_\varepsilon|=1$, and the perimeter and overlap formulas give
+\begin{align*}
+P_n(R_\varepsilon)-n
+&=k e^{-(k+1)\varepsilon}+(k+1)e^{k\varepsilon}-(2k+1)\\
+&=\frac{k(k+1)(2k+1)}{2}\,\varepsilon^2+O(\varepsilon^3),\\
+\alpha_n(R_\varepsilon)&=2\big(1-e^{-k(k+1)\varepsilon}\big).
+\end{align*}
+Consequently,
+\[
+\lim_{\varepsilon\downarrow0}\frac{\alpha_n^2(R_\varepsilon)}{P_n(R_\varepsilon)-n}
+=\frac{8k(k+1)}{2k+1}=\frac{2(n^2-1)}{n},
+\]
+and the constant in \eqref{eq:main} is at most $n/(8\lfloor n^2/4\rfloor)$.
+\end{proof}
+
+\begin{remark}\label{rem:steps}
+Let $R$ be a box with $|R|=1$ and sides of length $\ell_1,\dots,\ell_n$. Then $a_i=M_i=1/\ell_i$ and $p_i$ is the characteristic function of the $i$-th side divided by $\ell_i$, so that $S=H=T=0$. Thus \eqref{eq:overlap} reduces to $\alpha_n(R)\le2\,w=2\sum_i(1-1/\ell_i)_+$. For the boxes $R_\varepsilon$ with $n$ even we get $\alpha_n(R_\varepsilon)\le n\,(1-e^{-\varepsilon})$, to be compared with the exact value $2\,(1-e^{-n\varepsilon/2})$. Moreover, $w^2=n^2(1-e^{-\varepsilon})^2/4$ and $n\,D_n(R_\varepsilon)/2=n^2(\cosh\varepsilon-1)/2$. Hence both \eqref{eq:overlap} and \eqref{eq:length} are asymptotically equalities along $R_\varepsilon$ as $\varepsilon\downarrow0$, in agreement with the fact that \eqref{eq:small} captures the optimal constant for small asymmetry in even dimension.
+\end{remark}
+
+\begin{remark}\label{rem:first-version}
+In the first version of this paper \cite{Bv1} we proved \eqref{eq:main} with the constant $1/(72\,n)$ in place of $1/(4\,n)$. The proof was by induction on the dimension. A finite union of boxes was regarded as a stack of horizontal layers, in the spirit of the proof of Hadwiger and Ohmann, the deficit was decomposed along the layers, and the asymmetries of the prisms built on the layers were glued with coefficient one. The argument presented here does not use induction, and it gives the sharper estimates \eqref{eq:main-sharper} and \eqref{eq:small}.
+\end{remark}
+
+\section{Euclidean concentration}\label{sec:conc}
+
+We express the union estimate from the proof of \cite[Lemma~4]{BJ} in terms of the volume radius.
+
+\begin{lemma}\label{lem:exterior}
+Let $E\subset\R^n$ be measurable with $|E|=1$. For $\rho>0$, set $F:=E+\rho Q_n$ and suppose that $a:=|F|^{1/n}<\infty$. Then
+\begin{equation}\label{eq:union-radius}
+a\Big(1+\frac{\alpha_n(a^{-1}F)}2\Big)^{1/n}
+\ge \rho+\Big(1+\frac{\alpha_n(E)}2\Big)^{1/n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Brunn--Minkowski, $a\ge1+\rho$. Hence, for every $x\in\R^n$,
+\[
+(E\cup(x+Q_n))+\rho Q_n
+=F\cup(x+(1+\rho)Q_n)\subset F\cup(x+aQ_n).
+\]
+Brunn--Minkowski gives $|F\cup(x+aQ_n)|^{1/n}\ge |E\cup(x+Q_n)|^{1/n}+\rho$.
+For sets $G,B$ of equal finite measure, $|G\cup B|=|G|+\tfrac12|G\triangle B|$. Taking the infimum over $x$ and scaling $F$ by $a^{-1}$ yields \eqref{eq:union-radius}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:BM}]
+Write $\alpha:=\alpha_n(E)$ and $\kappa:=1/(4\,n^2)$. Fix $r>0$, put $E_0:=E$ and $E_\rho:=E+\rho Q_n$ for $0<\rho\le r$, and assume $|E_r|<\infty$ since the case of infinite volume is immediate. Define
+\[
+a_\rho:=|E_\rho|^{1/n},\qquad h_\rho:=a_\rho-1-\rho,\qquad
+\alpha_\rho:=\alpha_n(a_\rho^{-1}E_\rho).
+\]
+For $t=r/(1+r)$ the left-hand side of \eqref{eq:BM} is $(1-t)h_r$. Thus it suffices to show that
+\begin{equation}\label{eq:radius-goal}
+h_r\ge \frac{\kappa\alpha^2}{16}\,\frac{r}{1+r}.
+\end{equation}
+
+For $0\le u<v\le r$, the identity $E_v=E_u+(v-u)Q_n$ and Brunn--Minkowski give $a_v\ge a_u+v-u$. Thus $h_\rho$ is nondecreasing and $h_0=0$.
+
+Fix a differentiability point $\rho\in(0,r)$ of $a$. For every $X\in C_c^1(\R^n;\R^n)$ with values in $Q_n$, the map $\Phi_s(x):=x+sX(x)$ is injective for all sufficiently small $s>0$ and sends $E_\rho$ into $E_{\rho+s}$. By change of variables,
+\[
+a_{\rho+s}^n\ge|\Phi_s(E_\rho)|=a_\rho^n+s\int_{E_\rho}\operatorname{div}X\,dx+O_X(s^2).
+\]
+Passing to the right derivative, we obtain $n a_\rho^{n-1}a_\rho'\ge\int_{E_\rho}\operatorname{div}X\,dx$. The constraint $X(x)\in Q_n$ reads $|X_i|<1/2$ for every $i$, so the components of $X$ can be chosen independently, and the supremum over $X$ of the right-hand side is
+\[
+\frac12\sum_{i=1}^n\sup\Big\{\int_{E_\rho}\partial_i\varphi\,dx:\ \varphi\in C_c^1(\R^n),\ |\varphi|\le1\Big\}.
+\]
+Since $a_\rho'<\infty$, each of these suprema is finite. Hence $E_\rho$ has finite perimeter, the $i$-th supremum equals $|D_i\chi_{E_\rho}|(\R^n)$, and $n a_\rho^{n-1}a_\rho'\ge P_n(E_\rho)$ by \eqref{eq:P}. Since almost every $\rho\in(0,r)$ is a differentiability point of $a$, at these radii Theorem~\ref{thm:main} in the form \eqref{eq:main-scaled} gives
+\begin{equation}\label{eq:radius-growth}
+h_\rho'\ge\frac{P_n(E_\rho)}{n a_\rho^{n-1}}-1\ge\kappa\alpha_\rho^2.
+\end{equation}
+
+Set $\delta:=(1+\alpha/2)^{1/n}-1$. Since $1-q^n\le n(1-q)$ for $0\le q\le1$ and $\alpha\le2$, we have
+\begin{equation}\label{eq:delta-alpha}
+\frac{n\delta}{1+\delta}\ge 1-(1+\delta)^{-n}
+=\frac{\alpha}{2+\alpha}\ge\frac{\alpha}{4}.
+\end{equation}
+If $h_r\ge\delta/2$, then $h_r\ge\alpha/(8n)\ge\kappa\alpha^2/16$, which proves \eqref{eq:radius-goal}.
+Otherwise $h_\rho\le h_r<\delta/2$ and $a_\rho\le(1+\rho)(1+\delta)$ for $0<\rho\le r$. By Lemma~\ref{lem:exterior} and $(1+s)^{1/n}\le1+s/n$ for $s\ge0$,
+\[
+1+\rho+\delta\le a_\rho\Big(1+\frac{\alpha_\rho}{2n}\Big),
+\qquad
+\alpha_\rho\ge\frac{2n(\delta-h_\rho)}{a_\rho}
+\ge\frac{\alpha}{4(1+\rho)},
+\]
+where the last inequality follows from \eqref{eq:delta-alpha}. Since $h$ is nondecreasing, its increment dominates the integral of its derivative even if $h_{0+}>0$. Thus \eqref{eq:radius-growth} gives
+\[
+h_r\ge\int_0^r h_\rho'\,d\rho
+\ge\frac{\kappa\alpha^2}{16}\int_0^r\frac{d\rho}{(1+\rho)^2}
+=\frac{\kappa\alpha^2}{16}\,\frac{r}{1+r}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The argument transfers any admissible coefficient $\kappa$ of $A_{Q_n}(E)^2$ in \eqref{eq:main-scaled} to the coefficient $\kappa/16$ of $t(1-t)\alpha_n^2(E)$ in \eqref{eq:BM}. The case $h_r\ge\delta/2$ uses $\kappa\le 1/n$, which holds since Theorem~\ref{thm:main} gives $\kappa\le 1/(8\lfloor n^2/4\rfloor)$.
+Conversely, a bound of the form \eqref{eq:conc} at small radii, namely $|E+rQ_n|-(1+r)^n\ge c_n r\,\alpha_n^2(E)$ for all sufficiently small $r>0$, implies $P_n(E)-n\ge c_n\alpha_n^2(E)$ for bounded open sets $E$ of unit volume with Lipschitz boundary. Indeed, the anisotropic Minkowski-content identity gives
+\[
+P_n(E)=\lim_{r\downarrow0}\frac{|E+rQ_n|-|E|}{r}.
+\]
+Bounded Lipschitz domains satisfy the classical outer Minkowski-content identity, and \cite[Theorem~3.4 and Remark~3.6]{CLL} transfers it to the closed cube $\overline{Q_n}$. The limit is the same for the open cube, since $E+rQ_n\subset E+r\overline{Q_n}\subset E+r'Q_n$ whenever $0<r<r'$. For general sets of finite perimeter, this passage requires regular approximants because null modifications can change $|E+rQ_n|$.
+\end{remark}
+
+\begin{remark}\label{rem:BMconj}
+In this remark, following \cite{FMPconvex,Har}, the letters $\beta$ and $\sigma$ denote a Brunn--Minkowski deficit and a volume ratio. Moreover, contrary to \eqref{eq:FMP}, here $K$ denotes the arbitrary summand and $L$ the convex one. Let $0<t<1$, $K:=(1-t)E$ and $L:=tQ_n$, so that $|K|^{1/n}+|L|^{1/n}=1$. Write
+\[
+\beta(K,L):=|K+L|^{1/n}-1,\qquad
+\sigma(K,L):=\frac{|K|}{|L|}.
+\]
+Then the relative asymmetry $A(K,L)$, which is $A_L(K)$ in the notation of \eqref{eq:FMP}, equals $\alpha_n(E)$, and $s:=\sigma(K,L)^{1/n}=(1-t)/t$. Since $t(1-t)=s/(1+s)^2\ge\tfrac14\min\{s,s^{-1}\}$, \eqref{eq:BM} gives
+\[
+\beta(K,L)\ge\frac{A(K,L)^2}{64\,n^2}\,\frac{s}{(1+s)^2}
+\ge\frac{A(K,L)^2}{256\,n^2\,\max\{\sigma(K,L),\sigma(K,L)^{-1}\}^{1/n}}.
+\]
+By homogeneity, this gives the form of \cite[Theorem~1.3]{Har} with the conjectured order $n^2$ for any cube and any measurable summand of finite positive measure.
+\end{remark}
+
+\appendix
+
+\section{Cartesian products}\label{sec:products}
+
+In this appendix we show that the entropy method gives the optimal dimensional order in \eqref{eq:FMP} when the Wulff shape is a Cartesian product of convex sets of a fixed dimension. Let $d\ge1$ and $m\ge1$ be integers, and let $N:=dm$. We write the points of $\R^N$ as $x=(x_1,\dots,x_m)$ with $x_i\in\R^d$. Let $K_1,\dots,K_m\subset\R^d$ be open, bounded and convex sets containing the origin, with $|K_i|=1$, and let
+\[
+K:=K_1\times\dots\times K_m\subset\R^N .
+\]
+For a set $E\subset\R^N$ of finite perimeter with $|E|=1$, the quantities in \eqref{eq:FMP} are
+\[
+P_K(E)=\int_{\partial^*E}h_K(\nu_E)\,d\HH^{N-1},\qquad
+\delta_K(E)=\frac{P_K(E)}N-1,\qquad
+A_K(E)=\inf_{x\in\R^N}|E\triangle(x+K)|,
+\]
+where $h_K(\nu):=\sup_{x\in K}\langle x,\nu\rangle$. If $d=1$ and $K_i=(-1/2,1/2)$ for every $i$, then $K=Q_N$, $P_K=P_N$ and $A_K=\alpha_N$.
+
+\begin{theorem}\label{thm:products}
+For every $d\ge1$ there exists a constant $c_d>0$ such that, for every $m\ge1$, every $K=K_1\times\dots\times K_m$ as above, and every set $E\subset\R^N$ of finite perimeter with $|E|=1$,
+\begin{equation}\label{eq:products}
+\delta_K(E)\ge\frac{c_d}{N^2}\,A_K(E)^2 .
+\end{equation}
+Moreover, if $m$ is even, then any constant replacing $c_d/N^2$ in \eqref{eq:products} is at most $1/(2N^2)$.
+\end{theorem}
+
+Thus, for fixed $d$, the order $N^{-2}$ in \eqref{eq:products} is optimal as $m\to\infty$. For $d=2$ the factors can be arbitrary planar convex sets, for instance disks and triangles in the same product. The proof uses \eqref{eq:FMP} in dimension $d$, and it gives the explicit value of $c_d$ in \eqref{eq:cd}. For $d=1$ we find $c_1>1/108$, while Theorem~\ref{thm:main} corresponds to $c_1=1/4$ when $K=Q_N$.
+
+We fix the notation. For $i\in\{1,\dots,m\}$ and $x\in\R^N$ we denote by $\hat x_i\in\R^{N-d}$ the point obtained from $x$ by removing the block $x_i$, and we write $x=(x_i,\hat x_i)$. Let $E\subset\R^N$ be a set of finite perimeter with $|E|=1$. In this appendix we may take a Borel representative of $E$. By Fubini's theorem, sets that agree almost everywhere have sections that agree almost everywhere for almost every transverse point. For $y\in\R^{N-d}$ and $z\in\R^d$ we set
+\[
+E^i_y:=\{\zeta\in\R^d:\ (\zeta,y)\in E\},\qquad v_i(y):=|E^i_y|,\qquad p_i(z):=\big|\{\eta\in\R^{N-d}:\ (z,\eta)\in E\}\big| .
+\]
+By Fubini's theorem, $\int_{\R^{N-d}}v_i\,dy=\int_{\R^d}p_i\,dz=1$ and, for all nonnegative Borel functions $g$,
+\begin{equation}\label{eq:fubini-prod}
+\int_Eg(\hat x_i)\,dx=\int_{\R^{N-d}}g\,v_i\,dy,\qquad \int_Eg(x_i)\,dx=\int_{\R^d}g\,p_i\,dz .
+\end{equation}
+When $0<v_i(y)<\infty$ and $E^i_y$ has finite perimeter, we also set
+\[
+a_i(y):=v_i(y)^{-1/d},\qquad
+\delta_i(y):=\delta_{K_i}(E^i_y)=\frac{P_{K_i}(E^i_y)}{d\,v_i(y)^{(d-1)/d}}-1 .
+\]
+By the Wulff inequality in $\R^d$ we have $\delta_i(y)\ge0$. When $d=1$, every $K_i$ is an open interval of length one. Every set $F\subset\R$ of finite perimeter with $0<|F|<\infty$ agrees almost everywhere with a finite union of bounded open intervals with pairwise disjoint closures, and $P_{K_i}(F)$ is their number. Finally, we set $\psi(s):=s-1-\log s$ for $s>0$. The first lemma is the counterpart of Lemma~\ref{lem:entropy}.
+
+\begin{lemma}\label{lem:prod-dec}
+Let $E\subset\R^N$ be a bounded set of finite perimeter with $|E|=1$. Then, for every $i$ and for almost every $y\in\R^{N-d}$, the section $E^i_y$ has finite perimeter. Moreover, setting
+\[
+J:=-\sum_{i=1}^m\int_{\R^{N-d}}v_i\log v_i\,dy,\qquad
+I_i:=-\int_{\R^d}p_i\log p_i\,dz-\int_{\R^{N-d}}v_i\log v_i\,dy ,
+\]
+we have
+\begin{equation}\label{eq:prod-dec}
+P_K(E)-N=J+d\sum_{i=1}^m\int_{\{v_i>0\}}\big[\psi(a_i)+a_i\,\delta_i\big]\,v_i\,dy
+\end{equation}
+and
+\begin{equation}\label{eq:prod-info}
+0\le I_i\le J\qquad\text{for every }i\in\{1,\dots,m\} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\nu\in\R^N$ we write $\nu=(\nu_1,\dots,\nu_m)$ with $\nu_i\in\R^d$. Since $K$ is a product, $h_K(\nu)=\sum_ih_{K_i}(\nu_i)$. Fix $i$ and denote by $\nu_{E,i}$ the $i$-th block of $\nu_E$. By Vol'pert's theorem for sections of arbitrary codimension \cite[Theorem~2.4]{BCF}, for almost every $y\in\R^{N-d}$ the section $E^i_y$ is a set of finite perimeter in $\R^d$, its reduced boundary coincides up to an $\HH^{d-1}$-null set with the section $(\partial^*E)^i_y$ of $\partial^*E$, and at $\HH^{d-1}$-almost every point of $(\partial^*E)^i_y$ we have $\nu_{E,i}\ne0$ and $\nu_{E^i_y}=\nu_{E,i}/|\nu_{E,i}|$. Moreover, by the coarea formula \cite[Proposition~2.2]{BCF}, for every Borel function $g:\R^N\to[0,\infty]$,
+\[
+\int_{\partial^*E}g\,|\nu_{E,i}|\,d\HH^{N-1}=\int_{\R^{N-d}}\int_{(\partial^*E)^i_y}g(\zeta,y)\,d\HH^{d-1}(\zeta)\,dy .
+\]
+We choose $g:=h_{K_i}(\nu_{E,i})/|\nu_{E,i}|$ on the set where $\nu_{E,i}\ne0$, and $g:=0$ elsewhere. Since $h_{K_i}$ is nonnegative and positively homogeneous of degree one, we obtain
+\[
+\int_{\partial^*E}h_{K_i}(\nu_{E,i})\,d\HH^{N-1}=\int_{\R^{N-d}}P_{K_i}(E^i_y)\,dy .
+\]
+Since $P_{K_i}(E^i_y)=d\,a_i(y)\,(1+\delta_i(y))\,v_i(y)$ when $v_i(y)>0$, and $P_{K_i}(E^i_y)=0$ when $v_i(y)=0$, summing over $i$ we get
+\begin{equation}\label{eq:prod-slicing}
+P_K(E)=\sum_{i=1}^m\int_{\R^{N-d}}P_{K_i}(E^i_y)\,dy=d\sum_{i=1}^m\int_{\{v_i>0\}}a_i\,(1+\delta_i)\,v_i\,dy .
+\end{equation}
+Since $E$ is bounded, the functions $v_i$ and $p_i$ are bounded and have compact support. Thus $J$ and $I_i$ are finite. Since $\int v_i\,dy=1$ and $\log a_i=-(\log v_i)/d$, we have
+\[
+d\sum_{i=1}^m\int_{\{v_i>0\}}\psi(a_i)\,v_i\,dy=d\sum_{i=1}^m\int_{\{v_i>0\}}a_i\,v_i\,dy-N-J ,
+\]
+and \eqref{eq:prod-dec} follows from \eqref{eq:prod-slicing}.
+
+To prove \eqref{eq:prod-info} we argue as in the proof of Lemma~\ref{lem:entropy}. For $A\subset\{1,\dots,m\}$ we denote by $x_A$ the vector of the blocks $x_i$ with $i\in A$, and by $p_A$ the density of the projection of $E$ onto the space of the variables $x_A$, with $p_\emptyset:=1$ and $p_{\{1,\dots,m\}}:=\chi_E$. All these densities are bounded and have compact support. Let $j\notin A$. For almost every $z$ with $p_A(z)>0$, the probability density $\zeta\mapsto p_{A\cup\{j\}}(z,\zeta)/p_A(z)$ on $\R^d$ is an average of the probability densities $\chi_{E^j_y}/v_j(y)$, with respect to the probability measure $p_A(z)^{-1}v_j(y)\,dy'$, where $y'$ denotes the variables different from $x_A$ and $x_j$, and $y=(z,y')$. The argument used for \eqref{eq:cond}, based on the concavity of $s\mapsto-s\log s$, now gives
+\begin{equation}\label{eq:prod-cond}
+\int_E\log\frac{p_A(x_A)}{p_{A\cup\{j\}}(x_{A\cup\{j\}})}\,dx\ge\int_E\log v_j(\hat x_j)\,dx=\int_{\R^{N-d}}v_j\log v_j\,dy ,
+\end{equation}
+where the last equality follows from \eqref{eq:fubini-prod}, applied to the positive and to the negative part of $\log v_j$. With $A=\emptyset$ and $j=i$, \eqref{eq:prod-cond} is the inequality $I_i\ge0$. Let now $j_1,\dots,j_m$ be an enumeration of $\{1,\dots,m\}$ with $j_1=i$, and let $A_k:=\{j_1,\dots,j_k\}$. As in the proof of Lemma~\ref{lem:entropy}, the telescoping identity and \eqref{eq:prod-cond}, applied with $A=A_{k-1}$ and $j=j_k$ for $k\ge2$, give
+\[
+-\int_{\R^d}p_i\log p_i\,dz\le-\sum_{j\ne i}\int_{\R^{N-d}}v_j\log v_j\,dy ,
+\]
+that is, $I_i\le J$.
+\end{proof}
+
+The second lemma estimates how much of a section lies outside a translate of the corresponding factor. Let $C_0(d)$ be the constant of \cite[Theorem~1.1]{FMP} in dimension $d\ge2$, namely
+\begin{equation}\label{eq:C0}
+C_0(d):=\frac{181\,d^7}{\big(2-2^{(d-1)/d}\big)^{3/2}}\quad\text{for }d\ge2,\qquad C_0(1):=2 ,
+\end{equation}
+see \cite[eq.~(1.12)]{FMP}, and let
+\begin{equation}\label{eq:Lambda}
+\Lambda_d:=\max\Big\{\sqrt{\tfrac12\,C_0(d)^2+2\,d^2},\ \big(\log2-\tfrac12\big)^{-1/2}\Big\} .
+\end{equation}
+
+\begin{lemma}\label{lem:fit}
+Let $d\ge1$, let $L\subset\R^d$ be an open, bounded and convex set containing the origin with $|L|=1$, and let $F\subset\R^d$ be a set of finite perimeter with $0<|F|<\infty$. Set $a:=|F|^{-1/d}$ and $\delta:=\delta_L(F)$. Then
+\begin{equation}\label{eq:fit}
+\inf_{z\in\R^d}\frac{|F\setminus(z+L)|}{|F|}\le\Lambda_d\,\sqrt{\psi(a)+a\,\delta} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\eta$ be the left-hand side of \eqref{eq:fit}. We first show that
+\begin{equation}\label{eq:fit-scaled}
+\inf_{z\in\R^d}\frac{|F\setminus(z+a^{-1}L)|}{|F|}\le\frac{C_0(d)}2\,\sqrt\delta .
+\end{equation}
+Since $|a^{-1}L|=|F|$, we have $|F\triangle(z+a^{-1}L)|=2\,|F\setminus(z+a^{-1}L)|$. Hence the left-hand side of \eqref{eq:fit-scaled} is $A_L(F)/2$, and for $d\ge2$ \eqref{eq:fit-scaled} is \cite[Theorem~1.1]{FMP}. If $d=1$, then $F$ is equivalent to the union of $k\ge1$ intervals with pairwise disjoint closures, and $\delta=k-1$. If $k=1$, the left-hand side of \eqref{eq:fit-scaled} is zero. If $k\ge2$, it is at most $1\le\sqrt\delta$.
+
+Since $L$ is convex and contains the origin, $a^{-1}L\subset L$ if $a\ge1$, while $L\subset a^{-1}L$ and $|a^{-1}L\setminus L|=|F|-1$ if $a<1$. Therefore, by \eqref{eq:fit-scaled},
+\[
+\eta\le\frac{C_0(d)}2\,\sqrt\delta+(1-a^d)_+ .
+\]
+If $a\ge1$, then $\eta\le C_0(d)\sqrt{a\,\delta}/2$, and \eqref{eq:fit} holds. If $1/2\le a<1$, we use the inequalities $\delta\le2\,a\,\delta$, $1-a^d\le d\,(1-a)$ and
+\[
+\psi(a)=\int_a^1\frac{1-s}s\,ds\ge\int_a^1(1-s)\,ds=\frac{(1-a)^2}2 .
+\]
+By the Cauchy--Schwarz inequality we get
+\[
+\eta\le\frac{C_0(d)}{\sqrt2}\,\sqrt{a\,\delta}+\sqrt2\,d\,\sqrt{\psi(a)}\le\sqrt{\tfrac12\,C_0(d)^2+2\,d^2}\;\sqrt{\psi(a)+a\,\delta} .
+\]
+Finally, if $a<1/2$, then $\psi(a)\ge\psi(1/2)=\log2-1/2$, because $\psi$ is decreasing in $(0,1)$, and \eqref{eq:fit} follows from $\eta\le1$.
+\end{proof}
+
+The last lemma is an elementary inequality for the relative entropy.
+
+\begin{lemma}\label{lem:tilt}
+Let $p$ and $q$ be probability densities on $\R^d$ such that $q=0$ almost everywhere in $\{p=0\}$, and let $G\subset\R^d$ be a Borel set. Then
+\begin{equation}\label{eq:tilt}
+\gamma\int_Gp\,dz\le\int_{\{q>0\}}q\log\frac qp\,dz+\int_Gq\,dz,\qquad\gamma:=1-e^{-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The negative part of $q\log(q/p)$ is integrable, since $q\log(q/p)\ge q-p$. Thus we may assume that the first integral on the right-hand side of \eqref{eq:tilt} is finite. Set $\sigma:=\int_Gp\,dz$. Since $\int_{\R^d}e^{-\chi_G}p\,dz=1-\gamma\,\sigma$, the function $\tilde p:=e^{-\chi_G}p/(1-\gamma\,\sigma)$ is a probability density. By Jensen's inequality,
+\[
+\int_{\{q>0\}}q\log\frac{\tilde p}q\,dz\le\log\int_{\{q>0\}}\tilde p\,dz\le0 .
+\]
+Hence
+\[
+0\le\int_{\{q>0\}}q\log\frac q{\tilde p}\,dz=\int_{\{q>0\}}q\log\frac qp\,dz+\int_Gq\,dz+\log(1-\gamma\,\sigma),
+\]
+and \eqref{eq:tilt} follows from $-\log(1-\gamma\,\sigma)\ge\gamma\,\sigma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:products}]
+We divide the proof into three steps.
+
+\emph{Step 1.} We prove \eqref{eq:products} for bounded sets. Let $E\subset\R^N$ be a bounded set of finite perimeter with $|E|=1$, and set $D:=P_K(E)-N=N\,\delta_K(E)$. Fix $i\in\{1,\dots,m\}$ and let
+\[
+\tau_i:=\inf_{z\in\R^d}\int_{\R^d\setminus(z+K_i)}p_i\,d\zeta .
+\]
+By \eqref{eq:fubini-prod}, for almost every $y$ with $v_i(y)>0$ the function $p_i$ is positive almost everywhere in $E^i_y$. For such $y$ and for $z\in\R^d$ we apply Lemma~\ref{lem:tilt} with $p=p_i$, $q=\chi_{E^i_y}/v_i(y)$ and $G=\R^d\setminus(z+K_i)$. Since the left-hand side of \eqref{eq:tilt} is at least $\gamma\,\tau_i$, taking the infimum over $z$ on the right-hand side and using Lemma~\ref{lem:fit} with $L=K_i$ and $F=E^i_y$, we get
+\[
+\gamma\,\tau_i\le\frac1{v_i(y)}\int_{E^i_y}\log\frac1{v_i(y)\,p_i(\zeta)}\,d\zeta+\Lambda_d\,\sqrt{\psi(a_i(y))+a_i(y)\,\delta_i(y)} .
+\]
+We multiply by $v_i(y)$ and integrate over $\{v_i>0\}$. By \eqref{eq:fubini-prod} the first term on the right-hand side becomes
+\[
+\int_E\log\frac1{v_i(\hat x_i)\,p_i(x_i)}\,dx=I_i .
+\]
+Summing over $i$, and using \eqref{eq:prod-info}, the Cauchy--Schwarz inequality, $\int v_i\,dy=1$ and \eqref{eq:prod-dec}, we obtain
+\begin{equation}\label{eq:prod-tau}
+\gamma\sum_{i=1}^m\tau_i\le m\,J+\Lambda_d\,\bigg(m\sum_{i=1}^m\int_{\{v_i>0\}}\big[\psi(a_i)+a_i\,\delta_i\big]\,v_i\,dy\bigg)^{1/2}
+= m\,J+\Lambda_d\,\sqrt{\frac md\,(D-J)} .
+\end{equation}
+On the other hand, for every $z=(z_1,\dots,z_m)\in\R^N$ we have
+\[
+E\setminus(z+K)\subset\bigcup_{i=1}^m\{x\in E:\ x_i\notin z_i+K_i\},
+\]
+and the $i$-th set on the right-hand side has measure $\int_{\R^d\setminus(z_i+K_i)}p_i\,d\zeta$ by \eqref{eq:fubini-prod}. Since $|E\triangle(z+K)|=2\,|E\setminus(z+K)|$, taking the infimum over $z$ we get $A_K(E)\le2\sum_i\tau_i$. Recalling that $0\le J\le D$ by \eqref{eq:prod-info} and \eqref{eq:prod-dec}, from \eqref{eq:prod-tau} we deduce
+\[
+\frac\gamma2\,A_K(E)\le m\,D+\Lambda_d\,\sqrt{\frac{m\,D}d} .
+\]
+If $m\,D\le1$, then $m\,D\le\sqrt{m\,D}$ and therefore
+\begin{equation}\label{eq:prod-final}
+A_K(E)\le\frac2\gamma\,\Big(1+\frac{\Lambda_d}{\sqrt d}\Big)\,\sqrt{m\,D} .
+\end{equation}
+If $m\,D>1$, then \eqref{eq:prod-final} holds because $A_K(E)\le2$. Since $m\,D=m\,N\,\delta_K(E)=N^2\delta_K(E)/d$, \eqref{eq:prod-final} is \eqref{eq:products} with
+\begin{equation}\label{eq:cd}
+c_d:=\frac{d\,\gamma^2}{4\,\big(1+\Lambda_d/\sqrt d\,\big)^2} .
+\end{equation}
+
+\emph{Step 2.} We remove the assumption that $E$ is bounded. Let $E\subset\R^N$ be a set of finite perimeter with $|E|=1$, and let $B_r$ be the ball of radius $r$ centered at the origin. For almost every $r>0$ we have $\HH^{N-1}(\partial^*E\cap\partial B_r)=0$, and the formula for the Gauss--Green measure of an intersection (see \cite[Section~16.1]{Maggi}) gives
+\[
+P_K(E\cap B_r)\le P_K(E)+\Big(\max_{|\nu|=1}h_K(\nu)\Big)\,\HH^{N-1}(E^{(1)}\cap\partial B_r),
+\]
+where $E^{(1)}$ is the set of the points of density one of $E$. Since $\int_0^\infty\HH^{N-1}(E^{(1)}\cap\partial B_r)\,dr=|E|<\infty$, there exists a sequence $r_k\to\infty$ such that $|E\cap B_{r_k}|\to1$ and $\limsup_kP_K(E\cap B_{r_k})\le P_K(E)$. Let $E_k:=|E\cap B_{r_k}|^{-1/N}(E\cap B_{r_k})$. Then $|E_k|=1$, $|E_k\triangle E|\to0$ and $\limsup_k\delta_K(E_k)\le\delta_K(E)$. As in \eqref{eq:lip}, $|A_K(E_k)-A_K(E)|\le|E_k\triangle E|$. Therefore \eqref{eq:products} for $E$ follows from Step~1 applied to the sets $E_k$.
+
+\emph{Step 3.} We prove the last assertion. Let $m$ be even, let $t>0$, and let
+\[
+R_t:=s_1K_1\times\dots\times s_mK_m,\qquad s_i:=e^{t}\ \text{ for }i\le m/2,\qquad s_i:=e^{-t}\ \text{ for }i>m/2 .
+\]
+Then $|R_t|=1$. The section of $R_t$ in the $i$-th block is $s_iK_i$ for $y\in\prod_{j\ne i}s_jK_j$, and it is empty otherwise. Since equality holds in the Wulff inequality for the Wulff shape, $P_{K_i}(s_iK_i)=d\,s_i^{d-1}$, and \eqref{eq:prod-slicing} gives
+\[
+P_K(R_t)=\sum_{i=1}^md\,s_i^{d-1}\prod_{j\ne i}s_j^d=d\sum_{i=1}^m\frac1{s_i}=N\cosh t .
+\]
+Moreover, for every $z\in\R^N$,
+\[
+|R_t\cap(z+K)|=\prod_{i=1}^m|s_iK_i\cap(z_i+K_i)|\le\prod_{i>m/2}s_i^d=e^{-Nt/2},
+\]
+with equality for $z=0$, since $e^{-t}K_i\subset K_i\subset e^tK_i$. Hence
+\[
+\delta_K(R_t)=\cosh t-1,\qquad A_K(R_t)=2\,\big(1-e^{-Nt/2}\big),\qquad
+\lim_{t\downarrow0}\frac{\delta_K(R_t)}{A_K(R_t)^2}=\frac1{2N^2} ,
+\]
+and the proof is complete.
+\end{proof}
+
+\begin{remark}\label{rem:products-general}
+The normalizations in Theorem~\ref{thm:products} are not restrictive. Indeed, $P_K$ does not change if a factor $K_i$ is translated, because $\int_{\partial^*E}\nu_E\,d\HH^{N-1}=0$. Moreover, the deficit and the asymmetry in \eqref{eq:FMP} are invariant under the transformation $(E,K)\mapsto(\Phi(E),\Phi(K))$, for every invertible linear map $\Phi$, since $P_{\Phi(K)}(\Phi(E))=|\det\Phi|\,P_K(E)$. Choosing $\Phi(x):=(\lambda_1x_1,\dots,\lambda_mx_m)$ with $\lambda_i:=|K_i|^{-1/d}$, and then rescaling $E$, we see that \eqref{eq:FMP} holds with $C(N)=N^2/c_d$ whenever $K$ is the product of $m$ open, bounded and convex subsets of $\R^d$, and $E\subset\R^N$ is a set of finite perimeter with $0<|E|<\infty$.
+
+The same proof applies to factors of different dimensions. If $K_i\subset\R^{d_i}$ with $1\le d_i\le d$ and $N=d_1+\dots+d_m$, then \eqref{eq:prod-dec} holds with $d_i$ inside the sum, and the argument above gives $A_K(E)\le2\,\gamma^{-1}(1+\Lambda_d)\sqrt{m\,D}$, since $\Lambda_{d_i}\le\Lambda_d$. Since $m\,D\le N^2\delta_K(E)$, we obtain \eqref{eq:products} with $c_d$ replaced by $\gamma^2/(4\,(1+\Lambda_d)^2)$.
+\end{remark}
+
+\begin{remark}\label{rem:products-cube}
+For $d=1$ and $K=Q_N$ the proof of Theorem~\ref{thm:products} is not the proof of Theorem~\ref{thm:main}. In Section~\ref{sec:entropy} the sections are split into the intervals that form them, while here a section is compared with a single interval. Moreover, in Lemma~\ref{lem:overlap} the cube is built from intervals chosen at random, while here the translation is chosen through the marginals $p_i$. The constant $c_1$ given by \eqref{eq:cd} is smaller than $1/4$.
+\end{remark}
+
+
+\section*{Acknowledgments}
+
+This work was supported in part by a grant of access to OpenAI models
+through the ChatGPT for Academic Researchers program.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bv1} M. Barchiesi. Quantitative stability of the cube Wulff inequality with optimal dimensional dependence. Preprint, version of November 23, 2026, \url{https://cvgmt.sns.it/paper/8281/}
+
+\bibitem{BBJ}
+M.~Barchiesi, A.~Brancolini, and V.~Julin. Sharp dimension free quantitative estimates for the Gaussian isoperimetric inequality.
+\emph{Ann. Probab.}, 45, 668--697 (2017).
+%\url{https://doi.org/10.1214/15-AOP1072}.
+
+\bibitem{BCF} M. Barchiesi, F. Cagnetti \& N. Fusco. Stability of the Steiner symmetrization of convex sets. \emph{J. Eur. Math. Soc. (JEMS)}, 15, 1245--1278 (2013).
+
+\bibitem{BJ} M. Barchiesi \& V. Julin. Robustness of the Gaussian concentration inequality and the Brunn-Minkowski inequality. \emph{Calc. Var. Partial Differential Equations}, 56, Art. 80 (2017).
+
+\bibitem{CLL} A. Chambolle, S. Lisini \& L. Lussardi. A remark on the anisotropic outer Minkowski content. \emph{Adv. Calc. Var.}, 7(2), 241--266 (2014). %
+
+\bibitem{EFKY} D. Ellis, E. Friedgut, G. Kindler \& A. Yehudayoff. Geometric stability via information theory. \emph{Discrete Anal.}, 2016:10, 28~pp.
+
+\bibitem{FMPconvex} A. Figalli, F. Maggi \& A. Pratelli. A refined Brunn-Minkowski inequality for convex sets. \emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire}, 26, 2511--2519 (2009).
+
+\bibitem{FMP} A. Figalli, F. Maggi \& A. Pratelli. A mass transportation approach to quantitative isoperimetric inequalities. \emph{Invent. Math.}, 182, 167--211 (2010).
+
+\bibitem{FvHT1} A. Figalli, P. van Hintum \& M. Tiba. Sharp quantitative stability of the Brunn-Minkowski inequality. Preprint (2023), \url{https://arxiv.org/abs/2310.20643}
+
+\bibitem{FvHT2} A. Figalli, P. van Hintum \& M. Tiba. Sharp stability of the Brunn-Minkowski inequality via optimal mass transportation. Preprint (2024), \url{https://arxiv.org/abs/2407.10932}
+
+\bibitem{Fuglede} B. Fuglede. Stability in the isoperimetric problem for convex or nearly spherical domains in $\R^n$. \emph{Trans. Amer. Math. Soc.}, 314(2), 619--638 (1989).
+
+\bibitem{FuMP} N. Fusco, F. Maggi \& A. Pratelli. The sharp quantitative isoperimetric inequality. \emph{Ann. of Math.}, 168, 941--980 (2008).
+
+\bibitem{Gardner} R. J. Gardner. The Brunn-Minkowski inequality. \emph{Bull. Amer. Math. Soc. (N.S.)}, 39, 355--405 (2002).
+
+\bibitem{Gori} M. Gori. On Quantitative Stability for the Isoperimetric Inequality. Master's thesis, Universit\`a degli Studi di Pisa, academic year 2025--2026.
+
+\bibitem{Har} D. Harutyunyan. Quantitative anisotropic isoperimetric and Brunn-Minkowski inequalities for convex sets with improved defect estimates. \emph{ESAIM Control Optim. Calc. Var.}, 24, 479--494 (2018).
+
+\bibitem{KM} A. V. Kolesnikov \& E. Milman. Local $L^p$-Brunn-Minkowski inequalities for $p<1$. \emph{Mem. Amer. Math. Soc.}, 277, no.~1360 (2022). 
+
+\bibitem{Maggi} F. Maggi. Sets of finite perimeter and geometric variational problems. An introduction to geometric measure theory. Cambridge Studies in Advanced Mathematics, 135. Cambridge University Press, Cambridge (2012).
+
+\bibitem{Segal} A. Segal. Remark on stability of Brunn-Minkowski and isoperimetric inequalities for convex bodies. In \emph{Geometric aspects of functional analysis}, Lecture Notes in Math. 2050, Springer, Heidelberg (2012), 381--391.
+
+\bibitem{Tsybakov} A. B. Tsybakov. Introduction to nonparametric estimation. Springer Series in Statistics. Springer, New York (2009).
+
+\end{thebibliography}
+
+\end{document}

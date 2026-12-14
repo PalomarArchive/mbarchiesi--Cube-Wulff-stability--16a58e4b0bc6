@@ -1,0 +1,936 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantitative Stability of the Cube Wulff Inequality (second version)"
+  description: >-
+    Lean 4 formalization of the second version of M. Barchiesi's "Quantitative
+    Stability of the Cube Wulff Inequality with Optimal Dimensional Dependence"
+    (2026). For every dimension n >= 2 and every Lebesgue null-measurable set E
+    in R^n of unit volume and finite anisotropic perimeter P_n(E) with respect
+    to the open unit cube Q_n = (-1/2, 1/2)^n, the deficit controls the square
+    of the Fraenkel asymmetry alpha_n(E): P_n(E) - n >= alpha_n(E)^2 / (4 n).
+    More precisely, alpha_n(E)^2 <= (2(n+1) + 4b(n-1)) (P_n(E) - n), where
+    b = max_{t>0} (1 - e^{-t})^2 / t, and any constant replacing
+    1/(4n) is at most n / (8 floor(n^2/4)), so the order 1/n is optimal.
+    Proposition 1 gives the small-asymmetry estimate
+    alpha_n(E) <= sqrt(2n D) + 2n D with D = P_n(E) - n, whose coefficient
+    1/(2n) is optimal for small asymmetry in even dimension. The proof for
+    finite unions of boxes is the entropy argument of the paper, carried out
+    combinatorially on a rectangular grid, followed by strict approximation by
+    finite unions of cubes. The quantitative Brunn–Minkowski inequality of
+    Theorem 2, with constant 64 n^2, and its parallel-volume corollary are
+    proved assuming the cube case of Barchiesi–Julin's Lemma 3. Theorem 3 of
+    the appendix (Wulff shapes K = K_1 x ... x K_m that are products of convex
+    sets of dimension d) is proved with a distributional anisotropic
+    perimeter: P_K(E) - N >= c_d A_K(E)^2 / N with N = dm, and the order N^-2
+    is optimal for even m. For d >= 2 it takes the quantitative Wulff
+    inequality of Figalli–Maggi–Pratelli in dimension d as a hypothesis; for
+    d = 1 it is unconditional.
+  authors:
+    - "Marco Barchiesi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Marco Barchiesi"
+
+classification:
+  arxiv: ["math.AP", "math.MG"]
+  msc2020: ["49Q20", "52A40"]
+
+sources:
+  - title: "Quantitative Stability of the Cube Wulff Inequality with Optimal Dimensional Dependence (second version)"
+    authors:
+      - "Marco Barchiesi"
+    id: "https://cvgmt.sns.it/paper/8281/"
+    type: "article"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1, Proposition 1, Lemmas 1–5 and Proposition 2 of the second
+      version are proved with the distributional perimeter (2). Theorem 2 and
+      its volume corollary (11) are proved from the cube case of
+      Barchiesi–Julin's Lemma 3. Appendix A uses a distributional anisotropic
+      perimeter. Lemma 6 is proved for bounded Borel sets. Lemma 7 is proved
+      for Borel sets, and Lemma 8 for normalized indicator densities with
+      finite relative entropy. Theorem 3, Lemma 7 and Step 1 of the proof take
+      the Figalli–Maggi–Pratelli inequality in dimension d >= 2 as a
+      hypothesis. The sharpness assertion of Theorem 3 for even m and the
+      case d = 1 are unconditional. The last sentence of Remark 7 is proved. Remarks
+      1–3, Remark 6 (apart from the homogeneity of
+      P_K under dilations) and the comparison of proofs in Remark 7 are not
+      formalized.
+    author_endorsement: "participated"
+  - title: "Quantitative Stability of the Cube Wulff Inequality with Optimal Dimensional Dependence (first version)"
+    authors:
+      - "Marco Barchiesi"
+    id: "https://cvgmt.sns.it/paper/8281/"
+    type: "article"
+    relationship: "background"
+    note: >-
+      The first version proves (4) with the constant 1/(72 n) by induction on
+      the dimension. Its formalization is the separate Lake package in
+      ../../v1/lean (library CubeWulff). The analytic, approximation, sharpness
+      and Section 4 modules of this package are adapted from it.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "../../v1/lean"
+    relationship: "builds-on"
+    note: >-
+      Formalization of the first version (library CubeWulff). Seventy-eight
+      module names of CubeWulffV2 are shared with it, as are the six
+      Prékopa–Leindler modules. Sixty-one of the seventy-eight are identical up
+      to the namespace; the other seventeen were changed, among them Target and
+      Main for the new Theorem 1 and the Section 4 modules whose constants
+      depend on its coefficient. The induction on the dimension (stacks,
+      prisms, gluing) is not carried over. This package does not depend on the
+      first one.
+  - id: "https://github.com/scottnarmstrong/EllipticRegularityLean/tree/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002"
+    relationship: "adapts"
+    note: >-
+      The proof of the qualitative cube Brunn–Minkowski bound used in Lemma 5
+      adapts the Prékopa–Leindler proof and the positive-volume
+      Brunn–Minkowski argument from EllipticRegularityLean by Scott Armstrong,
+      Tuomo Kuusi and Amélie Loher (Apache-2.0).
+
+status:
+  scope: >-
+    Theorem 1 and Proposition 1 are proved unconditionally for all dimensions
+    n >= 2 under the dual distributional definition of the anisotropic
+    perimeter P_n(E) = (1/2) sum_i |D_i chi_E|(R^n), where |D_i chi_E|(R^n) is
+    the supremum of |int_E partial_i phi| over compactly supported C^1 scalar
+    test functions bounded by 1. MainLowerBoundSharp states the first
+    inequality of (6) for every constant b with (1 - e^{-t})^2 <= b t for all
+    t > 0. The constant of (5), defined as a supremum, is proved to be an
+    attained maximum, the least such constant, and to satisfy
+    0.4072 < b <= 12/25. Both inequalities of (6) with this exact constant
+    are proved. The decimal approximations and maximizer equation are
+    outside the formal scope. Lemmas 1–3 and Proposition 2 use rectangular
+    grid cells, where the paper's integrals become finite sums. Finite unions
+    of open boxes are represented by such grid unions up to null sets.
+    Lemma 4 (strict approximation by finite unions of cubes, with exact unit
+    volume) is proved in every dimension n >= 1. The equality case, the scaled
+    form (7) and the sharpness examples for Theorems 1 and 2 are proved.
+    Lemma 5 and the monotonicity of the volume-radius excess are proved.
+    Assuming the cube specialization of Barchiesi–Julin's Lemma 3, the
+    differential inequality (43) yields (42), Theorem 2 (equation (10)) and the
+    volume corollary (11). The pointwise converse in Remark 4 uses the
+    classical closed-cube outer Minkowski-content identity for bounded
+    Lipschitz open sets as an accepted external result. Remarks 4 and 5 are
+    otherwise proved, conditionally on Theorem 2 where they use it. In
+    Appendix A the anisotropic perimeter for an open, bounded, convex set K
+    containing the origin is defined as the supremum of int_E div X over
+    compactly supported C^1 vector fields X with values in the closure of K;
+    the reduced-boundary formula int h_K(nu_E) dH^{N-1} is not formalized.
+    Theorem 3 (stability with constant c_d / N^2 and, for even m, the bound
+    1/(2N^2) on any admissible constant) is proved for every d >= 1 assuming
+    QuantitativeWulff d (fmpConstant d) for Borel sets, a transcription of
+    Figalli–Maggi–Pratelli, Theorem 1.1 and eq. (1.12), for this definition
+    of P_K. The premise is proved for d = 1 (quantitativeWulff_one), so
+    Theorem 3 is unconditional for d = 1, and the sharpness part for even m
+    is unconditional for every d. For bounded Borel sets, Lemma 6 covers
+    section finiteness over the complementary-coordinate base, the summed
+    identity (47), the entropy inequalities (48), and the distributional
+    slicing identity (49) via two inequalities. Lemma 7 for Borel sets uses
+    the same quantitative Wulff premise, which is proved in dimension one.
+    Lemma 8 is proved with q the normalized indicator of a measurable set
+    on which p is positive almost everywhere and log p is integrable. The
+    cube case of the appendix and both bounds on c_1 are proved. Not
+    formalized: Remark 1 (probabilistic interpretation); Remark
+    2 (the box computation); Remark 3 (history of the paper); Remark 6
+    (normalizations and factors of different dimensions), apart from the
+    homogeneity of P_K under dilations; the comparison of the two proofs in
+    Remark 7.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Carbon", "Gemini 4 Argon", "ChatGPT 6.2 Astra", "GPT 6.2 Sol"]
+      framework: "n/a"
+      tool_setup: >-
+        Part of the proof was imported from the formalization of the first
+        version. The new parts were formalized by Claude Fable 5.2
+        orchestrating Claude Opus 5.5 subagents, and also Gemini 4 Carbon and
+        Gemini 4 Argon subagents. ChatGPT 6.2 Astra then checked the
+        formalization. GPT 6.2 Sol agents reviewed it against the manuscript
+        and contributed two public declarations for Lemma 6 in
+        CubeWulffV2.Products.LemmaSix: the exact summed deficit identity
+        and almost-everywhere section finiteness over the complementary base.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The proof of Theorem 1 is decomposed into: a rectangular-grid encoding of
+    runs, marginals and the entropy quantities S, H, T and w; the entropy
+    budget (Lemma 1); a self-contained finite Pinsker inequality (Lemma 2);
+    the averaging over random runs (Lemma 3); the scalar algebra of
+    Proposition 2; and strict approximation by grid thresholding (Lemma 4),
+    carried over from the first formalization. The proof of Theorem 3 is
+    decomposed into the splitting of P_K into blocks, the two slicing
+    inequalities, the entropy inequalities of Lemma 6, the fit estimate of
+    Lemma 7 and the normalized-indicator case of Lemma 8 with finite relative
+    entropy. It then uses the estimate for one block, the marginal bound
+    A_K(E) <= 2 sum tau_i, the scalar algebra, the truncation of Step 2 and
+    the box family of Step 3.
+
+fidelity:
+  divergences: >-
+    The anisotropic perimeter is formalized directly by formula (2) of the
+    paper in dual distributional form; the reduced-boundary representation is
+    background. Finite unions of boxes are represented as unions of cells of
+    a rectangular grid up to null sets. The intervals C_i(x) are the maximal
+    runs of occupied cells along a grid line. On a finite box union, the
+    entropy integrals are sums over cells. The quantity M_i is defined by (18) and
+    identified with half the directional perimeter by (15). In Lemma 1 the
+    inequalities H <= S and T >= 0 are proved with log x <= x - 1 instead of
+    Jensen's inequality, and (24) is proved by applying log x <= x - 1 to the
+    ratio p_{A+j} |C_j| / p_A after a reindexing along runs, instead of
+    Jensen's inequality for -s log s. Pinsker's inequality is proved for
+    finite weighted sums, since Mathlib does not contain it. Lemma 3 is
+    proved as the existence of one choice of runs at least as good as the
+    average, with weights given by finite products. The constant b enters
+    Theorem 1 through MainLowerBoundSharp, quantified over all admissible
+    constants; the statement with the specific constant of (5) is
+    mainLowerBound_entropyConstant. For (43) the Lean proof uses the cube
+    specialization of Barchiesi–Julin's Lemma 3 instead of the manuscript's
+    perturbation and Jacobian argument. In Lemma 5 and Theorem 2 the
+    expansion uses the given Lebesgue representative, and at radius zero the
+    parallel set is E itself. In Appendix A, P_K is defined distributionally
+    and the premise for d >= 2 is Figalli–Maggi–Pratelli's theorem stated for
+    this definition; its identification with the reduced-boundary perimeter
+    is standard but not formalized. The slicing identity (49) is proved as
+    two inequalities, the lower bound by gluing near-optimal fields on the
+    sections with a countable norming family instead of Vol'pert's theorem
+    and the coarea formula. The summed identity (47) uses both slicing
+    inequalities; Step 1 needs only P_K(E) >= sum_i int P_{K_i}(E^i_y) dy
+    and the blockwise identities. The integrals of Lemma 6 and Step 1 are
+    written over E, and the entropy inequalities (48) and (50) are proved
+    with log x <= x - 1. The proof of Lemma 8 assumes q is the normalized
+    indicator of a measurable set of finite positive measure, p is positive
+    almost everywhere on that set, and log p is integrable there. Step 2 uses
+    a smooth cutoff and a selection of radii instead of the Gauss–Green formula on
+    balls. For d = 1 the premise is proved from P_L(F) >= 1 and P_L(F) >= 2
+    unless F is a.e. an interval, without the description of F as a finite
+    union of intervals. Step 3 bounds P_K(R_t) from above using
+    P_L(L) <= d|L| and the slicing upper bound. The cube case is stated in
+    Fin n -> R rather than in (R^1)^n.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Marco Barchiesi"
+    - "ChatGPT 6.2 Astra"
+    - "GPT 6.2 Sol"
+  notes: >-
+    Marco Barchiesi assessed the formalization. ChatGPT 6.2 Astra carried out
+    an additional check of the completed Lean formalization. GPT 6.2 Sol
+    agents reviewed the correspondence between the manuscript and Lean.
+    All definitions in Challenge.lean use only Mathlib and have been compared
+    with equations (2), (3), (4)–(6), (8)–(9) and the statements of Theorem 1
+    and Proposition 1 of the second version. Solution.lean proves the
+    Challenge declarations with zero sorrys and depends only on the three
+    standard Lean axioms propext, Quot.sound, and Classical.choice.
+    CubeWulffV2/Audit.lean reports transitive axiom dependencies for selected
+    library results. scripts/check-manuscript-coverage.rb verifies Lean names,
+    proof targets, and transitive axioms for the manuscript alignment entries.
+    Its default mode also checks the adjacent TeX source, and --lean-only
+    checks the Lean declarations in a standalone package checkout. The
+    premises of Theorems 2 and 3 appear explicitly in the theorem signatures.
+
+alignment:
+  namespace: "CubeWulffV2Challenge"
+  challenge_module: "Challenge"
+  statements:
+    - source: "Theorem 1 (stability lower bound, eq. (4))"
+      lean: "CubeWulffV2Challenge.mainLowerBound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves (1 / (4 * n)) * alpha_n(E)^2 <= P_n(E) - n for all n >= 2 and
+        every null-measurable set E in R^n with volume E = 1 and finite
+        anisotropic perimeter.
+    - source: "Theorem 1 (first inequality of eq. (6))"
+      lean: "CubeWulffV2Challenge.mainLowerBoundSharp"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For every b with (1 - e^{-t})^2 <= b t for all t > 0, proves
+        alpha_n(E)^2 <= (2(n+1) + 4b(n-1)) (P_n(E) - n). The constant b of (5)
+        is the least such b.
+    - source: "Proposition 1 (eqs. (8) and (9))"
+      lean: "CubeWulffV2Challenge.smallAsymmetry"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves alpha_n(E) <= sqrt(2n D) + 2n D with D = P_n(E) - n, together
+        with the equivalent form (9).
+    - source: "Theorem 1 (dimensional sharpness upper bound)"
+      lean: "CubeWulffV2Challenge.mainSharpness"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves that any admissible stability constant c satisfies
+        c <= n / (8 * floor(n^2 / 4)), giving c <= 1 / (2 n) for even n and
+        c <= n / (2 * (n^2 - 1)) for odd n.
+    - source: "Theorem 1 (combined statement)"
+      lean: "CubeWulffV2Challenge.theoremOne"
+      module: "Solution"
+      status: "proved"
+      note: "Conjunction of mainLowerBound, mainLowerBoundSharp and mainSharpness."
+  manuscript:
+    source: "../Cube_Wulff_stability_v2.tex"
+    statements:
+      - source: "Introduction, anisotropic perimeter (eq:P, equation (2)) and asymmetry (equation (3))"
+        lean: []
+        status: "definition"
+        note: >-
+          CubeWulffV2.perimeterENN is (2) in dual distributional form and
+          CubeWulffV2.alpha is (3); see CubeWulffV2/Target.lean and
+          CubeWulffV2/Asymmetry.lean. Equation (1) and the cited results of the
+          introduction are background.
+      - source: "Theorem 1 (thm:main, equation (4), first inequality of (6), and dimensional sharpness)"
+        lean: "CubeWulffV2.theoremOne"
+        module: "CubeWulffV2.Main"
+        status: "proved"
+        note: >-
+          Conjunction of CubeWulffV2.mainLowerBound, CubeWulffV2.mainLowerBoundSharp
+          and CubeWulffV2.mainSharpness. The full chain in (6) at the exact b
+          is a separate library theorem listed below. The five Comparator
+          entry points appear in alignment.statements.
+      - source: "Theorem 1 (eq:main, equation (4))"
+        lean: "CubeWulffV2.mainLowerBound"
+        module: "CubeWulffV2.Main"
+        status: "proved"
+        note: >-
+          Obtained from the first inequality of (6) with the admissible
+          constant 12/25, using 2(n+1) + 4b(n-1) <= 4n for b <= 1/2.
+      - source: "Theorem 1 (eq:main-sharper, first inequality of equation (6), for every admissible constant)"
+        lean: "CubeWulffV2.mainLowerBoundSharp"
+        module: "CubeWulffV2.Main"
+        status: "proved"
+        note: >-
+          Stated for every b with (1 - e^{-t})^2 <= b t for all t > 0. Since
+          the constant of (5) is the least such b, this is equivalent to the
+          statement with that constant.
+      - source: "Theorem 1 (eq:b, equation (5), an explicit admissible constant)"
+        lean: "CubeWulffV2.entropyConstantBound_twelve_twentyFifths"
+        module: "CubeWulffV2.EntropyConstant"
+        status: "proved"
+        note: "(1 - e^{-t})^2 <= (12/25) t for all t > 0."
+      - source: "Theorem 1 (eq:b, equation (5), the constant b as an attained maximum)"
+        lean:
+          - "CubeWulffV2.entropyConstant_isGreatest"
+          - "CubeWulffV2.entropyConstantBound_entropyConstant"
+          - "CubeWulffV2.entropyConstant_le"
+          - "CubeWulffV2.entropyConstant_le_twelve_twentyFifths"
+          - "CubeWulffV2.entropyConstant_lt_half"
+          - "CubeWulffV2.entropyConstant_gt"
+        module: "CubeWulffV2.EntropyConstantMax"
+        status: "proved"
+        note: >-
+          CubeWulffV2.entropyConstant is defined as the supremum of
+          (1 - e^{-t})^2 / t over t > 0. The supremum is attained, it is the
+          least admissible constant, and 0.4072 < b <= 12/25 < 1/2. The
+          maximizer equation and the decimal approximations for b, t_*, and
+          3 + 2b are outside the formal scope.
+      - source: "Theorem 1 (eq:main-sharper, both inequalities of equation (6) with the constant of (5))"
+        lean: "CubeWulffV2.mainLowerBound_entropyConstant"
+        module: "CubeWulffV2.MainConstant"
+        status: "proved"
+      - source: "Theorem 1, dimensional sharpness"
+        lean:
+          - "CubeWulffV2.mainSharpness"
+          - "CubeWulffV2.mainSharpness_floor"
+          - "CubeWulffV2.mainSharpness_even"
+          - "CubeWulffV2.mainSharpness_odd"
+        module: "CubeWulffV2.GeometricSharpness"
+        status: "proved"
+        note: "Witnessed by actual centered bipartite boxes in every dimension n >= 2."
+      - source: "Theorem 1, individual box examples in the introduction and at the end of Section 3"
+        lean:
+          - "CubeWulffV2.deficit_bipartiteBoxPos_eq"
+          - "CubeWulffV2.bipartiteBoxDeficitPos_sub_quadratic_isBigO"
+          - "CubeWulffV2.evenBox_asymmetry_sq_div_deficit_tendsto"
+          - "CubeWulffV2.oddBox_asymmetry_sq_div_deficit_tendsto"
+        module: "CubeWulffV2.BoxSharpnessLimits"
+        status: "proved"
+        note: "The limits of the squared asymmetry divided by the deficit are 2n and 2(n²−1)/n."
+      - source: "Introduction, equality in the cube Wulff inequality only for translates of the cube"
+        lean:
+          - "CubeWulffV2.alpha_eq_zero_iff"
+          - "CubeWulffV2.perimeter_eq_dimension_iff_ae_eq_translatedCube"
+        module: "CubeWulffV2.WulffEquality"
+        status: "proved"
+        note: >-
+          At unit volume the asymmetry vanishes exactly on translates of the
+          cube up to null sets; with (4) this characterizes P_n(E) = n.
+      - source: "Scaled stability (eq:main-scaled, equation (7))"
+        lean:
+          - "CubeWulffV2.perimeter_dilateSet"
+          - "CubeWulffV2.normalized_scaled_stability"
+        module: "CubeWulffV2.ScaledStability"
+        status: "proved"
+        note: >-
+          For |E| = a^n, A_{Q_n}(E) is cubeMismatch n E a / a^n, the infimum
+          of |E Δ (z + aQ_n)| / a^n, and the bound is A^2 / (4 n^2).
+      - source: "Proposition 1 (prop:small, eq:small and eq:small-equiv, equations (8)–(9))"
+        lean: "CubeWulffV2.smallAsymmetry"
+        module: "CubeWulffV2.Main"
+        status: "proved"
+        note: >-
+          Both forms. The consequences stated after Proposition 1 (the
+          coefficient for alpha <= a and the comparison with (4) at
+          2 - sqrt 2) are not stated separately.
+      - source: "Theorem 2 (thm:BM, eq:BM, equation (10))"
+        lean: "CubeWulffV2.TheoremTwo"
+        proof: "CubeWulffV2.theoremTwo_of_coarea"
+        module: "CubeWulffV2.TheoremTwoConclusion"
+        status: "conditional"
+        note: >-
+          Global Prop for every dimension n >= 2, every null-measurable
+          unit-volume representative E and every 0 < t < 1, with lower bound
+          1 + t(1-t) alpha_n(E)^2 / (64 n^2) on the volume radius; extended
+          volume covers the infinite-volume case. The sole external premise
+          is CubeWulffV2.CubeParallelCoareaLaw n in each dimension n >= 2.
+      - source: "Volume corollary to Theorem 2 (eq:conc, equation (11))"
+        lean: "CubeWulffV2.TheoremTwoVolumeCorollary"
+        proof: "CubeWulffV2.theoremTwoVolumeCorollary_of_coarea"
+        module: "CubeWulffV2.TheoremTwoConclusion"
+        status: "conditional"
+        note: >-
+          The expansion volume gap bound r(1+r)^(n-2) alpha_n(E)^2 / (64 n)
+          for every r > 0, under the same premise.
+      - source: "Derivation of (11) from (10) after Theorem 2"
+        lean:
+          - "CubeWulffV2.interpolatedVolume_of_theoremTwo"
+          - "CubeWulffV2.theoremTwoVolumeCorollary_of_theoremTwo"
+        module: "CubeWulffV2.TheoremTwoRescaling"
+        status: "proved"
+        note: >-
+          Unconditional implications from TheoremTwo, which they take as a
+          hypothesis: x^n - 1 >= n(x - 1) and the substitution t = r/(1+r).
+      - source: "Theorem 2, even-dimensional sharpness example after equation (11)"
+        lean:
+          - "CubeWulffV2.volumeRadius_bmSharpnessBox"
+          - "CubeWulffV2.tendsto_bmSharpnessRatio"
+          - "CubeWulffV2.bm_quadratic_coefficient_le"
+          - "CubeWulffV2.bm_no_positive_coefficient_of_power_lt_two"
+        module: "CubeWulffV2.TheoremTwoSharpness"
+        status: "proved"
+        note: >-
+          For each fixed 0 < t < 1 and even n >= 2 the box ratio tends to
+          1/(2 n²). This bounds every admissible quadratic coefficient and
+          rules out positive coefficients for real exponents below two.
+      - source: "Section 2, deficit (eq:D, equation (12)) and Lipschitz bound (eq:lip, equation (13))"
+        lean: "CubeWulffV2.alpha_lipschitz"
+        module: "CubeWulffV2.Asymmetry"
+        status: "proved"
+        note: "The deficit (12) is the definition CubeWulffV2.deficit."
+      - source: "Section 2, overlap bound (eq:overlap-alpha, equation (14))"
+        lean: "CubeWulffV2.alpha_le_two_mul_one_sub_inter"
+        module: "CubeWulffV2.AsymmetryOverlap"
+        status: "proved"
+      - source: "Section 2, finite unions of boxes as unions of grid cells"
+        lean:
+          - "CubeWulffV2.IsFiniteBoxUnion.exists_grid_realization"
+          - "CubeWulffV2.IsFiniteCubeUnion.isFiniteBoxUnion"
+        module: "CubeWulffV2.BoxUnionGrid"
+        status: "proved"
+        note: "Every finite union of open boxes agrees up to a null set with a union of cells of a rectangular grid."
+      - source: "Section 2, number of intervals (eq:M, equation (15)), grid identity"
+        lean: "CubeWulffV2.RectangularGrid.facePerimeter_eq_sum_runArea"
+        module: "CubeWulffV2.RunPerimeter"
+        status: "proved"
+        note: >-
+          Half the exposed face area equals the sum over i of
+          M_i = runArea A i, the integrated reciprocal run length (18).
+      - source: "Section 2, equation (15), distributional perimeter of a grid union"
+        lean:
+          - "CubeWulffV2.RectangularGrid.directionalVariation_realize_eq_exposedArea"
+          - "CubeWulffV2.RectangularGrid.perimeter_realize_eq_facePerimeter"
+        module: "CubeWulffV2.GridPerimeterEquality"
+        status: "proved"
+        note: >-
+          Each directional variation of a grid union equals its exposed face
+          area perpendicular to e_i; carried over from the first formalization.
+      - source: "Section 2, notation (eq:a, eq:fubini-a, eq:M-a, eq:marginals, eq:fubini-p, eq:SHT, eq:T, equations (16)–(22))"
+        lean:
+          - "CubeWulffV2.RectangularGrid.sum_stepWidth_div_runLength"
+          - "CubeWulffV2.RectangularGrid.runArea_pos"
+          - "CubeWulffV2.RectangularGrid.marginal_pos"
+        module: "CubeWulffV2.RunBasics"
+        status: "definition"
+        note: >-
+          The listed theorems are basic facts about runs and marginals. The
+          quantities are definitions in CubeWulffV2/EntropyGrid.lean:
+          runLength (|C_i|, so a_i = 1/runLength), runArea (M_i, defined by
+          (18)), marginal (p_B of the proof of Lemma 1, with p_i = p_{i}),
+          entropyS, entropyH, entropyT (T in the form (22)) and excess (w of
+          (27)). The Fubini identities (17) and (20) are used through finite
+          reindexings; the first form of T in (21) is not stated separately.
+      - source: "Lemma 1 (lem:entropy, eq:budget, equation (23))"
+        lean: "CubeWulffV2.RectangularGrid.entropy_budget"
+        module: "CubeWulffV2.EntropyBudget"
+        status: "proved"
+        note: >-
+          0 <= H <= S <= D and 0 <= T <= (n-1) H for a unit-volume union of
+          grid cells. Claim (24) and the chain rule (25)–(26) are private
+          auxiliary lemmas of the module. H <= S, S <= D and T >= 0 use
+          log x <= x - 1; (24) applies log x <= x - 1 to
+          p_{A+j} |C_j| / p_A after a reindexing along runs, instead of
+          Jensen's inequality for -s log s.
+      - source: "Lemma 1, consequence P_n(E) >= n"
+        lean: "CubeWulffV2.deficit_nonneg"
+        module: "CubeWulffV2.Main"
+        status: "proved"
+        note: "Proved for all unit-volume sets of finite perimeter, through Proposition 2 and Lemma 4."
+      - source: "Remark 1 (rem:prob, probabilistic interpretation)"
+        lean: []
+        status: "not formalized"
+        note: "Interpretation only; no Lean counterpart."
+      - source: "Lemma 2 (lem:length, eq:w and eq:length, equations (27)–(28))"
+        lean:
+          - "CubeWulffV2.RectangularGrid.excess_sq_le"
+          - "CubeWulffV2.discretePinsker"
+          - "CubeWulffV2.sq_sub_one_le_mul_klFun"
+        module: "CubeWulffV2.ExcessBound"
+        status: "proved"
+        note: >-
+          Pinsker's inequality is proved for finite weighted sums in
+          CubeWulffV2.DiscretePinsker from the scalar inequality
+          (x-1)^2 <= (4/3 + 2x/3)(x log x - x + 1), since Mathlib does not
+          contain it.
+      - source: "Lemma 3 (lem:overlap, eq:mu, eq:avg-box and eq:avg-cut, equations (30)–(32))"
+        lean:
+          - "CubeWulffV2.RectangularGrid.sum_tupleWeight"
+          - "CubeWulffV2.RectangularGrid.sum_runWeight_ite_mem_run"
+          - "CubeWulffV2.RectangularGrid.sum_runWeight_mul_runLength"
+          - "CubeWulffV2.RectangularGrid.sum_runWeight_mul_max_sub_one"
+          - "CubeWulffV2.RectangularGrid.exp_neg_entropyS_sub_entropyT_le_sum_boxMass"
+          - "CubeWulffV2.RectangularGrid.sum_tupleWeight_mul_boxCut"
+          - "CubeWulffV2.RectangularGrid.exists_runs_overlap"
+        module: "CubeWulffV2.RunOverlap"
+        status: "proved"
+        note: >-
+          The measure mu is a finite product of weights on cells (one run per
+          cell). The three identities (30), the averages (31) and (32), and
+          the existence of a choice of runs with
+          |E ∩ B_C| - sum_i (|C_i| - 1)_+ prod_{j≠i} |C_j| >= e^{-S-T} - e^{-S} w.
+      - source: "Lemma 3 (lem:overlap, eq:overlap, equation (29)), geometric step"
+        lean: "CubeWulffV2.RectangularGrid.exists_translatedCube_inter_ge"
+        module: "CubeWulffV2.RunBoxGeometry"
+        status: "proved"
+        note: >-
+          The unit cube with the center of B_C satisfies
+          |E ∩ Q_C| >= |E ∩ B_C| - sum_i (|C_i| - 1)_+ prod_{j≠i} |C_j|.
+          Together with exists_runs_overlap and (14), this gives (29); that
+          combination is made inside RectangularGrid.entropy_stability and
+          has no separate theorem.
+      - source: "Proposition 2 (prop:boxes, eq:boxes and eq:boxes-lin, equations (33)–(34))"
+        lean:
+          - "CubeWulffV2.RectangularGrid.entropy_stability"
+          - "CubeWulffV2.IsFiniteBoxUnion.entropy_stability"
+        module: "CubeWulffV2.BoxStability"
+        status: "proved"
+        note: >-
+          Both inequalities, for every admissible constant b, first for unions
+          of grid cells and then for finite unions of open boxes.
+      - source: "Proof of Proposition 2 (eq:exp-CS and eq:alpha-sq, equations (35)–(36))"
+        lean:
+          - "CubeWulffV2.one_sub_exp_neg_sq_le"
+          - "CubeWulffV2.entropy_algebra"
+        module: "CubeWulffV2.EntropyAlgebra"
+        status: "proved"
+        note: >-
+          entropy_algebra derives (33) and (34) from (23), (28), (29) and the
+          admissibility of b as an implication between real numbers; (36) is
+          an intermediate step of its proof.
+      - source: "Lemma 4 (lem:approx, eq:strict, equation (37))"
+        lean: "CubeWulffV2.lemmaSix"
+        module: "CubeWulffV2.StrictApproximation"
+        status: "proved"
+        note: >-
+          The name is kept from the first formalization. Finite unions of open
+          axis-parallel cubes converge in symmetric difference and in
+          distributional perimeter for every target of finite volume and
+          finite perimeter in dimension n >= 1; every approximant has volume
+          one when the target has volume one.
+      - source: "Proof of Lemma 4 (eq:shift, eq:avg-err and eq:avg-per, equations (38)–(40))"
+        lean:
+          - "CubeWulffV2.symmDiff_translate_coordinate_le"
+          - "CubeWulffV2.RectangularGrid.uniform_all_adjacent_fraction_sum_le"
+          - "CubeWulffV2.RectangularGrid.integral_facePerimeter_threshold"
+          - "CubeWulffV2.RectangularGrid.integral_threshold_error"
+          - "CubeWulffV2.RectangularGrid.exists_threshold_approximation"
+          - "CubeWulffV2.RectangularGrid.perimeterENN_realize_le_facePerimeter"
+          - "CubeWulffV2.perimeterENN_le_liminf"
+        module: "CubeWulffV2.StrictApproximation"
+        status: "proved"
+        note: >-
+          Lean averages and thresholds on finite uniform grids inside a large
+          box, proves the threshold coarea formula on the grid exactly and
+          controls the mass outside the box. The whole-space averaging
+          operator of the paper has no literal counterpart.
+      - source: "Proof of Theorem 1 and Proposition 1 (passage to general sets)"
+        lean: "CubeWulffV2.entropy_stability"
+        module: "CubeWulffV2.Main"
+        status: "proved"
+        note: >-
+          Both inequalities of Proposition 2 pass to every unit-volume set of
+          finite perimeter along the approximants of Lemma 4, using (13).
+      - source: "Remark 2 (rem:steps, the case of a single box)"
+        lean: []
+        status: "not formalized"
+        note: "The box computation of S, H, T and w and the asymptotic equality along R_ε have no Lean counterpart."
+      - source: "Remark 3 (rem:first-version, the first version of the paper)"
+        lean: []
+        status: "not formalized"
+        note: >-
+          Historical remark. The 1/(72 n) bound of the first version is
+          formalized in the separate package ../../v1/lean (library CubeWulff).
+      - source: "Lemma 5 (lem:exterior, eq:union-radius, equation (41))"
+        lean:
+          - "CubeWulffV2.union_radius"
+        module: "CubeWulffV2.UnionRadius"
+        status: "proved"
+        note: >-
+          For every positive radius with finite expansion volume, using the
+          given Lebesgue-measurable unit-volume representative and the
+          asymmetry of its volume-normalized expansion.
+      - source: "Proof of Lemma 5, qualitative Brunn–Minkowski inequality with a cube"
+        lean: "CubeWulffV2.volume_add_scaledCube_rpow_lowerBound"
+        module: "CubeWulffV2.CubeBrunnMinkowski"
+        status: "proved"
+      - source: "Proof of Theorem 2 (monotonicity of the excess in volume radius)"
+        lean:
+          - "CubeWulffV2.parallelVolumeRadius_growth"
+          - "CubeWulffV2.monotoneOn_parallelRadiusExcess"
+        module: "CubeWulffV2.ParallelRadius"
+        status: "proved"
+        note: "On [0,r] with finite terminal expansion volume; E itself at radius zero, with a possible jump there."
+      - source: "Proof of Theorem 2 (eq:radius-growth, equation (43))"
+        lean:
+          - "CubeWulffV2.parallelSet_coarea_increment"
+          - "CubeWulffV2.ae_parallelRadiusExcess_deriv_ge_of_coarea"
+        module: "CubeWulffV2.ParallelRadiusDerivative"
+        status: "conditional"
+        note: >-
+          The premise CubeWulffV2.CubeParallelCoareaLaw n is the cube
+          specialization of Barchiesi–Julin, Lemma 3, with the distributional
+          perimeter. At interior differentiability points the proof obtains
+          finite perimeter and P_n(E_ρ) <= n a^(n-1) a', and then (43) from
+          (7). The manuscript's perturbation and Jacobian argument is not
+          formalized.
+      - source: "Proof of Theorem 2 (eq:delta-alpha, equation (44), and the transfer of asymmetry by Lemma 5)"
+        lean:
+          - "CubeWulffV2.alpha_div_le_asymmetryRadiusDeficit"
+          - "CubeWulffV2.parallel_asymmetry_lowerBound"
+        module: "CubeWulffV2.RadiusAsymmetryTransfer"
+        status: "proved"
+        note: "alpha/(4n) <= δ/(1+δ), and alpha_ρ >= alpha/(4(1+ρ)) in the small-excess case."
+      - source: "Proof of Theorem 2 (eq:radius-goal, equation (42))"
+        lean:
+          - "CubeWulffV2.mul_radius_div_one_add_le_of_ae_deriv"
+          - "CubeWulffV2.parallelRadiusExcess_lowerBound_of_coarea"
+        module: "CubeWulffV2.TheoremTwoConclusion"
+        status: "conditional"
+        note: >-
+          The integration step is unconditional and allows a jump at zero.
+          The bound (42) uses (43) and hence the coarea premise.
+      - source: "Remark 4, transfer of an admissible coefficient from (7) to (10)"
+        lean:
+          - "CubeWulffV2.scaledStabilityCoefficient_le_sharpness"
+          - "CubeWulffV2.stabilityCoefficientTransfer_of_coarea"
+        module: "CubeWulffV2.StabilityCoefficientTransfer"
+        status: "conditional"
+        note: >-
+          Theorem 1 bounds every admissible coefficient κ by
+          1/(8 floor(n²/4)) unconditionally. The transfer to κ/16 assumes
+          the cube coarea law.
+      - source: "Remark 4, converse for a bounded Lipschitz open set"
+        lean:
+          - "CubeWulffV2.deficit_ge_of_smallRadiusGap"
+          - "CubeWulffV2.boundedLipschitz_deficit_ge_of_smallRadiusGap"
+        module: "CubeWulffV2.SmallRadiusConverse"
+        status: "conditional"
+        note: >-
+          The first theorem takes the closed-cube outer Minkowski-content
+          identity for E as a hypothesis; the second takes it for all bounded
+          Lipschitz open sets of the given dimension (classical identity and
+          Chambolle–Lisini–Lussardi, Theorem 3.4 and Remark 3.6). The passage
+          from the closed to the open cube is proved.
+      - source: "Remark 4, converse for general sets by regular approximation"
+        lean:
+          - "CubeWulffV2.RectangularGrid.volume_cubeExpansion_realize_le"
+          - "CubeWulffV2.deficit_ge_of_uniform_smallRadiusGap"
+        module: "CubeWulffV2.SmallRadiusApproximation"
+        status: "proved"
+        note: >-
+          A small-radius coefficient on every unit-volume grid union gives the
+          same perimeter coefficient for all unit-volume sets of finite
+          perimeter, by strict approximation and without an external content
+          formula.
+      - source: "Remark 4, perimeter coefficient obtained from equation (11)"
+        lean: "CubeWulffV2.deficit_ge_of_theoremTwoVolumeCorollary"
+        module: "CubeWulffV2.SmallRadiusApproximation"
+        status: "conditional"
+        note: >-
+          Takes (11) as a hypothesis and gives the coefficient 1/(64 n).
+          Theorem 1 gives the stronger coefficient 1/(4 n) unconditionally.
+      - source: "Remark 4, null modifications change the expansion volume"
+        lean: "CubeWulffV2.cube_parallelSet_representative_example"
+        module: "CubeWulffV2.ParallelRepresentativeExample"
+        status: "proved"
+        note: "Adding a countable dense null set to the cube makes every positive expansion the whole space."
+      - source: "Remark 5 (rem:BMconj), normalized volume ratio"
+        lean:
+          - "CubeWulffV2.interpolationWeight_volumeRatio"
+          - "CubeWulffV2.normalizedSummandVolumeRatio"
+          - "CubeWulffV2.brunnMinkowskiNormalized_volumeRatio_of_theoremTwo"
+        module: "CubeWulffV2.BrunnMinkowskiVolumeRatio"
+        status: "conditional"
+        note: "From TheoremTwo, the bound A^2 / (64 n^2) · s/(1+s)^2."
+      - source: "Remark 5 (rem:BMconj), homogeneous bound for an open cube of any position and orientation"
+        lean: "CubeWulffV2.relativeBrunnMinkowskiDeficit_orientedCube_of_theoremTwo"
+        module: "CubeWulffV2.OrientedCubeBrunnMinkowski"
+        status: "conditional"
+        note: >-
+          From TheoremTwo, the denominator 256 n^2 max(σ, 1/σ)^(1/n) with
+          σ = |K|/|L|, for every measurable K of finite positive measure and
+          every image of a cube under a volume-preserving linear map.
+      - source: "Appendix A, definitions of P_K, delta_K and A_K for products of Wulff shapes"
+        lean: []
+        status: "definition"
+        note: >-
+          CubeWulffV2/Products/Defs.lean. CubeWulffV2.anisoPerimeter K E is the
+          supremum of ofReal (int_E div X) over C^1 compactly supported vector
+          fields X with values in closure K (CubeWulffV2.IsTestField), a
+          distributional form of int h_K(nu_E) dH^{N-1}; the reduced-boundary
+          formula is not formalized. CubeWulffV2.IsWulffShape (open, bounded,
+          convex, containing 0), CubeWulffV2.anisoAsymmetry,
+          ProdSpace d m = (R^d)^m, blockSection, blockMarginal, blockPerimeter,
+          slicedPerimeter, fitDeficit (psi(a) + a delta), marginalOutside
+          (tau_i), tiltConstant (gamma), fmpConstant (C_0(d), (51)),
+          fitConstant (Lambda_d, (52)), productConstant (c_d, (58)) and the
+          premise CubeWulffV2.QuantitativeWulff are definitions.
+      - source: "Appendix A, cube case after the definitions (K = Q_N gives P_K = P_N and A_K = alpha_N)"
+        lean:
+          - "CubeWulffV2.anisoPerimeter_cube"
+          - "CubeWulffV2.anisoAsymmetry_cube"
+          - "CubeWulffV2.isWulffShape_cube"
+        module: "CubeWulffV2.Products.CubeCase"
+        status: "proved"
+        note: "Stated for the cube of Theorem 1 in Fin n -> R, with perimeterENN and alpha."
+      - source: "Theorem 3 (thm:products, eq:products, equation (45), and the sharpness assertion for even m)"
+        lean: "CubeWulffV2.theoremThree"
+        module: "CubeWulffV2.Products.ProductsTheorem"
+        status: "conditional"
+        note: >-
+          For d >= 1, from QuantitativeWulff d (fmpConstant d): there is c > 0
+          (namely productConstant d) with c / N^2 * A_K(E)^2 <= P_K(E) / N - 1
+          for every m >= 1, every product of Wulff shapes of unit volume and
+          every null-measurable E with |E| = 1 and P_K(E) < infinity; for even
+          m every constant c' with c' A_K(E)^2 <= delta_K(E) on all such
+          Borel E satisfies c' <= 1/(2 N^2). The premise is
+          Figalli–Maggi–Pratelli, Theorem 1.1 and eq. (1.12), in squared form,
+          for Borel sets and the distributional P_K.
+      - source: "Theorem 3, inequality (45)"
+        lean: "CubeWulffV2.products_stability"
+        module: "CubeWulffV2.Products.ProductsTheorem"
+        status: "conditional"
+        note: "From Steps 1 and 2; the only hypothesis beyond the manuscript's is QuantitativeWulff d (fmpConstant d)."
+      - source: "Theorem 3 for d = 1"
+        lean:
+          - "CubeWulffV2.theoremThree_one"
+          - "CubeWulffV2.products_stability_one"
+        module: "CubeWulffV2.Products.ProductsTheorem"
+        status: "proved"
+        note: "No premise: QuantitativeWulff 1 (fmpConstant 1) is proved in CubeWulffV2.Products.OneDim."
+      - source: "Theorem 3, sharpness for even m (Step 3 of the proof)"
+        lean:
+          - "CubeWulffV2.products_sharpness"
+          - "CubeWulffV2.ProductsSharpness.slicedPerimeter_pi"
+        module: "CubeWulffV2.Products.Sharpness"
+        status: "proved"
+        note: >-
+          Unconditional. For the products R_t of the paper the proof uses the
+          upper bound P_K(R_t) <= N cosh t, from the slicing upper bound,
+          P_L(L) <= d |L| and the homogeneity of P_K, and the lower bound
+          A_K(R_t) >= 2(1 - e^{-Nt/2}).
+      - source: "Proof of Theorem 3, Step 3, perimeter of a Wulff shape"
+        lean: "CubeWulffV2.anisoPerimeter_self_le"
+        module: "CubeWulffV2.Products.WulffShapePerimeter"
+        status: "proved"
+        note: >-
+          P_L(L) <= d |L|, by integration by parts against Lipschitz cutoffs of
+          the gauge of L. Only this inequality, not the equality case of the
+          Wulff inequality, is used.
+      - source: "Proof of Theorem 3, Step 3 and Remark 6, homogeneity of P_K under dilations of E"
+        lean: "CubeWulffV2.anisoPerimeter_smul"
+        module: "CubeWulffV2.Products.Scaling"
+        status: "proved"
+        note: "P_K(rE) = r^(N-1) P_K(E) for r > 0."
+      - source: "Fubini identities after Theorem 3 (eq:fubini-prod, equation (46))"
+        lean:
+          - "CubeWulffV2.setLIntegral_eq_lmarginal_mul_volume_section"
+          - "CubeWulffV2.setLIntegral_comp_eval"
+          - "CubeWulffV2.integral_blockMarginal"
+        module: "CubeWulffV2.Products.Fubini"
+        status: "proved"
+        note: "Stated with Mathlib's marginal integrals (lmarginal) over the blocks other than i."
+      - source: "Lemma 6 (lem:prod-dec, eq:prod-info, equation (48))"
+        lean:
+          - "CubeWulffV2.entropy_first"
+          - "CubeWulffV2.entropy_chain"
+        module: "CubeWulffV2.Products.ProductEntropy"
+        status: "proved"
+        note: >-
+          0 <= I_i and I_i <= J for bounded Borel E with |E| = 1, with the
+          integrals written over E (int_E log v_i and int_E log p_i(x_i) in
+          place of int v_i log v_i dy and int p_i log p_i dz).
+      - source: "Proof of Lemma 6 (eq:prod-cond, equation (50)) and the telescoping"
+        lean:
+          - "CubeWulffV2.ProductEntropy.logInt_step"
+          - "CubeWulffV2.ProductEntropy.logInt_telescope"
+        module: "CubeWulffV2.Products.ProductEntropy"
+        status: "proved"
+        note: "Proved with log x <= x - 1 instead of the concavity of -s log s."
+      - source: "Lemma 6, finite perimeter of almost every section over the complementary coordinates"
+        lean: "CubeWulffV2.Products.ae_finite_perimeter_over_complementary_base"
+        module: "CubeWulffV2.Products.LemmaSix"
+        status: "proved"
+        note: "For bounded Borel E with finite distributional perimeter P_K(E), over the unweighted Lebesgue base."
+      - source: "Proof of Lemma 6, h_K(nu) = sum_i h_{K_i}(nu_i): splitting of P_K into blocks"
+        lean: "CubeWulffV2.anisoPerimeter_pi_eq_sum_blockPerimeter"
+        module: "CubeWulffV2.Products.BlockSplit"
+        status: "proved"
+        note: "P_K(E) is the sum over i of the block perimeters, defined with fields in the i-th block only."
+      - source: "Proof of Lemma 6, slicing identity (eq:prod-slicing, equation (49)), upper bound"
+        lean: "CubeWulffV2.blockPerimeter_le_slicedPerimeter"
+        module: "CubeWulffV2.Products.SliceUpper"
+        status: "proved"
+        note: "For Borel E, Fubini bounds the block perimeter by the integral over sections."
+      - source: "Proof of Lemma 6, slicing identity (eq:prod-slicing, equation (49)), lower bound"
+        lean:
+          - "CubeWulffV2.slicedPerimeter_le_blockPerimeter"
+          - "CubeWulffV2.measurable_anisoPerimeter_blockSection"
+        module: "CubeWulffV2.Products.SliceLower"
+        status: "proved"
+        note: >-
+          For bounded Borel E, the integral over sections is bounded by the
+          block perimeter. The proof glues near-optimal fields along the
+          other variables using a countable norming family. The paper's
+          reduced-boundary and normal formulas remain outside formal scope.
+      - source: "Proof of Lemma 6, countable norming family for P_L"
+        lean: "CubeWulffV2.exists_countable_norming_family"
+        module: "CubeWulffV2.Products.NormingFamily"
+        status: "proved"
+      - source: "Lemma 6, summed decomposition (eq:prod-dec, equation (47))"
+        lean: "CubeWulffV2.Products.summed_deficit_identity"
+        module: "CubeWulffV2.Products.LemmaSix"
+        status: "proved"
+        note: >-
+          For bounded Borel E of unit volume and finite distributional
+          perimeter. Uses integral_sectionDeficit block by block and both
+          slicing inequalities. Weighted section integrals are written over E.
+      - source: "Lemma 6, blockwise decomposition used in (eq:prod-dec, equation (47)) and Step 1"
+        lean: "CubeWulffV2.integral_sectionDeficit"
+        module: "CubeWulffV2.Products.DeficitIdentity"
+        status: "proved"
+        note: "For bounded Borel E with finite sliced perimeter, expressed as integrals over E."
+      - source: "Lemma 7 (lem:fit, eq:fit, equation (53)), with the constants (eq:C0, eq:Lambda, equations (51)–(52))"
+        lean: "CubeWulffV2.fit_inequality"
+        module: "CubeWulffV2.Products.Fit"
+        status: "conditional"
+        note: >-
+          From QuantitativeWulff d (fmpConstant d), supplied by
+          quantitativeWulff_one for d = 1. Inequality (53) multiplied by |F|,
+          together with psi(a) + a delta >= 0, for Borel F with
+          0 < |F| < infinity and distributional P_L(F) < infinity.
+      - source: "Proof of Lemma 7 (eq:fit-scaled, equation (54)) for d = 1"
+        lean:
+          - "CubeWulffV2.quantitativeWulff_one"
+          - "CubeWulffV2.OneDim.one_le_anisoPerimeter"
+          - "CubeWulffV2.OneDim.two_le_anisoPerimeter"
+        module: "CubeWulffV2.Products.OneDim"
+        status: "proved"
+        note: >-
+          QuantitativeWulff 1 (fmpConstant 1) with C_0(1) = 2, from P_L(F) >= 1
+          and P_L(F) >= 2 unless F is a.e. an interval. For d >= 2, (54) is
+          the premise QuantitativeWulff d (fmpConstant d).
+      - source: "Lemma 8 (lem:tilt, eq:tilt, equation (55)), normalized-indicator case"
+        lean: "CubeWulffV2.tilt_inequality"
+        module: "CubeWulffV2.Products.Tilt"
+        status: "proved"
+        note: >-
+          On a measure space, for measurable G, a nonnegative measurable
+          integrable probability density p and q the normalized indicator of
+          a measurable set S of finite positive measure. Assumes p is positive
+          almost everywhere on S and log p is integrable there. This is the
+          case used in the proof of Theorem 3.
+      - source: "Lemma 8 (lem:tilt), arbitrary probability density q and possibly infinite relative entropy"
+        lean: []
+        status: "not formalized"
+      - source: "Proof of Theorem 3, Step 1, estimate for one block leading to (eq:prod-tau, equation (56))"
+        lean:
+          - "CubeWulffV2.block_estimate"
+          - "CubeWulffV2.ae_sectionDeficit_nonneg"
+        module: "CubeWulffV2.Products.BlockEstimate"
+        status: "conditional"
+        note: "Lemmas 8 and 7 on the sections, integrated over E; uses QuantitativeWulff d (fmpConstant d)."
+      - source: "Proof of Theorem 3, Step 1, A_K(E) <= 2 sum_i tau_i"
+        lean: "CubeWulffV2.anisoAsymmetry_le_two_mul_sum_marginalOutside"
+        module: "CubeWulffV2.Products.MarginalTransport"
+        status: "proved"
+      - source: "Proof of Theorem 3, Step 1, scalar conclusion (eq:prod-final and eq:cd, equations (57)–(58))"
+        lean: "CubeWulffV2.products_algebra"
+        module: "CubeWulffV2.Products.ProductsAlgebra"
+        status: "proved"
+        note: "From (gamma/2) A <= m J + Lambda_d sqrt(m (D_1 - J)/d) with 0 <= J <= D_1 <= D and A <= 2."
+      - source: "Proof of Theorem 3, Step 1 (bounded sets)"
+        lean: "CubeWulffV2.products_stability_of_bounded"
+        module: "CubeWulffV2.Products.BoundedCase"
+        status: "conditional"
+        note: "Inequality (45) for bounded Borel E, from QuantitativeWulff d (fmpConstant d)."
+      - source: "Proof of Theorem 3, Step 2 (removal of boundedness)"
+        lean: "CubeWulffV2.exists_bounded_unit_approx"
+        module: "CubeWulffV2.Products.Truncation"
+        status: "proved"
+        note: >-
+          Bounded measurable sets of unit volume converging to E in measure,
+          with limsup P_K <= P_K(E). Obtained with a smooth cutoff and a
+          selection of radii instead of the Gauss–Green formula on balls.
+      - source: "Proof of Theorem 3, Step 2, |A_K(F) - A_K(E)| <= |F Δ E|, and basic facts on products"
+        lean:
+          - "CubeWulffV2.abs_anisoAsymmetry_sub_le"
+          - "CubeWulffV2.isWulffShape_pi"
+          - "CubeWulffV2.productConstant_pos"
+        module: "CubeWulffV2.Products.Basics"
+        status: "proved"
+      - source: "Remark after Theorem 3, c_1 > 1/108"
+        lean: "CubeWulffV2.productConstant_one_gt"
+        module: "CubeWulffV2.Products.CubeCase"
+        status: "proved"
+      - source: "Remark 6 (rem:products-general)"
+        lean: []
+        status: "not formalized"
+        note: >-
+          Translation of a factor, invariance under invertible linear maps
+          (in particular block-diagonal dilations), the form of (45) for
+          arbitrary volume and factors of different dimensions are not
+          formalized. The homogeneity P_K(rE) = r^(N-1) P_K(E) used for the
+          rescaling of E is CubeWulffV2.anisoPerimeter_smul.
+      - source: "Remark 7 (rem:products-cube), c_1 < 1/4"
+        lean: "CubeWulffV2.productConstant_one_lt"
+        module: "CubeWulffV2.Products.CubeCase"
+        status: "proved"
+      - source: "Remark 7 (rem:products-cube), comparison with the proof of Theorem 1"
+        lean: []
+        status: "not formalized"
+        note: "Prose comparison of the two proofs; no Lean counterpart."
+acknowledgements: "Mathlib community."

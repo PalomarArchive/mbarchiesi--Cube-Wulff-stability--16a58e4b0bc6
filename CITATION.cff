@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper."
+title: "Quantitative stability of the cube Wulff inequality with optimal dimensional dependence: Lean formalization"
+type: software
+authors:
+  - family-names: Barchiesi
+    given-names: Marco
+license: Apache-2.0
+keywords:
+  - Lean
+  - Mathlib
+  - formal verification
+  - Wulff inequality
+  - quantitative isoperimetric inequality
+preferred-citation:
+  type: unpublished
+  title: "Quantitative stability of the cube Wulff inequality with optimal dimensional dependence"
+  authors:
+    - family-names: Barchiesi
+      given-names: Marco
+  year: 2026
+  url: "https://cvgmt.sns.it/paper/8281/"
+  notes: "Preprint"

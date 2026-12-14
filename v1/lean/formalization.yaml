@@ -1,0 +1,433 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantitative Stability of the Cube Wulff Inequality"
+  description: >-
+    Lean 4 formalization of M. Barchiesi's "Quantitative Stability of the Cube
+    Wulff Inequality with Optimal Dimensional Dependence" (2026).
+    For every dimension n >= 2 and every Lebesgue null-measurable set E in R^n
+    of unit volume and finite anisotropic perimeter P_n(E) with respect to the
+    open unit cube Q_n = (-1/2, 1/2)^n, the anisotropic perimeter deficit
+    controls the square of the Fraenkel asymmetry alpha_n(E) with linear
+    dimensional dependence: P_n(E) - n >= (1 / (72 n)) * alpha_n(E)^2.
+    Furthermore, any constant c replacing 1 / (72 n) satisfies
+    c <= n / (8 * floor(n^2 / 4)), which equals 1 / (2 n) for even n and
+    n / (2 * (n^2 - 1)) for odd n, proving that the 1/n dimensional scaling is
+    optimal. The development also proves the finite-box results, strict
+    approximation by cube unions, the union-radius estimate of Lemma 7 and
+    monotonicity of the parallel-volume radius excess. The quantitative
+    Brunn–Minkowski inequality of Theorem 2 and its parallel-volume
+    corollary are proved assuming the cube case of Barchiesi–Julin's Lemma 3.
+    Even-dimensional box deformations show that the quadratic exponent and
+    the order n^(-2) in Theorem 2 are sharp.
+  authors:
+    - "Marco Barchiesi"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Marco Barchiesi"
+
+classification:
+  arxiv: ["math.AP", "math.MG"]
+  msc2020: ["49Q20", "52A40"]
+
+sources:
+  - title: "Quantitative Stability of the Cube Wulff Inequality with Optimal Dimensional Dependence"
+    authors:
+      - "Marco Barchiesi"
+    id: "https://cvgmt.sns.it/paper/8281/"
+    type: "article"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1, Lemmas 1–7 and Proposition 1 of the current manuscript are
+      proved using distributional perimeter. Theorem 2 and its volume corollary
+      are proved for all parameters from the cube case of Barchiesi–Julin's Lemma 3.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/scottnarmstrong/EllipticRegularityLean/tree/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002"
+    relationship: "adapts"
+    note: >-
+      The proof of the qualitative cube Brunn–Minkowski bound adapts
+      the Prékopa–Leindler proof and the positive-volume Brunn–Minkowski
+      argument from EllipticRegularityLean by Scott Armstrong, Tuomo Kuusi
+      and Amélie Loher (Apache-2.0).
+
+status:
+  scope: >-
+    Theorem 1 is proved unconditionally in full generality for all dimensions
+    n >= 2 under the dual distributional definition of the anisotropic perimeter
+    P_n(E) = (1/2) sum_i |D_i chi_E|(R^n), where |D_i chi_E|(R^n) is the
+    supremum of |int_E partial_i phi| over compactly supported C^1 scalar test
+    functions bounded by 1. Finite-grid stability with exposed-face perimeter
+    and general-set recovery are proved, and the
+    sharpness upper bound n / (8 floor(n^2 / 4)) (specializing to 1/(2n) for
+    even n and n/(2(n^2 - 1)) for odd n) is established using explicit centered
+    bipartite rectangular boxes. CubeWulff.lemmaSix proves strict approximation
+    by finite unions of cubes for every finite-volume set of finite perimeter
+    in dimension n >= 1. The normalized stability estimate (5) is proved.
+    Lemma 7 and monotonicity of the volume-radius excess on each interval of
+    finite expansion volume are proved. Assuming the cube specialization of
+    Lemma 3 of Barchiesi and Julin, the differential estimate (48) yields the
+    all-radius estimate (47) and Theorem 2, equation (6). The volume corollary
+    (7) follows from (6) for every positive radius.
+    The box sharpness examples are proved independently of coarea. The
+    pointwise Lipschitz converse in Remark 2 uses the classical closed-cube
+    outer Minkowski-content identity for bounded Lipschitz open sets as an
+    accepted external result. The uniform converse follows by strict grid
+    approximation. With this perimeter definition and the two accepted
+    geometric inputs, all numbered results of the current manuscript are covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT 6.2 Astra", "Sol"]
+      framework: "n/a"
+      tool_setup: "ChatGPT 6.2 Astra carried out the Lean 4 formalization with Sol subagents."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    Formalization of Theorem 1 decomposed into modular stages: scalar aspect-ratio
+    estimates, rectangular grid combinatorics and fiber runs, anchor prism and
+    coefficient-one gluing inequality, induction on dimension for finite grids,
+    distributional BV translation estimates, uniform-grid averaging and exact
+    threshold coarea recovery, and bipartite box sharpness in all dimensions.
+
+fidelity:
+  divergences: >-
+    The anisotropic perimeter P_n(E) is formalized directly via formula (2) of
+    the paper, P_n(E) = (1/2) sum_i |D_i chi_E|(R^n) in dual distributional form
+    over compactly supported C^1 test functions bounded by 1, which is the
+    working definition used throughout the proofs in the paper. The classical
+    identifications with the reduced-boundary integral and the usual
+    finite-perimeter condition are background for this definition. Finite unions of
+    open boxes are represented on a common rectangular grid up to null sets.
+    For prescribed stacks the
+    construction preserves the vertical cuts and represents each section
+    up to null sets. The distributional perimeter of a grid union equals
+    the exposed-face perimeter. In Lemma 7 the expansion uses the given
+    Lebesgue representative. At zero radius the parallel set is E itself.
+    Theorem 1 uses one-sided grid recovery, and Lemma 6 obtains strict
+    convergence by lower semicontinuity and volume normalization.
+    The extension following Lemma 4 uses the jump definition (13) of the
+    vertical contribution. Lean passes the three box-union bounds to the
+    limit by approximating each section with its volume fixed.
+    For (48), the Lean proof uses the cube specialization of Barchiesi–Julin's
+    Lemma 3 in place of the manuscript's perturbation and Jacobian argument.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Marco Barchiesi"
+    - "Claude Fable 5.2"
+  notes: >-
+    Marco Barchiesi assessed the formalization. Claude Fable 5.2 carried out
+    an additional check of the completed Lean formalization.
+    All definitions in Challenge.lean use only Mathlib and have been audited
+    against equations (2), (3), and Theorem 1 of the manuscript. Solution.lean
+    proves the Challenge declarations with zero sorrys and depends only on the
+    three standard Lean axioms propext, Quot.sound, and Classical.choice.
+
+alignment:
+  namespace: "CubeWulffChallenge"
+  challenge_module: "Challenge"
+  statements:
+    - source: "Theorem 1 (stability lower bound, eq. (4))"
+      lean: "CubeWulffChallenge.mainLowerBound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves (1 / (72 * n)) * alpha_n(E)^2 <= P_n(E) - n for all n >= 2 and
+        every null-measurable set E in R^n with volume E = 1 and finite
+        anisotropic perimeter.
+    - source: "Theorem 1 (dimensional sharpness upper bound)"
+      lean: "CubeWulffChallenge.mainSharpness"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves that any admissible stability constant c satisfies
+        c <= n / (8 * floor(n^2 / 4)), giving c <= 1 / (2 n) for even n and
+        c <= n / (2 * (n^2 - 1)) for odd n.
+    - source: "Theorem 1 (combined statement)"
+      lean: "CubeWulffChallenge.theoremOne"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Conjunction of mainLowerBound and mainSharpness.
+  manuscript:
+    source: "../Cube_Wulff_stability.tex"
+    statements:
+      - source: "Theorem 1 (thm:main, equation (4) and dimensional sharpness)"
+        lean: "CubeWulff.theoremOne"
+        module: "CubeWulff.Main"
+        status: "proved"
+        note: >-
+          Combines CubeWulff.mainLowerBound and CubeWulff.mainSharpness.
+          The three Comparator entry points are listed in alignment.statements.
+      - source: "Introduction, equality in the cube Wulff inequality after equation (2)"
+        lean:
+          - "CubeWulff.alpha_eq_zero_iff"
+          - "CubeWulff.perimeter_eq_dimension_iff_ae_eq_translatedCube"
+        module: "CubeWulff.WulffEquality"
+        status: "proved"
+        note: >-
+          At unit volume the asymmetry vanishes exactly on translates of the
+          cube up to null sets. For a set of finite perimeter in dimension
+          n >= 2 this also characterizes equality P_n(E) = n in (4).
+      - source: "Scaled stability (eq:main-scaled, equation (5))"
+        lean: "CubeWulff.normalized_scaled_stability"
+        module: "CubeWulff.ScaledStability"
+        status: "proved"
+      - source: "Theorem 2 (thm:BM, equation (6), eq:BM)"
+        lean: "CubeWulff.TheoremTwo"
+        proof: "CubeWulff.theoremTwo_of_coarea"
+        module: "CubeWulff.TheoremTwoConclusion"
+        status: "conditional"
+        note: >-
+          Global Prop for every dimension n >= 2, every null-measurable
+          unit-volume representative E and every 0 < t < 1. The lower bound
+          on the volume radius is 1 + t(1-t) alpha_n(E)^2/(1152 n^2), with
+          extended volume covering the infinite-volume case. The sole external
+          geometric premise is CubeWulff.CubeParallelCoareaLaw in each dimension n >= 2.
+      - source: "Volume corollary to Theorem 2 (eq:conc, equation (7))"
+        lean: "CubeWulff.TheoremTwoVolumeCorollary"
+        proof: "CubeWulff.theoremTwoVolumeCorollary_of_coarea"
+        module: "CubeWulff.TheoremTwoConclusion"
+        status: "conditional"
+        note: >-
+          Equation (6) implies the interpolated volume gap bound
+          t(1-t) alpha_n(E)^2/(1152 n) by x^n - 1 >= n(x - 1) for x >= 1.
+          Rescaling with t = r/(1+r) gives the expansion volume gap bound
+          r(1+r)^(n-2) alpha_n(E)^2/(1152 n) for every r > 0.
+          CubeWulff.theoremTwoVolumeCorollary_of_theoremTwo proves this implication.
+      - source: "Perimeter split and vertical jumps (eq:split and eq:Pv, equations (12)–(13))"
+        lean:
+          - "CubeWulff.boxStack_perimeter_eq_slices_add_vertical"
+          - "CubeWulff.boxStack_vertical_variation_eq_section_symmDiff"
+        module: "CubeWulff.BoxStackDecomposition"
+        status: "proved"
+      - source: "Vertical fiber integral (eq:fibers, equation (14))"
+        lean: "CubeWulff.boxStack_vertical_perimeter_eq_integral_runs"
+        module: "CubeWulff.BoxStackFibers"
+        status: "proved"
+      - source: "Projection estimate (eq:U, equation (15))"
+        lean: "CubeWulff.boxStack_projection_bounds"
+        module: "CubeWulff.BoxStackProjection"
+        status: "proved"
+      - source: "Lemma 1 (lem:dec, deficit decomposition, equation (18))"
+        lean: "CubeWulff.boxStack_deficit_decomposition"
+        module: "CubeWulff.BoxStackDecomposition"
+        status: "proved"
+        note: >-
+          Uses the distributional deficits of the given stack and its section
+          prisms. A zero-volume layer contributes zero. The exposed-face
+          formulation is RectangularGrid.face_deficit_prism_decomposition.
+      - source: "Lemma 1 (eq:directed, weighted interface identity, equation (19))"
+        lean: "CubeWulff.boxStack_directed_variation_identity"
+        module: "CubeWulff.BoxStackPerimeter"
+        status: "proved"
+        note: >-
+          Identifies the distributional vertical mismatch with the directed
+          differences of the prescribed sections and their cumulative layer
+          volumes.
+      - source: "Grid form of Lemma 1 (eq:directed, equation (19))"
+        lean:
+          - "CubeWulff.RectangularGrid.directed_variation_identity"
+          - "CubeWulff.RectangularGrid.directed_variational_identity"
+        module: "CubeWulff.GridStack"
+        status: "proved"
+      - source: "Lemma 2 (lem:scalar, equations (21)–(23))"
+        lean:
+          - "CubeWulff.g_ge_log_deficit"
+          - "CubeWulff.g_nonneg"
+          - "CubeWulff.beta_sq_le_log_deficit"
+          - "CubeWulff.beta_sq_le_g"
+          - "CubeWulff.log_deficit_lower_left"
+          - "CubeWulff.log_deficit_lower_right"
+          - "CubeWulff.g_outside"
+          - "CubeWulff.c₀_lower"
+          - "CubeWulff.margin_lower"
+          - "CubeWulff.margin_numeric"
+        module: "CubeWulff.Scalar"
+        status: "proved"
+      - source: "Lemma 3 (lem:classical, Wulff bound, equation (24))"
+        lean: "CubeWulff.IsFiniteBoxUnion.wulff"
+        module: "CubeWulff.BoxUnionGridStability"
+        status: "proved"
+      - source: "Lemma 3 (eq:maxsec, maximal-section bound, equation (25))"
+        lean: "CubeWulff.boxStack_deficit_ge_maximal_section"
+        module: "CubeWulff.BoxStackPerimeter"
+        status: "proved"
+      - source: "Lemma 4 (lem:glue, equations (26)–(28))"
+        lean: "CubeWulff.boxStack_gluing"
+        module: "CubeWulff.BoxStackGrid"
+        status: "proved"
+        note: >-
+          For a prescribed unit-volume stack and its maximum section mass M,
+          proves the bounds with 18 V/M and 72 V/M for all M > 0 and the
+          bound with 144 V when M >= 1/2.
+      - source: "Extension following Lemma 4 (eq:glue1, eq:glue2, eq:glue3) to measurable sections"
+        lean: "CubeWulff.measurableSection_gluing"
+        module: "CubeWulff.MeasurableSectionGluing"
+        status: "proved"
+        note: >-
+          Every section of the finite unit-volume stack may be Lebesgue
+          measurable with finite measure. The vertical term is given by the
+          two end masses and the internal jumps in (13), including null
+          sections. Volume-preserving approximation proves (26)–(28)
+          with the same constants and no finite-perimeter assumption.
+      - source: "Lemma 5 (lem:prism, prism stability, equation (36))"
+        lean:
+          - "CubeWulff.IsFiniteBoxUnion.prism_stability"
+          - "CubeWulff.IsFiniteBoxUnion.prism_stability_one"
+        module: "CubeWulff.BoxPrismStability"
+        status: "proved"
+        note: >-
+          The induction hypothesis is the stability inequality for finite
+          unions of boxes in the base dimension. The one-dimensional base
+          case needs no inductive hypothesis. Including the two endpoint
+          slices leaves the prism unchanged up to a null set.
+      - source: "Lemma 6 (lem:approx, strict approximation, equation (42))"
+        lean: "CubeWulff.lemmaSix"
+        module: "CubeWulff.StrictApproximation"
+        status: "proved"
+        note: >-
+          Finite unions of open axis-parallel cubes converge in symmetric
+          difference and in distributional perimeter for every target of
+          finite volume and finite perimeter in dimension n >= 1. Every
+          approximant has volume one when the target has volume one.
+      - source: "Lemma 7 (lem:exterior, union-radius inequality, equation (46))"
+        lean: "CubeWulff.union_radius"
+        module: "CubeWulff.UnionRadius"
+        status: "proved"
+        note: >-
+          For every positive radius with finite expansion volume, uses the
+          given Lebesgue-measurable unit-volume representative and the
+          asymmetry of its volume-normalized expansion.
+      - source: "Proof of Theorem 2 (monotonicity of the excess in volume radius)"
+        lean: "CubeWulff.monotoneOn_parallelRadiusExcess"
+        module: "CubeWulff.ParallelRadius"
+        status: "proved"
+        note: >-
+          On [0,r] with finite terminal expansion volume, takes E itself at
+          radius zero and allows a right jump there.
+      - source: "Proof of Theorem 2 (eq:radius-growth, equation (48))"
+        lean: "CubeWulff.ae_parallelRadiusExcess_deriv_ge_of_coarea"
+        module: "CubeWulff.ParallelRadiusDerivative"
+        status: "conditional"
+        note: >-
+          The sole external analytic premise, CubeWulff.CubeParallelCoareaLaw n,
+          is the cube specialization of Barchiesi–Julin, Lemma 3, with the
+          distributional perimeter. Applying it to each intermediate parallel
+          set gives coarea on every subinterval. At interior differentiability
+          points the proof obtains finite perimeter and the bound by the
+          derivative of volume. Combining this with (5) proves (48) almost everywhere.
+      - source: "Proof of Theorem 2 (eq:radius-goal, equation (47))"
+        lean: "CubeWulff.parallelRadiusExcess_lowerBound_of_coarea"
+        module: "CubeWulff.TheoremTwoConclusion"
+        status: "conditional"
+        note: >-
+          In the small-excess case Lemma 7 transfers the initial asymmetry to
+          the normalized parallel sets. The increment of the monotone radius
+          excess bounds the integral of its derivative, allowing a right jump
+          at zero. The complementary case follows from the scalar estimate (49).
+      - source: "Proposition 1 (prop:boxes, equation (41))"
+        lean: "CubeWulff.IsFiniteBoxUnion.unit_stability"
+        module: "CubeWulff.BoxUnionGridStability"
+        status: "proved"
+        note: >-
+          Transfers the finite-grid estimate with constant 72 n to every
+          finite union of open boxes of unit volume using its distributional
+          perimeter and asymmetry.
+      - source: "Theorem 1, individual box examples in the proof of dimensional sharpness"
+        lean:
+          - "CubeWulff.deficit_bipartiteBoxPos_eq"
+          - "CubeWulff.bipartiteBoxDeficitPos_sub_quadratic_isBigO"
+          - "CubeWulff.evenBox_asymmetry_sq_div_deficit_tendsto"
+          - "CubeWulff.oddBox_asymmetry_sq_div_deficit_tendsto"
+        module: "CubeWulff.BoxSharpnessLimits"
+        status: "proved"
+        note: "The limits of the squared asymmetry divided by the deficit are 2n and 2(n²−1)/n."
+      - source: "Theorem 2, even-dimensional sharpness example following equation (7)"
+        lean:
+          - "CubeWulff.volumeRadius_bmSharpnessBox"
+          - "CubeWulff.tendsto_bmSharpnessRatio"
+          - "CubeWulff.bm_quadratic_coefficient_le"
+          - "CubeWulff.bm_no_positive_coefficient_of_power_lt_two"
+        module: "CubeWulff.TheoremTwoSharpness"
+        status: "proved"
+        note: >-
+          For each fixed 0 < t < 1 and even n >= 2, the actual box ratio tends
+          to 1/(2 n²). This bounds every admissible quadratic coefficient and
+          rules out positive coefficients for all real exponents below two.
+      - source: "Remark 1, the four constraints on the induction constant"
+        lean: "CubeWulff.induction_constant_constraints_iff"
+        module: "CubeWulff.InductionConstant"
+        status: "proved"
+      - source: "Remark 2, transfer from (5) to (6) for an arbitrary admissible coefficient"
+        lean:
+          - "CubeWulff.scaledStabilityCoefficient_le_sharpness"
+          - "CubeWulff.stabilityCoefficientTransfer_of_coarea"
+        module: "CubeWulff.StabilityCoefficientTransfer"
+        status: "conditional"
+        note: >-
+          Theorem 1 bounds every admissible coefficient κ by 1/(8 floor(n²/4)).
+          The forward transfer gives κ/16 for every interpolation parameter
+          under the cube coarea law.
+      - source: "Remark 2, converse on a single bounded Lipschitz open set"
+        lean:
+          - "CubeWulff.deficit_ge_of_smallRadiusGap"
+          - "CubeWulff.boundedLipschitz_deficit_ge_of_smallRadiusGap"
+        module: "CubeWulff.SmallRadiusConverse"
+        status: "conditional"
+        note: >-
+          The first implication takes the closed-cube content identity for E.
+          The Lipschitz specialization assumes the classical identity for all bounded Lipschitz
+          open sets of the given dimension, as obtained from the classical content
+          identity and Chambolle–Lisini–Lussardi, Theorem 3.4 and Remark 3.6.
+          The open-cube transfer and limiting argument are proved.
+      - source: "Remark 2, converse by regular approximation"
+        lean: "CubeWulff.deficit_ge_of_uniform_smallRadiusGap"
+        module: "CubeWulff.SmallRadiusApproximation"
+        status: "proved"
+        note: >-
+          A fixed small-radius coefficient on every unit-volume grid union
+          gives the same perimeter coefficient for all unit-volume sets of
+          finite perimeter. The grid volume estimate and strict approximation
+          prove this implication without an external content formula.
+      - source: "Remark 2, perimeter coefficient obtained from equation (7)"
+        lean: "CubeWulff.deficit_ge_of_theoremTwoVolumeCorollary"
+        module: "CubeWulff.SmallRadiusApproximation"
+        status: "conditional"
+        note: >-
+          Takes (7) as an input and obtains the perimeter coefficient 1/(1152 n).
+          Deriving (7) from coarea uses Barchiesi–Julin's Lemma 3. Theorem 1
+          independently gives the stronger perimeter coefficient 1/(72 n).
+      - source: "Remark 2, effect of changing the Lebesgue representative"
+        lean: "CubeWulff.cube_parallelSet_representative_example"
+        module: "CubeWulff.ParallelRepresentativeExample"
+        status: "proved"
+      - source: "Remark 3 (rem:BMconj), normalized volume ratio"
+        lean:
+          - "CubeWulff.interpolationWeight_volumeRatio"
+          - "CubeWulff.normalizedSummandVolumeRatio"
+          - "CubeWulff.brunnMinkowskiNormalized_volumeRatio_of_theoremTwo"
+        module: "CubeWulff.BrunnMinkowskiVolumeRatio"
+        status: "conditional"
+        note: "The normalized estimate follows from Theorem 2 with the weight s/(1+s)²."
+      - source: "Remark 3 (rem:BMconj), homogeneous bound for an open cube of arbitrary orientation"
+        lean: "CubeWulff.relativeBrunnMinkowskiDeficit_orientedCube_of_theoremTwo"
+        module: "CubeWulff.OrientedCubeBrunnMinkowski"
+        status: "conditional"
+        note: >-
+          Theorem 2 gives the denominator 4608 n² max(σ,1/σ)^(1/n), with σ = |K|/|L|.
+          The relative asymmetry compares K with all translates of the
+          volume-matched L. The inequality includes sums of infinite volume.
+acknowledgements: "Mathlib community."

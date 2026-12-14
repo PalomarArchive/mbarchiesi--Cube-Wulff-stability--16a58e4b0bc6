@@ -1,0 +1,810 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[section]{placeins}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[body={16cm,23cm},centering]{geometry} 
+
+% All figures are vector drawings embedded in this standalone source.
+\definecolor{figteal}{HTML}{287F87}
+\definecolor{figorange}{HTML}{BD6435}
+\definecolor{figpurple}{HTML}{79649B}
+\definecolor{figgray}{HTML}{59636B}
+\tikzset{
+  fig outline/.style={draw=figteal,line width=0.8pt},
+  fig reference/.style={draw=figgray,densely dashed,line width=0.7pt},
+  fig axis/.style={draw=figgray,line width=0.45pt,-{Latex[length=1.6mm]}},
+  fig title/.style={font=\small\bfseries,anchor=west},
+  fig note/.style={font=\footnotesize,align=center}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hn}{\mathcal{H}^{n-1}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\Pj}{\mathcal{P}}
+
+\begin{document}
+
+\title[Quantitative stability of the cube Wulff inequality]{Quantitative stability of the cube Wulff inequality\\ with optimal dimensional dependence}
+\author{M. Barchiesi}
+\address[M. Barchiesi]{
+Dipartimento di Matematica, Informatica e Geoscienze, Universit\`a degli Studi di Trieste,
+Via Weiss 2 - 34128 Trieste, Italy.}
+\email{barchies@gmail.com}
+\date{November 23, 2026}
+\subjclass[2020]{49Q20, 52A40}
+
+\begin{abstract}
+We prove a quantitative Wulff inequality for the cube with optimal dimensional dependence. For every set $E\subset\R^n$ of finite perimeter and unit volume, the anisotropic perimeter deficit controls the square of its Fraenkel asymmetry with constant $1/(72\,n)$. Rectangular boxes show that the order $1/n$ is optimal. The proof is by induction on the dimension and rests on an exact decomposition of the deficit along parallel sections, together with a gluing estimate for the asymmetry with coefficient one. We deduce a quantitative Brunn--Minkowski inequality of optimal dimensional order $n^{-2}$ for a cube and an arbitrary measurable summand, valid at every volume ratio. 
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The quantitative isoperimetric inequality of Fusco, Maggi and Pratelli \cite{FuMP} states that the isoperimetric deficit of a set controls the square of its distance from a ball, measured by the Fraenkel asymmetry. By mass transportation, Figalli, Maggi and Pratelli \cite{FMP} proved the analogous statement for the anisotropic perimeter $P_K$ associated with a general open, bounded and convex set $K$: for every set $E\subset\R^n$ of finite perimeter with $0<|E|<\infty$,
+\begin{equation}\label{eq:FMP}
+\frac{P_K(E)}{n\,|E|^{(n-1)/n}|K|^{1/n}}-1\ge\frac{A_K(E)^2}{C(n)},
+\qquad
+A_K(E):=\inf_{x\in\R^n}\frac{|E\triangle(x+\lambda K)|}{|E|},
+\end{equation}
+where $\lambda:=(|E|/|K|)^{1/n}$ and $C(n)$ depends only on the dimension.
+The quantity $A_K$ is called \emph{Fraenkel asymmetry}.
+Here and below we denote by $\delta_K(E)$ the left-hand side of \eqref{eq:FMP}, so that \eqref{eq:FMP} reads $A_K(E)^2\le C(n)\,\delta_K(E)$.
+More precisely,
+the estimate obtained in \cite[Theorem~1.1 and eq.~(1.12)]{FMP} gives $C(n)\le C n^{17}$,
+with $C$ an absolute constant.
+
+For convex sets $E$, Segal \cite{Segal} obtained an estimate $C(n)\le Cn^7$. 
+Kolesnikov and Milman also established $C(n)\le Cn^{11/2}$ for every convex set $E$ and every convex Wulff shape $K$; 
+see \cite[Section~12.2 and Theorem~12.9]{KM}.
+
+Harutyunyan \cite[Conjecture 1.4]{Har} conjectured that, for convex sets $E$, the optimal constant in \eqref{eq:FMP}, uniform with respect to the Wulff shape $K$, is of the form $Cn^2$. By testing the Brunn--Minkowski inequality on pairs of boxes, he also observed that the exponent $2$ cannot be lowered. We obtain the conjectured order $n^2$ in the Wulff inequality when $K$ is a cube and $E$ is an arbitrary set of finite perimeter, and in the Brunn--Minkowski inequality when one summand is a cube and the other is measurable. 
+
+In order to describe the main result more precisely, we introduce our setting. Throughout the paper we assume $n\ge2$ and we denote by $Q_n:=(-1/2,1/2)^n$ the open unit cube. Given a set $E\subset\R^n$ of locally finite perimeter, its \emph{anisotropic perimeter} with respect to $Q_n$ is
+\[
+P_n(E):=\int_{\partial^*E}\|\nu_E\|_*\,d\Hn,\qquad \|\nu\|_*:=\sup_{x\in Q_n}\langle x,\nu\rangle=\frac12\sum_{i=1}^n|\nu_i|,
+\]
+where $\partial^*E$ is the reduced boundary of $E$ and $\nu_E$ is the measure-theoretic outer normal (see \cite{Maggi} for an introduction to sets of finite perimeter). Since $D\chi_E=-\nu_E\,\Hn\llcorner\partial^*E$ by De Giorgi's structure theorem, we can equivalently write
+\begin{equation}\label{eq:P}
+P_n(E)=\frac12\sum_{i=1}^n|D_i\chi_E|(\R^n),
+\end{equation}
+where $|D_i\chi_E|$ is the total variation of the distributional derivative of $\chi_E$ in the direction $e_i$. We use formula \eqref{eq:P} throughout the proofs. In particular, $P_n(E)<\infty$ if and only if $E$ has finite perimeter, $P_n(Q_n)=n$, and $P_n(\lambda E)=\lambda^{n-1}P_n(E)$ for every $\lambda>0$. The Wulff inequality for the cube states that $P_n(E)\ge n$ for every set $E$ with $|E|=1$, with equality only for translates of $Q_n$ (see \cite{FMP} and the references therein). We recover this inequality in Lemmas~\ref{lem:classical} and~\ref{lem:approx}. 
+When $|E|=1$ the Fraenkel asymmetry $A_{Q_n}(E)$ becomes
+\begin{equation}
+\alpha_n(E):=\inf_{x\in\R^n}|E\triangle(x+Q_n)|
+\end{equation}
+which satisfies $0\le\alpha_n(E)\le2$. Both $P_n(E)-n$ and $\alpha_n(E)$ are invariant under translations.
+
+Our main result reads as follows.
+
+\begin{theorem}\label{thm:main}
+Let $n\ge2$. Every set $E\subset\R^n$ of finite perimeter with $|E|=1$ satisfies
+\begin{equation}\label{eq:main}
+P_n(E)-n\ge\frac{1}{72\,n}\,\alpha_n^2(E).
+\end{equation}
+Moreover, any constant replacing $1/(72\,n)$ in \eqref{eq:main} is at most $n/(8\lfloor n^2/4\rfloor)$. 
+\end{theorem}
+
+By scaling, \eqref{eq:main} is equivalent to the following scale-invariant statement: for every set $E$ of finite perimeter with $0<|E|<\infty$,
+\begin{equation}\label{eq:main-scaled}
+\frac{P_n(E)}{n\,|E|^{(n-1)/n}}-1\ge\frac{A_{Q_n}(E)^2}{72\,n^2}.
+\end{equation}
+Thus \eqref{eq:FMP} holds for $K=Q_n$ with $C(n)=72\,n^2$.
+
+The result is sharp in the sense that the order $n^2$ cannot be improved. The example is elementary and of the same kind as the one in \cite[Section 3]{Har}. For even $n$ and $\varepsilon>0$, let $R_\varepsilon$ be the box with $n/2$ sides of length $e^{\varepsilon}$ and $n/2$ sides of length $e^{-\varepsilon}$. Then $P_n(R_\varepsilon)-n=n(\cosh\varepsilon-1)$ and $\alpha_n(R_\varepsilon)=2(1-e^{-n\varepsilon/2})$. Therefore $\alpha_n^2(R_\varepsilon)/(P_n(R_\varepsilon)-n)\to2n$ as $\varepsilon\downarrow0$. For odd $n=2k+1$, we take instead $k$ sides of length $e^{(k+1)\varepsilon}$ and $k+1$ sides of length $e^{-k\varepsilon}$. This volume-preserving deformation gives the limit $2(n^2-1)/n$; both calculations are given at the end of Section~\ref{sec:proof}. 
+
+Establishing the optimal dimensional dependence in \eqref{eq:FMP} for general convex Wulff shapes remains open.
+In particular, for the Euclidean ball $B$, the conjectured dimensional scale in \eqref{eq:FMP} is $A_B(E)^2\le Cn\,\delta_B(E)$, with $C$ independent of $n$ (see \cite{Gori}). This scale agrees with the second variation at the ball and with Fuglede's estimate for small enough nearly spherical perturbations~\cite{Fuglede}.  The corresponding problem in Gauss space is settled: by \cite[Corollary~1]{BBJ}, the Gaussian isoperimetric deficit controls the square of the Fraenkel asymmetry with respect to half-spaces in a dimension-free way.
+
+Our second result concerns the Euclidean concentration inequality for the cube, namely the Brunn--Minkowski inequality 
+for the Minkowski sum of a set with a cube. Since $Q_n$ is open, $E+rQ_n$ is an open set for every $r>0$. Its measure is understood for the given representative of $E$, and the estimates below hold for every representative.
+Recall that $|E+rQ_n|\ge(1+r)^n$ for every set $E$ with $|E|=1$. In our previous work \cite[Theorem 2]{BJ} we proved that for every convex $K$ and every measurable $E$ with $|K|=|E|=1$, and for every $r>0$, the concentration gap controls $c_n\max\{r^{n-1},r\}\,\alpha^2(E)$. In \cite[Remark 2]{BJ} we described the coefficient supplied by that proof as decaying at most like $9^{-n}$. For the cube, Theorem~\ref{thm:main} and the union estimate in the proof of \cite[Lemma~4]{BJ} give the optimal dimensional order at every radius.
+
+\begin{theorem}\label{thm:BM}
+Let $n\ge2$ and let $E\subset\R^n$ be measurable with $|E|=1$. Then, for every $0<t<1$,
+\begin{equation}\label{eq:BM}
+|(1-t)E+tQ_n|^{1/n}-1\ge\frac{t(1-t)}{1152\,n^2}\,\alpha_n^2(E).
+\end{equation}
+\end{theorem}
+
+Since $x^n-1\ge n(x-1)$ for $x\ge1$, \eqref{eq:BM} also gives
+$|(1-t)E+tQ_n|-1\ge t(1-t)\alpha_n^2(E)/(1152\,n)$.
+With $t=r/(1+r)$ this volume estimate reads
+\begin{equation}\label{eq:conc}
+|E+rQ_n|-(1+r)^n\ge\frac{r(1+r)^{n-2}}{1152\,n}\,\alpha_n^2(E)
+\qquad\text{for every }r>0.
+\end{equation}
+
+The boxes $R_\varepsilon$ introduced above show that the quadratic power of the asymmetry and the order $n^{-2}$ in \eqref{eq:BM} are sharp. Indeed, for even $n$,
+\[
+|(1-t)R_\varepsilon+tQ_n|^{1/n}
+=\sqrt{\big((1-t)e^\varepsilon+t\big)\big((1-t)e^{-\varepsilon}+t\big)}
+=\sqrt{1+2t(1-t)(\cosh\varepsilon-1)} .
+\]
+Since $\alpha_n(R_\varepsilon)\sim n\varepsilon$, for each fixed $0<t<1$ we have
+\[
+\lim_{\varepsilon\downarrow0}
+\frac{|(1-t)R_\varepsilon+tQ_n|^{1/n}-1}{t(1-t)\,\alpha_n^2(R_\varepsilon)}
+=\frac{1}{2n^2}.
+\]
+In the normalization of \cite{FMPconvex,Har}, \eqref{eq:BM} gives the dimensional order predicted by \cite[Conjecture~1.4]{Har} at every volume ratio when one summand is a cube. See Remark~\ref{rem:BMconj}.
+
+The main idea of the proof of Theorem~\ref{thm:main} is inspired by the proof of the Brunn--Minkowski inequality due to Hadwiger and Ohmann, 
+as presented in Gardner's survey (see the proof of \cite[Theorem~4.1]{Gardner}). There the inequality is first established for finite unions 
+of boxes, which are cut by a coordinate hyperplane dividing the two sets in the same volume ratio, and then extended by approximation. 
+Here we argue by induction on the dimension for finite unions of boxes.
+Such a set $E$ is a finite stack of horizontal layers $R_j\times(a_{j-1},a_j)$. To every layer we associate the prism $\Pj_j:=R_j\times[0,1/|R_j|]$ of unit volume. In Lemma~\ref{lem:dec} we show that the deficit of $E$ splits as
+\[
+P_n(E)-n=\sum_j\mu_j\big(P_n(\Pj_j)-n\big)+V,
+\]
+where $\mu_j$ is the volume of the $j$-th layer and $V\ge0$ measures the mismatch between consecutive layers in the vertical direction. 
+The key point is the gluing estimate of Lemma~\ref{lem:glue}: if the largest section has measure at least $1/2$, then
+\[
+\alpha_n^2(E)\le\sum_j\mu_j\,\alpha_n^2(\Pj_j)+144\,V.
+\]
+The coefficient in front of the sum is one, which prevents the loss of a multiplicative constant at every step of the induction. We then control the asymmetry of each prism through the inductive hypothesis applied to its base (Lemma~\ref{lem:prism}). Finally, in Lemma~\ref{lem:approx} we pass from finite unions of boxes to general sets of finite perimeter by an averaged thresholding of cell averages. This approach avoids a preliminary reduction to a dimension-dependent neighborhood of the cube and preserves the constant under strict approximation.
+
+With respect to the cut of Hadwiger and Ohmann, here we have the decomposition of Lemma~\ref{lem:dec}. The new ingredient is the gluing estimate. The difficulty of making the translations of different pieces consistent appears also in the general stability theory of Figalli, van Hintum and Tiba \cite{FvHT1,FvHT2}. Here a section of maximal measure provides an anchor, and the connectivity of the vertical fibers produces a single interval to which all prisms are compared. 
+
+The paper is organized as follows. In Section~\ref{sec:sections} we introduce our notation for stacks of boxes and prove the deficit decomposition. In Section~\ref{sec:glue} we establish the gluing lemma. Section~\ref{sec:proof} contains the prism estimate, the approximation argument, and the proof of Theorem~\ref{thm:main}. In Section~\ref{sec:conc} we deduce Theorem~\ref{thm:BM}. 
+
+\section{Sections and prisms}\label{sec:sections}
+
+In this section we fix the notation for finite unions of boxes and prove some preliminary facts. A \emph{box} is a bounded open rectangle with sides parallel to the coordinate axes. Throughout Sections~\ref{sec:sections}, \ref{sec:glue} and~\ref{sec:proof} boundaries are immaterial and sets are identified up to null sets. We write $|\cdot|$ for the Lebesgue measure in the appropriate dimension, and $\chi_F$ for the characteristic function of a set $F$. For every set $F$ of finite perimeter with $|F|=1$, we define its \emph{deficit} as
+\begin{equation}\label{eq:D}
+D_n(F):=P_n(F)-n,
+\end{equation}
+so that \eqref{eq:main} reads $\alpha_n^2(E)\le72\,n\,D_n(E)$. For sets $E$ and $F$ of measure one, the triangle inequality gives
+\begin{equation}\label{eq:lip}
+|\alpha_n(E)-\alpha_n(F)|\le|E\triangle F|.
+\end{equation}
+
+Let $n=m+1$ and let $E\subset\R^n$ be a finite union of boxes with $|E|=1$. We choose $a_0<a_1<\dots<a_N$ such that
+\begin{equation}\label{eq:stack}
+E=\bigcup_{j=1}^N R_j\times(a_{j-1},a_j),
+\end{equation}
+where every $R_j\subset\R^m$ is either a finite union of boxes or the empty set. We set
+\begin{equation}\label{eq:notation}
+h_j:=a_j-a_{j-1},\qquad p_j:=|R_j|,\qquad \mu_j:=h_jp_j,\qquad M:=\max_j p_j .
+\end{equation}
+Thus $\sum_j\mu_j=1$ and $M>0$. Empty layers are allowed and have $p_j=\mu_j=0$. By \eqref{eq:P} the perimeter of $E$ splits as
+\begin{equation}\label{eq:split}
+P_n(E)=\sum_j h_jP_m(R_j)+P_v,
+\qquad
+P_v:=\frac12|D_n\chi_E|(\R^n).
+\end{equation}
+Here $|D_n\chi_E|$ is, as in \eqref{eq:P}, the total variation of the derivative of $\chi_E$ in the direction $e_n$, and it should not be confused with the deficit $D_n$ in \eqref{eq:D}. By \eqref{eq:stack}, we have
+\begin{equation}\label{eq:Pv}
+P_v=\frac12\Big(p_1+p_N+\sum_{j=1}^{N-1}|R_j\triangle R_{j+1}|\Big).
+\end{equation}
+The vertical part $P_v$ has a useful description in terms of the fibers of $E$. For every $x\in\R^m$ let $k(x)$ 
+be the number of maximal consecutive runs of indices $j$ for which $x\in R_j$. 
+Equivalently, $k(x)$ is the number of intervals forming the fiber $\{y:(x,y)\in E\}$, where consecutive layers $(a_{j-1},a_j)$ 
+and $(a_j,a_{j+1})$ both met by the fiber are counted as the single interval $(a_{j-1},a_{j+1})$.
+Then
+\begin{equation}\label{eq:fibers}
+P_v=\int_{\R^m}k(x)\,dx.
+\end{equation}
+Setting $\calU:=\bigcup_jR_j$, from \eqref{eq:fibers} we get
+\begin{equation}\label{eq:U}
+P_v\ge|\calU|\ge M.
+\end{equation}
+
+To every layer with $p_j>0$ we associate the prism of unit volume
+\begin{equation}\label{eq:prisms}
+\Pj_j:=R_j\times[0,1/p_j],\qquad \alpha_j:=\alpha_n(\Pj_j),\qquad H:=\sum_{p_j>0}\mu_j\alpha_j^2,
+\end{equation}
+so that $0\le H\le4$. We also define the \emph{weighted interface mismatch}
+\begin{equation}\label{eq:V}
+V:=P_v-\sum_j\mu_jp_j,
+\end{equation}
+whose name is justified by \eqref{eq:directed}.
+Since $\sum_j\mu_jp_j\le M\sum_j\mu_j=M$, by \eqref{eq:U} we have $V\ge0$.
+
+We start with the following decomposition lemma, which shows that the deficit of $E$ is the average deficit of the prisms plus $V$.
+
+\begin{lemma}\label{lem:dec}
+Let $E$ be as in \eqref{eq:stack}. Then
+\begin{equation}\label{eq:dec}
+D_n(E)=\sum_{p_j>0}\mu_jD_n(\Pj_j)+V.
+\end{equation}
+Moreover, with $s_j:=\sum_{i\le j}\mu_i$,
+\begin{equation}\label{eq:directed}
+V=\sum_{j=1}^{N-1}\Big[s_j\,|R_{j+1}\setminus R_j|+(1-s_j)\,|R_j\setminus R_{j+1}|\Big],
+\end{equation}
+i.e., $V$ is a weighted sum of the changes between consecutive sections. Mass that appears going up is weighted by the volume fraction $s_j$ below the interface, mass that disappears by the fraction $1-s_j$ above it.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:P} the perimeter of $\Pj_j$ is
+\[
+P_n(\Pj_j)=\frac{P_m(R_j)}{p_j}+p_j.
+\]
+Multiplying by $\mu_j=h_jp_j$, summing over $j$, and using \eqref{eq:split} and \eqref{eq:V}, we get
+\[
+\sum_{p_j>0}\mu_jP_n(\Pj_j)=\sum_jh_jP_m(R_j)+\sum_j\mu_jp_j=P_n(E)-V .
+\]
+Since $\sum_j\mu_j=1$, \eqref{eq:dec} follows. To prove \eqref{eq:directed}, we note that
+\[
+s_j\,|R_{j+1}\setminus R_j|+(1-s_j)\,|R_j\setminus R_{j+1}|=\frac12|R_j\triangle R_{j+1}|+\Big(s_j-\frac12\Big)(p_{j+1}-p_j).
+\]
+Since $s_j-s_{j-1}=\mu_j$, $s_1=\mu_1$ and $s_{N-1}=1-\mu_N$, summation by parts gives
+\[
+\sum_{j=1}^{N-1}s_j\,(p_{j+1}-p_j)=p_N-\sum_{j=1}^N\mu_jp_j.
+\]
+Summing over $j$ and using \eqref{eq:Pv} and \eqref{eq:V}, we obtain
+\[
+\sum_{j=1}^{N-1}\Big[s_j\,|R_{j+1}\setminus R_j|+(1-s_j)\,|R_j\setminus R_{j+1}|\Big]=\frac12\Big(p_1+p_N+\sum_{j=1}^{N-1}|R_j\triangle R_{j+1}|\Big)-\sum_j\mu_jp_j=V,
+\]
+and \eqref{eq:directed} follows.
+\end{proof}
+
+
+
+For every $m\ge1$ and every $p>0$, we set
+\begin{equation}\label{eq:g}
+g_m(p):=m\,p^{-1/m}+p-m-1,\quad \beta(p):=2\big(1-\min\{p,p^{-1}\}\big),\quad c_0:=\log2-\tfrac12 .
+\end{equation}
+$g_m(p)$ is the deficit of a unit-volume prism whose base is a cube of measure $p$, and $\beta(p)$ is the asymmetry of the same prism (see Lemma~\ref{lem:prism}). We collect in the next lemma the elementary scalar inequalities used in the induction.
+
+\begin{lemma}\label{lem:scalar}
+Let $m\ge1$ and $p>0$. Then $g_m(p)\ge p-1-\log p\ge0$ and
+\begin{equation}\label{eq:beta-global}
+\beta^2(p)\le8\big(p-1-\log p\big)\le8\,g_m(p).
+\end{equation}
+Moreover, if $p\notin[1/2,2]$, then
+\begin{equation}\label{eq:g-out}
+g_m(p)\ge p-1-\log p\ge c_0\ge\tfrac16>0 .
+\end{equation}
+Finally, if $m\ge2$, then
+\begin{equation}\label{eq:margin}
+m+1-m\,2^{1/m}\ge3-2\sqrt2>0.17 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\psi(p):=p-1-\log p$. Since $e^x\ge1+x$, the bound $p^{-1/m}\ge1-\frac{\log p}{m}$ yields $g_m(p)\ge\psi(p)\ge0$.
+
+We first prove \eqref{eq:beta-global}. If $0<p\le1$, then
+\[
+\psi(p)=\int_p^1\frac{1-t}{t}\,dt
+\ge\int_p^1(1-t)\,dt=\frac{(1-p)^2}{2}=\frac{\beta^2(p)}{8}.
+\]
+If $p\ge1$, then
+\[
+\psi(p)=\int_1^p\frac{t-1}{t}\,dt
+\ge\frac1p\int_1^p(t-1)\,dt
+=\frac{(p-1)^2}{2p}
+\ge\frac{(1-p^{-1})^2}{2}=\frac{\beta^2(p)}{8}.
+\]
+
+The function $\psi$ is decreasing on $(0,1)$ and increasing on $(1,\infty)$, with $\psi(1/2)=c_0$ and $\psi(2)=1-\log2>c_0$. Convexity of $t\mapsto1/t$ gives
+\[
+\frac23\le\int_1^2\frac{dt}{t}=\log2<\frac12\left(1+\frac12\right)=\frac34.
+\]
+Thus $c_0\ge1/6$, and \eqref{eq:g-out} follows.
+
+Finally, concavity of $x\mapsto x^{2/m}$ for $m\ge2$ gives
+\[
+2^{1/m}=(\sqrt2)^{2/m}\le1+\frac2m(\sqrt2-1),
+\]
+and \eqref{eq:margin} follows.
+\end{proof}
+
+The next lemma provides the Wulff inequality for finite unions of boxes, together with a lower bound on the deficit in terms of $M$.
+
+\begin{lemma}\label{lem:classical}
+For every $k\ge1$ and every finite union of boxes $F\subset\R^k$ with $|F|>0$,
+\begin{equation}\label{eq:wulff-boxes}
+P_k(F)\ge k\,|F|^{(k-1)/k}.
+\end{equation}
+Moreover, if $E$ is as in \eqref{eq:stack} and $m=n-1$, then
+\begin{equation}\label{eq:maxsec}
+D_n(E)\ge g_m(M).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We argue by induction on $k$. If $k=1$, then $P_1(F)$ is the number of essential interval components of $F$, and hence $P_1(F)\ge1$. Assume now that \eqref{eq:wulff-boxes} holds in dimension $m$, and let $E$ be as in \eqref{eq:stack}. By \eqref{eq:split}, \eqref{eq:U} and the bound $p_j\le M$, we have
+\[
+P_n(E)\ge m\sum_{p_j>0}h_jp_j^{1-1/m}+M\ge m\,M^{-1/m}\sum_jh_jp_j+M=m\,M^{-1/m}+M,
+\]
+which gives \eqref{eq:maxsec}. Since $g_m\ge0$ by Lemma~\ref{lem:scalar}, we obtain $P_n(E)\ge n$, and \eqref{eq:wulff-boxes} in dimension $n$ follows by scaling.
+\end{proof}
+
+\section{The gluing lemma}\label{sec:glue}
+
+We now prove the gluing lemma, which is the core of our inductive argument. It shows that the asymmetry of the stack $E$ is controlled by the average asymmetry of its prisms plus the variation $V$, with coefficient one in front of the average.
+
+\begin{lemma}\label{lem:glue}
+Let $E$ be as in \eqref{eq:stack}, and let $M$, $H$ and $V$ be as in \eqref{eq:notation}, \eqref{eq:prisms} and \eqref{eq:V}. Then
+\begin{equation}\label{eq:glue1}
+\alpha_n(E)\le\sqrt H+\frac{18\,V}{M}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:glue2}
+\alpha_n^2(E)\le H+\frac{72\,V}{M},
+\end{equation}
+and if $M\ge1/2$, then
+\begin{equation}\label{eq:glue3}
+\alpha_n^2(E)\le H+144\,V.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The main idea of the proof is to use a section of maximal measure $R_*$ to construct a single unit-volume prism $P_*=R_*\times I$ close to $E$, and then to compare every prism $\Pj_j$ with $P_*$.
+
+Let $R_*$ be a section with $|R_*|=M$, and let us split $V$ as
+\begin{equation}\label{eq:sigma-eta}
+V=\sigma+\eta,\qquad \sigma:=P_v-M\ge0,\qquad \eta:=M-\sum_j\mu_jp_j\ge0 .
+\end{equation}
+By \eqref{eq:fibers} we have $\int_{\R^m}(k-1)_+\,dx=P_v-|\calU|\le\sigma$, and therefore
+\begin{equation}\label{eq:controls}
+|\calU\setminus R_*|\le\sigma,\qquad |\{x\in\R^m:k(x)\ge2\}|\le\sigma .
+\end{equation}
+Let $p:\R\to[0,M]$ be the function that equals $p_j$ on $(a_{j-1},a_j)$ and vanishes outside $(a_0,a_N)$. Then
+\begin{equation}\label{eq:p-int}
+\int_\R p(y)\,dy=1,\qquad \eta=\int_\R p(y)\big(M-p(y)\big)\,dy .
+\end{equation}
+
+\emph{Step 1: construction of the anchor prism $P_*$.} We show that there exists an interval $I$ of length $1/M$ such that the unit-volume prism $P_*:=R_*\times I$ satisfies
+\begin{equation}\label{eq:prism-approx}
+|E\triangle P_*|\le\frac{16\,V}{M}.
+\end{equation}
+If $\sigma\ge M/8$, then \eqref{eq:prism-approx} is immediate because $|E\triangle P_*|\le2\le16\sigma/M$ for every interval $I$ of length $1/M$. Assume therefore that $\sigma<M/8$, and let $J$ be the smallest interval containing $\{y:p(y)>3M/4\}$, see Figure \ref{fig:anchor-hull}. Since this set contains the layer of $R_*$, the interval $J$ has positive length. Let $a<b$ be two points of $\{p>3M/4\}$ that are not layer boundaries, and denote by $R_y$ the section of $E$ at height $y$. Since $|R_a\cup R_b|\le|\calU|\le M+\sigma$,
+\[
+|R_a\cap R_b|\ge p(a)+p(b)-|\calU|>\frac M2-\sigma .
+\]
+By \eqref{eq:controls}, outside a set of measure at most $\sigma$, every point $x\in R_a\cap R_b$ has a single occupied run of layers, and its fiber contains $(a,b)$ up to layer boundaries. Therefore $p(y)\ge M/2-2\sigma$ for every $y\in(a,b)$ that is not a layer boundary. Letting $a$ and $b$ approach the endpoints of $J$, we obtain
+\begin{equation}\label{eq:hull}
+p(y)\ge\frac M2-2\sigma\ge\frac M4\qquad\text{for almost every } y\in J .
+\end{equation}
+Since $p\le3M/4$ outside $J$, from \eqref{eq:p-int} and \eqref{eq:hull} we get
+\begin{equation}\label{eq:J}
+|J|\le\frac4M,\qquad \int_{\R\setminus J}p\,dy\le\frac{4\eta}{M},\qquad \int_J(M-p)\,dy\le\frac{4\eta}{M}.
+\end{equation}
+Moreover, by \eqref{eq:controls}, for almost every $y\in\R$,
+\[
+|R_y\triangle R_*|=M-p(y)+2|R_y\setminus R_*|\le M-p(y)+2\sigma .
+\]
+Integrating in $y$ and using \eqref{eq:J}, we obtain
+\[
+|E\triangle(R_*\times J)|=\int_J|R_y\triangle R_*|\,dy+\int_{\R\setminus J}p\,dy\le\frac{4\eta}{M}+2\sigma|J|+\frac{4\eta}{M}\le\frac{8V}{M}.
+\]
+Let $I$ be the interval of length $1/M$ with the same center as $J$. Since $I$ and $J$ are nested,
+\[
+|(R_*\times J)\triangle(R_*\times I)|=\big|M|J|-1\big|=\big||R_*\times J|-|E|\big|\le|E\triangle(R_*\times J)| ,
+\]
+and \eqref{eq:prism-approx} follows by the triangle inequality.
+
+\emph{Step 2: comparison of the prisms $\Pj_j$ with $P_*$.} For every $j$ with $p_j>0$, we translate $\Pj_j$ vertically so that its interval $[0,1/p_j]$ starts at the left endpoint of $I$. Since $1/p_j\ge1/M=|I|$, the translated interval contains $I$. Moreover, by \eqref{eq:controls} we have $|R_j\cap R_*|\ge p_j-|\calU\setminus R_*|\ge p_j-\sigma$, and therefore
+\[
+|\Pj_j\triangle P_*|=2-2\,\frac{|R_j\cap R_*|}{M}\le\frac{2\,(M-p_j+\sigma)}{M}.
+\]
+By \eqref{eq:lip} we obtain $\alpha_n(P_*)\le\alpha_j+2(M-p_j+\sigma)/M$. Averaging with the weights $\mu_j$ and using the Cauchy--Schwarz inequality, we get
+\[
+\alpha_n(P_*)\le\sum_{p_j>0}\mu_j\alpha_j+\frac{2\,(\eta+\sigma)}{M}\le\sqrt H+\frac{2V}{M}.
+\]
+Combining this bound with \eqref{eq:lip} and \eqref{eq:prism-approx}, we obtain \eqref{eq:glue1}.
+
+\emph{Step 3: proof of \eqref{eq:glue2} and \eqref{eq:glue3}.} Since both $\alpha_n(E)$ and $\sqrt H$ belong to $[0,2]$, by \eqref{eq:glue1} we have
+\[
+\alpha_n^2(E)-H=\big(\alpha_n(E)-\sqrt H\big)\big(\alpha_n(E)+\sqrt H\big)\le4\big(\alpha_n(E)-\sqrt H\big)_+\le\frac{72V}{M},
+\]
+which gives \eqref{eq:glue2}. Inequality \eqref{eq:glue3} follows when $M\ge1/2$.
+\end{proof}
+
+The proof of Lemma~\ref{lem:glue} uses the sections only through the measures of their finite unions and intersections, the fiber identity \eqref{eq:fibers}, and the finiteness of the number of layers. It therefore applies to arbitrary measurable sections of finite measure, with $P_v$ defined by \eqref{eq:Pv}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \begin{scope}[x=2.6cm,y=2.6cm]
+    \node[fig title] at (-0.12,1.46) {(a) Fibers and the anchor prism};
+    \fill[figteal!17] (0,0) rectangle (1,0.4);
+    \fill[figteal!17] (0,0.4) rectangle (0.7,0.8);
+    \fill[figteal!17] (0,0.8) rectangle (0.8,1.2);
+    \draw[fig outline] (0,0)--(1,0)--(1,0.4)--(0.7,0.4)
+      --(0.7,0.8)--(0.8,0.8)--(0.8,1.2)--(0,1.2)--cycle;
+    \draw[figgray!55,dotted] (0,0) rectangle (1,1.2);
+    \draw[fig reference] (0,0.1) rectangle (1,1.1);
+    \draw[figteal,line width=1.25pt] (0.36,0)--(0.36,1.2);
+    \draw[figorange,line width=1.35pt] (0.75,0)--(0.75,0.4);
+    \draw[figorange,line width=1.35pt] (0.75,0.8)--(0.75,1.2);
+    \draw[figorange,densely dotted,line width=0.8pt] (0.75,0.4)--(0.75,0.8);
+    \draw[figteal,line width=1.4pt] (0,0)--(1,0);
+    \node[anchor=north] at (0.5,-0.05) {$R_*=[0,1]$};
+    \draw[decorate,decoration={brace,amplitude=3pt},figgray]
+      (1.1,1.2)--(1.1,0);
+    \node[anchor=west] at (1.17,0.6) {$J$};
+    \draw[decorate,decoration={brace,amplitude=3pt},figgray]
+      (-0.1,0.1)--(-0.1,1.1);
+    \node[anchor=east] at (-0.16,0.6) {$I$};
+    \node[fig note] at (0.53,-0.53)
+      {solid: $E$\qquad dashed: $R_*\times I$\\
+       orange fiber: two components};
+  \end{scope}
+  \begin{scope}[shift={(7.3,0)},x=3.6cm,y=2.6cm]
+    \node[fig title] at (-0.03,1.46) {(b) High sections and their hull};
+    \fill[figteal!15] (0,0)--(0,1)--(0.4,1)--(0.4,0.7)
+      --(0.8,0.7)--(0.8,0.8)--(1.2,0.8)--(1.2,0)--cycle;
+    \fill[figorange!14] (0.4,0.7) rectangle (0.8,1);
+    \fill[figorange!14] (0.8,0.8) rectangle (1.2,1);
+    \draw[figgray!65,densely dashed] (0,1)--(1.25,1);
+    \draw[figpurple,densely dashed] (0,0.75)--(1.25,0.75);
+    \draw[figgray!65,densely dashed] (0,0.25)--(1.25,0.25);
+    \draw[figteal,line width=1pt] (0,1)--(0.4,1)--(0.4,0.7)
+      --(0.8,0.7)--(0.8,0.8)--(1.2,0.8);
+    \draw[fig axis] (0,0)--(1.3,0) node[right] {$y$};
+    \draw[fig axis] (0,0)--(0,1.16) node[above] {$p(y)$};
+    \node[anchor=east,font=\footnotesize] at (-0.03,1) {$M$};
+    \node[anchor=east,font=\footnotesize] at (-0.03,0.75) {$3M/4$};
+    \node[anchor=east,font=\footnotesize] at (-0.03,0.25) {$M/4$};
+    \foreach \x/\val in {0/0,0.4/{2/5},0.8/{4/5},1.2/{6/5}}{
+      \draw[figgray] (\x,-0.02)--(\x,0.02);
+      \node[anchor=north,font=\footnotesize] at (\x,-0.025) {$\val$};
+    }
+    \draw[figpurple,line width=2pt] (0,-0.28)--(0.4,-0.28);
+    \draw[figpurple,line width=2pt] (0.8,-0.28)--(1.2,-0.28);
+    \draw[decorate,decoration={brace,mirror,amplitude=3pt},figgray]
+      (0,-0.36)--(1.2,-0.36);
+    \node[fig note] at (0.6,-0.55)
+      {$J=\operatorname{hull}\{p>3M/4\}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Construction of the anchor prism. In (a), the stack $E$ is teal, $R_*\times J$ is dotted, and $P_*=R_*\times I$ is dashed; the orange fiber has two components. In (b), the function $p(y)$ is teal, the defect $M-p(y)$ is orange, and the high set $\{p>3M/4\}$ is purple. Here the section lengths are $1,7/10,4/5$ and the layer heights $2/5$, so that $M=1$, $\sigma=1/10<M/8$, $\eta=37/250$, $J=(0,6/5)$ and $I=(1/10,11/10)$. Fibers with one essential component crossing the high sections force a lower bound on $p$ throughout their interval hull $J$. The interval $I$ is then chosen so that $P_*$ has volume one. Intervals are used for visibility only: the gluing lemma permits arbitrary measurable sections.}
+\label{fig:anchor-hull}
+\end{figure}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+In this section we prove Theorem~\ref{thm:main}. Throughout the section we set $C:=72$. We begin with the prism estimate, which is the only step where the dimensional constant is updated.
+
+\begin{lemma}\label{lem:prism}
+Let $m\ge2$ and assume that every finite union of boxes $F\subset\R^m$ with $|F|=1$ satisfies
+\begin{equation}\label{eq:hyp}
+\alpha_m^2(F)\le C\,m\,D_m(F).
+\end{equation}
+Let $R\subset\R^m$ be a finite union of boxes with $|R|=p>0$ and let $\Pj:=R\times[0,1/p]$. Then
+\begin{equation}\label{eq:prism-concl}
+\alpha_{m+1}^2(\Pj)\le C\,(m+1)\,D_{m+1}(\Pj).
+\end{equation}
+Moreover, \eqref{eq:prism-concl} holds for $m=1$ without assuming \eqref{eq:hyp}.
+\end{lemma}
+
+\begin{proof}
+Let $F:=p^{-1/m}R$, so that $|F|=1$, and set $a:=\alpha_m(F)$. As in the proof of Lemma~\ref{lem:dec}, we have $P_{m+1}(\Pj)=P_m(R)/p+p$. Since $P_m(R)=p^{(m-1)/m}P_m(F)$, we obtain
+\begin{equation}\label{eq:prism-def}
+D_{m+1}(\Pj)=\frac{P_m(R)}{p}+p-m-1=p^{-1/m}D_m(F)+g_m(p).
+\end{equation}
+We next estimate $\alpha_{m+1}(\Pj)$. For every $x\in\R^m$, the box $B_x:=(x+p^{1/m}Q_m)\times[0,1/p]$ has unit volume and satisfies
+\[
+|\Pj\triangle B_x|=p^{-1}|R\triangle(x+p^{1/m}Q_m)|=|F\triangle(p^{-1/m}x+Q_m)|,
+\]
+so that $\inf_x|\Pj\triangle B_x|=a$. On the other hand, $B_x$ has $m$ sides of length $p^{1/m}$ and one side of length $1/p$. Thus its largest intersection with a translate of $Q_{m+1}$ has measure $\min\{p,p^{-1}\}$, and $\alpha_{m+1}(B_x)=\beta(p)$. 
+By the triangle inequality, see Figure \ref{fig:prism-errors}, we obtain
+\begin{equation}\label{eq:prism-asym}
+\alpha_{m+1}(\Pj)\le a+\beta(p).
+\end{equation}
+
+Assume first $m\ge2$ and $p\in[1/2,2]$. By the Cauchy--Schwarz inequality, \eqref{eq:hyp}, \eqref{eq:beta-global} and \eqref{eq:prism-def}, we have
+\begin{equation}\label{eq:prism-CS}
+\begin{split}
+\alpha_{m+1}^2(\Pj)&\le\big(Cm\,p^{1/m}+8\big)\Big(\frac{a^2}{Cm\,p^{1/m}}+\frac{\beta^2(p)}{8}\Big)\\
+&\le\big(Cm\,2^{1/m}+8\big)\big(p^{-1/m}D_m(F)+g_m(p)\big)\le C(m+1)\,D_{m+1}(\Pj),
+\end{split}
+\end{equation}
+where the last inequality follows from \eqref{eq:margin} and $C(3-2\sqrt2)>8$.
+
+If $p\notin[1/2,2]$, then \eqref{eq:prism-def}, Lemma~\ref{lem:classical} and \eqref{eq:g-out} give $D_{m+1}(\Pj)\ge c_0$. Since $\alpha_{m+1}^2(\Pj)\le4\le C(m+1)c_0$, we obtain \eqref{eq:prism-concl}.
+
+Finally, let $m=1$. If $F\subset\R$ is a finite union of intervals with $|F|=1$, then $P_1(F)$ is the number of its essential interval components. If $F$ agrees with an interval up to a null set, then $\alpha_1(F)=0$. Otherwise $D_1(F)\ge1$. Thus in both cases
+\begin{equation}\label{eq:dim1}
+\alpha_1^2(F)\le4\,D_1(F).
+\end{equation}
+If $p\in[1/2,2]$, we repeat \eqref{eq:prism-CS}, using \eqref{eq:dim1} in place of \eqref{eq:hyp}, that is, with $4$ in place of $Cm$, obtaining the factor $4p+8\le16\le2C$. The case $p\notin[1/2,2]$ is treated as before.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.45cm,font=\small]
+  \node[fig title] at (-0.02,1.53) {(a) Base-shape error};
+  \node[fig title] at (3.55,1.53) {(b) Aspect-ratio error};
+  \node[fig title] at (7.02,1.53) {(c) Unit cube};
+  % First comparison: a disconnected prism and its comparison box.
+  \fill[figteal!18] (0,0) rectangle (1,0.666667);
+  \fill[figpurple!25] (1,0) rectangle (1.5,0.666667);
+  \fill[figorange!28] (2,0) rectangle (2.5,0.666667);
+  \draw[fig outline] (0,0) rectangle (1,0.666667);
+  \draw[fig outline] (2,0) rectangle (2.5,0.666667);
+  \draw[fig reference] (0,0) rectangle (1.5,0.666667);
+  \node[anchor=south] at (0.5,0.73) {$\mathcal P$};
+  \node[anchor=south] at (1.42,0.73) {$B$};
+  \node[fig note] at (1.25,-0.38) {$|\mathcal P\triangle B|=a$\\$a=\alpha_m(p^{-1/m}R)$};
+  \draw[-{Latex[length=2mm]},figgray] (2.78,0.48)--(3.25,0.48);
+  % Second comparison: the same box and an aligned unit square.
+  \begin{scope}[shift={(3.65,0)}]
+    \fill[figteal!18] (0,0) rectangle (1,0.666667);
+    \fill[figorange!28] (1,0) rectangle (1.5,0.666667);
+    \fill[figpurple!25] (0,0.666667) rectangle (1,1);
+    \draw[fig outline] (0,0) rectangle (1.5,0.666667);
+    \draw[fig reference] (0,0) rectangle (1,1);
+    \node[anchor=west] at (1.57,0.34) {$B$};
+    \node[anchor=south] at (0.5,1.04) {$z+Q_{m+1}$};
+    \node[fig note] at (0.95,-0.38) {$|B\triangle(z+Q_{m+1})|=\beta(p)$\\$\beta(p)=2(1-\min\{p,p^{-1}\})$};
+  \end{scope}
+  \draw[-{Latex[length=2mm]},figgray] (6.12,0.48)--(6.65,0.48);
+  \fill[figteal!18] (7.05,0) rectangle (8.05,1);
+  \draw[fig outline] (7.05,0) rectangle (8.05,1);
+  \node[fig note] at (7.55,-0.38) {$\alpha_{m+1}(\mathcal P)$\\$\le a+\beta(p)$};
+\end{tikzpicture}
+\caption{The two errors in the prism comparison. Here $R=[0,1]\cup[2,5/2]$ and $\Pj=R\times[0,2/3]$. Panel (a) compares $\Pj$ with $B=[0,3/2]\times[0,2/3]$, isolating the error in the shape of the base. Panel (b) compares $B$ with the reference square $z+Q_2=[0,1]^2$, shown in (c), isolating the error in the aspect ratio. Orange and purple mark the two parts of each symmetric difference. Together the comparisons yield the triangle inequality \eqref{eq:prism-asym}.}
+\label{fig:prism-errors}
+\end{figure}
+
+By combining Lemma~\ref{lem:dec}, Lemma~\ref{lem:glue} and Lemma~\ref{lem:prism}, we now prove Theorem~\ref{thm:main} for finite unions of boxes.
+
+\begin{proposition}\label{prop:boxes}
+For every $n\ge2$ and every finite union of boxes $E\subset\R^n$ with $|E|=1$,
+\begin{equation}\label{eq:boxes}
+\alpha_n^2(E)\le C\,n\,D_n(E).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We argue by induction on $n$. Let $E$ be as in \eqref{eq:stack}, with $m=n-1$. Note that when $n=2$ the sections $R_j$ are finite unions of intervals, so Lemma~\ref{lem:prism} applies without any inductive assumption.
+
+If $M\notin[1/2,2]$, then by Lemma~\ref{lem:classical} and Lemma~\ref{lem:scalar} we have $D_n(E)\ge g_m(M)\ge c_0$. Since $\alpha_n^2(E)\le4\le Cnc_0$, \eqref{eq:boxes} holds.
+
+Assume now that $M\in[1/2,2]$. Applying Lemma~\ref{lem:prism} to every section with $p_j>0$, and using the inductive hypothesis when $m\ge2$, we get
+\[
+H=\sum_{p_j>0}\mu_j\alpha_j^2\le C\,n\sum_{p_j>0}\mu_jD_n(\Pj_j).
+\]
+Since $M\ge1/2$ and $144\le Cn$, by Lemma~\ref{lem:glue} and Lemma~\ref{lem:dec} we obtain
+\[
+\alpha_n^2(E)\le H+144\,V\le C\,n\sum_{p_j>0}\mu_jD_n(\Pj_j)+C\,n\,V=C\,n\,D_n(E),
+\]
+and \eqref{eq:boxes} follows.
+\end{proof}
+
+To pass from finite unions of boxes to general sets of finite perimeter, we use the following approximation lemma.
+
+\begin{lemma}\label{lem:approx}
+Let $E\subset\R^n$ be a set of finite perimeter with $|E|<\infty$. Then there exists a sequence of finite unions of cubes $E_k\subset\R^n$ such that
+\begin{equation}\label{eq:strict}
+\lim_{k\to\infty}|E_k\triangle E|=0,\qquad \lim_{k\to\infty}P_n(E_k)=P_n(E).
+\end{equation}
+Moreover, if $|E|=1$, then the sets $E_k$ can be chosen with $|E_k|=1$.
+\end{lemma}
+
+\begin{proof}
+For every $h>0$, let $f_h$ be the function that equals the average of $\chi_E$ on each half-open cube of the grid $h\big([0,1)^n+\mathbb Z^n\big)$. Then $0\le f_h\le1$ and $f_h\to\chi_E$ in $L^1(\R^n)$ as $h\to0$. Since translation by $he_i$ maps the grid onto itself, it commutes with the averaging operator, which is a contraction in $L^1(\R^n)$. Consequently,
+\begin{equation}\label{eq:shift}
+\|f_h(\cdot+he_i)-f_h\|_{L^1}\le\|\chi_E(\cdot+he_i)-\chi_E\|_{L^1}\le h\,|D_i\chi_E|(\R^n).
+\end{equation}
+For every $\theta\in(0,1)$, set $E_{h,\theta}:=\{f_h>\theta\}$. Since every grid cube contained in $E_{h,\theta}$ contains more than $\theta h^n$ of the mass of $E$, the set $E_{h,\theta}$ is a finite union of cubes. Moreover, for every finite union $G$ of grid cubes,
+\[
+P_n(G)=\frac1{2h}\sum_{i=1}^n\|\chi_G(\cdot+he_i)-\chi_G\|_{L^1},
+\]
+because $\|\chi_G(\cdot+he_i)-\chi_G\|_{L^1}$ equals $h$ times the area of the faces of $G$ orthogonal to $e_i$. Integrating in $\theta$ and using the layer-cake formula together with \eqref{eq:shift}, we obtain
+\begin{align}
+\int_0^1|E_{h,\theta}\triangle E|\,d\theta&=\|f_h-\chi_E\|_{L^1}=:\tau_h\to0,\label{eq:avg-err}\\
+\int_0^1P_n(E_{h,\theta})\,d\theta&=\frac1{2h}\sum_{i=1}^n\|f_h(\cdot+he_i)-f_h\|_{L^1}\le P_n(E).\label{eq:avg-per}
+\end{align}
+Choose $\lambda_h\to\infty$ with $\lambda_h\tau_h\to0$, and select $\theta_h\in(0,1)$ such that the value of $P_n(E_{h,\theta})+\lambda_h|E_{h,\theta}\triangle E|$ at $\theta=\theta_h$ does not exceed its average over $(0,1)$. By \eqref{eq:avg-err} and \eqref{eq:avg-per} we get
+\[
+|E_{h,\theta_h}\triangle E|\le\frac{P_n(E)+\lambda_h\tau_h}{\lambda_h}\to0,\qquad
+\limsup_{h\to0}P_n(E_{h,\theta_h})\le P_n(E).
+\]
+By the lower semicontinuity of $|D_i\,\cdot\,|(\R^n)$ with respect to $L^1$ convergence, we obtain \eqref{eq:strict} along any sequence $h_k\to0$.
+
+If $|E|=1$, the approximants have positive measure for small $h$. Dilating $E_{h,\theta_h}$ by the factor $|E_{h,\theta_h}|^{-1/n}$ gives volume one and preserves the perimeter convergence, since these factors tend to one. Continuity of dilations in $L^1$, together with the triangle inequality, preserves the $L^1$ convergence as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $E\subset\R^n$ be a set of finite perimeter with $|E|=1$, and let $E_k$ be the sequence of finite unions of cubes given by Lemma~\ref{lem:approx}, with $|E_k|=1$. Proposition~\ref{prop:boxes} gives $\alpha_n^2(E_k)\le72\,n\,D_n(E_k)$ for every $k$. By \eqref{eq:lip} and \eqref{eq:strict}, $\alpha_n(E_k)\to\alpha_n(E)$ and $D_n(E_k)\to D_n(E)$, proving \eqref{eq:main}.
+
+To prove the upper bound on the constant, let $n$ be even, let $\varepsilon>0$, and let $R_\varepsilon$ be the centered box with $n/2$ sides of length $e^{\varepsilon}$ and $n/2$ sides of length $e^{-\varepsilon}$. Then $|R_\varepsilon|=1$. Since the perimeter of a unit-volume box with sides $\ell_1,\dots,\ell_n$ is $\sum_i1/\ell_i$, we have
+\[
+P_n(R_\varepsilon)-n=\frac n2\big(e^{\varepsilon}+e^{-\varepsilon}\big)-n=n(\cosh\varepsilon-1).
+\]
+On the other hand, the largest intersection of $R_\varepsilon$ with a translate of $Q_n$ has measure $e^{-n\varepsilon/2}$. Therefore
+\[
+\alpha_n(R_\varepsilon)=2\big(1-e^{-n\varepsilon/2}\big),\qquad
+\lim_{\varepsilon\downarrow0}\frac{\alpha_n^2(R_\varepsilon)}{P_n(R_\varepsilon)-n}=\lim_{\varepsilon\downarrow0}\frac{4\big(1-e^{-n\varepsilon/2}\big)^2}{n(\cosh\varepsilon-1)}=2n,
+\]
+so the constant in \eqref{eq:main} cannot exceed $1/(2n)$.
+
+Similarly, for odd $n=2k+1$, let $R_\varepsilon$ have $k$ sides of length $e^{(k+1)\varepsilon}$ and $k+1$ sides of length $e^{-k\varepsilon}$. Again $|R_\varepsilon|=1$, and the perimeter and overlap formulas give
+\begin{align*}
+P_n(R_\varepsilon)-n
+&=k e^{-(k+1)\varepsilon}+(k+1)e^{k\varepsilon}-(2k+1)\\
+&=\frac{k(k+1)(2k+1)}{2}\,\varepsilon^2+O(\varepsilon^3),\\
+\alpha_n(R_\varepsilon)&=2\big(1-e^{-k(k+1)\varepsilon}\big).
+\end{align*}
+Consequently,
+\[
+\lim_{\varepsilon\downarrow0}\frac{\alpha_n^2(R_\varepsilon)}{P_n(R_\varepsilon)-n}
+=\frac{8k(k+1)}{2k+1}=\frac{2(n^2-1)}{n},
+\]
+and the constant in \eqref{eq:main} is at most $n/(8\lfloor n^2/4\rfloor)$.
+\end{proof}
+
+\begin{remark}
+The constant $C$ enters the proof of Proposition~\ref{prop:boxes} only through the four inequalities
+\[
+C(3-2\sqrt2)\ge8,\qquad 16\le2C,\qquad 144\le Cn,\qquad 4\le Cnc_0.
+\]
+The first two arise in Lemma~\ref{lem:prism}, the third in the gluing step of Proposition~\ref{prop:boxes}, and the fourth when $M$ or $p$ lies outside $[1/2,2]$. Since $3-2\sqrt2>0.17$, $c_0\ge1/6$ and $n\ge2$, all four inequalities hold for $C=72$, where the active constraint is $144\le Cn$ at $n=2$.
+\end{remark}
+
+
+\section{Euclidean concentration}\label{sec:conc}
+
+We express the union estimate from the proof of \cite[Lemma~4]{BJ} in terms of the volume radius.
+
+\begin{lemma}\label{lem:exterior}
+Let $E\subset\R^n$ be measurable with $|E|=1$. For $\rho>0$, set $F:=E+\rho Q_n$ and suppose that $a:=|F|^{1/n}<\infty$. Then
+\begin{equation}\label{eq:union-radius}
+a\Big(1+\frac{\alpha_n(a^{-1}F)}2\Big)^{1/n}
+\ge \rho+\Big(1+\frac{\alpha_n(E)}2\Big)^{1/n}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Brunn--Minkowski, $a\ge1+\rho$. Hence, for every $x\in\R^n$,
+\[
+(E\cup(x+Q_n))+\rho Q_n
+=F\cup(x+(1+\rho)Q_n)\subset F\cup(x+aQ_n).
+\]
+Brunn--Minkowski gives $|F\cup(x+aQ_n)|^{1/n}\ge |E\cup(x+Q_n)|^{1/n}+\rho$.
+For sets $G,B$ of equal finite measure, $|G\cup B|=|G|+\tfrac12|G\triangle B|$. Taking the infimum over $x$ and scaling $F$ by $a^{-1}$ yields \eqref{eq:union-radius}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:BM}]
+Write $\alpha:=\alpha_n(E)$ and $\kappa:=1/(72\,n^2)$. Fix $r>0$, put $E_0:=E$ and $E_\rho:=E+\rho Q_n$ for $0<\rho\le r$, and assume $|E_r|<\infty$ since the case of infinite volume is immediate. Define
+\[
+a_\rho:=|E_\rho|^{1/n},\qquad h_\rho:=a_\rho-1-\rho,\qquad
+\alpha_\rho:=\alpha_n(a_\rho^{-1}E_\rho).
+\]
+For $t=r/(1+r)$ the left-hand side of \eqref{eq:BM} is $(1-t)h_r$. Thus it suffices to show that
+\begin{equation}\label{eq:radius-goal}
+h_r\ge \frac{\kappa\alpha^2}{16}\,\frac{r}{1+r}.
+\end{equation}
+
+For $0\le u<v\le r$, the identity $E_v=E_u+(v-u)Q_n$ and Brunn--Minkowski give $a_v\ge a_u+v-u$. Thus $h_\rho$ is nondecreasing and $h_0=0$.
+
+Fix a differentiability point $\rho\in(0,r)$ of $a$. For every $X\in C_c^1(\R^n;\R^n)$ with values in $Q_n$, the map $\Phi_s(x):=x+sX(x)$ is injective for all sufficiently small $s>0$ and sends $E_\rho$ into $E_{\rho+s}$. By change of variables,
+\[
+a_{\rho+s}^n\ge|\Phi_s(E_\rho)|=a_\rho^n+s\int_{E_\rho}\operatorname{div}X\,dx+O_X(s^2).
+\]
+Passing to the right derivative, we obtain $n a_\rho^{n-1}a_\rho'\ge\int_{E_\rho}\operatorname{div}X\,dx$. The constraint $X(x)\in Q_n$ reads $|X_i|<1/2$ for every $i$, so the components of $X$ can be chosen independently, and the supremum over $X$ of the right-hand side is
+\[
+\frac12\sum_{i=1}^n\sup\Big\{\int_{E_\rho}\partial_i\varphi\,dx:\ \varphi\in C_c^1(\R^n),\ |\varphi|\le1\Big\}.
+\]
+Since $a_\rho'<\infty$, each of these suprema is finite. Hence $E_\rho$ has finite perimeter, the $i$-th supremum equals $|D_i\chi_{E_\rho}|(\R^n)$, and $n a_\rho^{n-1}a_\rho'\ge P_n(E_\rho)$ by \eqref{eq:P}. Since almost every $\rho\in(0,r)$ is a differentiability point of $a$, at these radii Theorem~\ref{thm:main} in the form \eqref{eq:main-scaled} gives
+\begin{equation}\label{eq:radius-growth}
+h_\rho'\ge\frac{P_n(E_\rho)}{n a_\rho^{n-1}}-1\ge\kappa\alpha_\rho^2.
+\end{equation}
+
+Set $\delta:=(1+\alpha/2)^{1/n}-1$. Since $1-q^n\le n(1-q)$ for $0\le q\le1$ and $\alpha\le2$, we have
+\begin{equation}\label{eq:delta-alpha}
+\frac{n\delta}{1+\delta}\ge 1-(1+\delta)^{-n}
+=\frac{\alpha}{2+\alpha}\ge\frac{\alpha}{4}.
+\end{equation}
+If $h_r\ge\delta/2$, then $h_r\ge\alpha/(8n)\ge\kappa\alpha^2/16$, which proves \eqref{eq:radius-goal}.
+Otherwise $h_\rho\le h_r<\delta/2$ and $a_\rho\le(1+\rho)(1+\delta)$ for $0<\rho\le r$. By Lemma~\ref{lem:exterior} and $(1+s)^{1/n}\le1+s/n$ for $s\ge0$,
+\[
+1+\rho+\delta\le a_\rho\Big(1+\frac{\alpha_\rho}{2n}\Big),
+\qquad
+\alpha_\rho\ge\frac{2n(\delta-h_\rho)}{a_\rho}
+\ge\frac{\alpha}{4(1+\rho)},
+\]
+where the last inequality follows from \eqref{eq:delta-alpha}. Since $h$ is nondecreasing, its increment dominates the integral of its derivative even if $h_{0+}>0$. Thus \eqref{eq:radius-growth} gives
+\[
+h_r\ge\int_0^r h_\rho'\,d\rho
+\ge\frac{\kappa\alpha^2}{16}\int_0^r\frac{d\rho}{(1+\rho)^2}
+=\frac{\kappa\alpha^2}{16}\,\frac{r}{1+r}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The argument transfers any admissible coefficient $\kappa$ of $A_{Q_n}(E)^2$ in \eqref{eq:main-scaled} to the coefficient $\kappa/16$ of $t(1-t)\alpha_n^2(E)$ in \eqref{eq:BM}. The case $h_r\ge\delta/2$ uses $\kappa\le 1/n$, which holds since Theorem~\ref{thm:main} gives $\kappa\le 1/(8\lfloor n^2/4\rfloor)$.
+Conversely, a bound of the form \eqref{eq:conc} at small radii, namely $|E+rQ_n|-(1+r)^n\ge c_n r\,\alpha_n^2(E)$ for all sufficiently small $r>0$, implies $P_n(E)-n\ge c_n\alpha_n^2(E)$ for bounded open sets $E$ of unit volume with Lipschitz boundary. Indeed, the anisotropic Minkowski-content identity gives
+\[
+P_n(E)=\lim_{r\downarrow0}\frac{|E+rQ_n|-|E|}{r}.
+\]
+Bounded Lipschitz domains satisfy the classical outer Minkowski-content identity, and \cite[Theorem~3.4 and Remark~3.6]{CLL} transfers it to the closed cube $\overline{Q_n}$. The limit is the same for the open cube, since $E+rQ_n\subset E+r\overline{Q_n}\subset E+r'Q_n$ whenever $0<r<r'$. For general sets of finite perimeter, this passage requires regular approximants because null modifications can change $|E+rQ_n|$.
+\end{remark}
+
+\begin{remark}\label{rem:BMconj}
+In this remark, following \cite{FMPconvex,Har}, the letters $\beta$ and $\sigma$ denote a Brunn--Minkowski deficit and a volume ratio; they are unrelated to the function $\beta$ in \eqref{eq:g} and to the quantity $\sigma$ in \eqref{eq:sigma-eta}. Moreover, contrary to \eqref{eq:FMP}, here $K$ denotes the arbitrary summand and $L$ the convex one. Let $0<t<1$, $K:=(1-t)E$ and $L:=tQ_n$, so that $|K|^{1/n}+|L|^{1/n}=1$. Write
+\[
+\beta(K,L):=|K+L|^{1/n}-1,\qquad
+\sigma(K,L):=\frac{|K|}{|L|}.
+\]
+Then the relative asymmetry $A(K,L)$, which is $A_L(K)$ in the notation of \eqref{eq:FMP}, equals $\alpha_n(E)$, and $s:=\sigma(K,L)^{1/n}=(1-t)/t$. Since $t(1-t)=s/(1+s)^2\ge\tfrac14\min\{s,s^{-1}\}$, \eqref{eq:BM} gives
+\[
+\beta(K,L)\ge\frac{A(K,L)^2}{1152\,n^2}\,\frac{s}{(1+s)^2}
+\ge\frac{A(K,L)^2}{4608\,n^2\,\max\{\sigma(K,L),\sigma(K,L)^{-1}\}^{1/n}}.
+\]
+By homogeneity, this gives the form of \cite[Theorem~1.3]{Har} with the conjectured order $n^2$ for any cube and any measurable summand of finite positive measure.
+\end{remark}
+
+\section*{Origin of the results and use of artificial intelligence}
+
+This project began several years ago, after Vesa Julin and I completed
+our work on quantitative concentration \cite{BJ}. Motivated by the
+dimension-free Gaussian estimate in \cite{BBJ}, I wanted to understand
+the optimal dimensional dependence of quantitative isoperimetric
+estimates in Euclidean space. My idea was to make the Hadwiger--Ohmann
+proof of the Brunn--Minkowski inequality quantitative.
+The product structure of the cube made its anisotropic perimeter a
+natural choice. I returned to the problem several times over the years,
+but the gluing estimates I obtained introduced a multiplicative loss
+at each step of the induction on the dimension.
+
+When I took up the problem again in September~2026, ChatGPT~6 Astra
+provided the decisive argument in Lemma~\ref{lem:glue} that yields coefficient
+one in front of the weighted average of the squared asymmetries of the
+prisms. This allowed me to close the induction with the required
+dimensional dependence and complete the proof. I also used ChatGPT~6 Astra
+to track the constants in the remaining estimates and Claude Fable~5.2
+to improve the exposition.
+
+\section*{Acknowledgments}
+
+This work was supported in part by a grant of access to OpenAI models
+through the ChatGPT for Academic Researchers program.
+
+\begin{thebibliography}{99}
+
+\bibitem{BBJ}
+M.~Barchiesi, A.~Brancolini, and V.~Julin. Sharp dimension free quantitative estimates for the Gaussian isoperimetric inequality.
+\emph{Ann. Probab.}, 45, 668--697 (2017).
+%\url{https://doi.org/10.1214/15-AOP1072}.
+
+\bibitem{BJ} M. Barchiesi \& V. Julin. Robustness of the Gaussian concentration inequality and the Brunn-Minkowski inequality. \emph{Calc. Var. Partial Differential Equations}, 56, Art. 80 (2017).
+
+\bibitem{CLL} A. Chambolle, S. Lisini \& L. Lussardi. A remark on the anisotropic outer Minkowski content. \emph{Adv. Calc. Var.}, 7(2), 241--266 (2014). %
+
+\bibitem{FMPconvex} A. Figalli, F. Maggi \& A. Pratelli. A refined Brunn-Minkowski inequality for convex sets. \emph{Ann. Inst. H. Poincar\'e Anal. Non Lin\'eaire}, 26, 2511--2519 (2009).
+
+\bibitem{FMP} A. Figalli, F. Maggi \& A. Pratelli. A mass transportation approach to quantitative isoperimetric inequalities. \emph{Invent. Math.}, 182, 167--211 (2010).
+
+\bibitem{FvHT1} A. Figalli, P. van Hintum \& M. Tiba. Sharp quantitative stability of the Brunn-Minkowski inequality. Preprint (2023), \url{https://arxiv.org/abs/2310.20643}
+
+\bibitem{FvHT2} A. Figalli, P. van Hintum \& M. Tiba. Sharp stability of the Brunn-Minkowski inequality via optimal mass transportation. Preprint (2024), \url{https://arxiv.org/abs/2407.10932}
+
+\bibitem{Fuglede} B. Fuglede. Stability in the isoperimetric problem for convex or nearly spherical domains in $\R^n$. \emph{Trans. Amer. Math. Soc.}, 314(2), 619--638 (1989).
+
+\bibitem{FuMP} N. Fusco, F. Maggi \& A. Pratelli. The sharp quantitative isoperimetric inequality. \emph{Ann. of Math.}, 168, 941--980 (2008).
+
+\bibitem{Gardner} R. J. Gardner. The Brunn-Minkowski inequality. \emph{Bull. Amer. Math. Soc. (N.S.)}, 39, 355--405 (2002).
+
+\bibitem{Gori} M. Gori. On Quantitative Stability for the Isoperimetric Inequality. Master's thesis, Universit\`a degli Studi di Pisa, academic year 2025--2026.
+
+\bibitem{Har} D. Harutyunyan. Quantitative anisotropic isoperimetric and Brunn-Minkowski inequalities for convex sets with improved defect estimates. \emph{ESAIM Control Optim. Calc. Var.}, 24, 479--494 (2018).
+
+\bibitem{KM} A. V. Kolesnikov \& E. Milman. Local $L^p$-Brunn-Minkowski inequalities for $p<1$. \emph{Mem. Amer. Math. Soc.}, 277, no.~1360 (2022). 
+
+\bibitem{Maggi} F. Maggi. Sets of finite perimeter and geometric variational problems. An introduction to geometric measure theory. Cambridge Studies in Advanced Mathematics, 135. Cambridge University Press, Cambridge (2012).
+
+\bibitem{Segal} A. Segal. Remark on stability of Brunn-Minkowski and isoperimetric inequalities for convex bodies. In \emph{Geometric aspects of functional analysis}, Lecture Notes in Math. 2050, Springer, Heidelberg (2012), 381--391.
+
+\end{thebibliography}
+
+
+\end{document}

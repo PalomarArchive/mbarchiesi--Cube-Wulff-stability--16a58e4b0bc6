@@ -1,0 +1,27 @@
+Quantitative stability of the cube Wulff inequality: Lean formalization
+Copyright 2026 Marco Barchiesi
+
+Licensed under the Apache License, Version 2.0; see the file LICENSE.
+
+Third-party material
+--------------------
+
+1. The six modules in v1/lean/CubeWulff/PrekopaLeindler/ and the six modules in
+   v2/lean/CubeWulffV2/PrekopaLeindler/ are adapted from
+   PDEFoundation/FunctionalInequalities/PrekopaLeindler/ in
+   EllipticRegularityLean by Scott Armstrong, Tuomo Kuusi and Amélie Loher,
+   https://github.com/scottnarmstrong/EllipticRegularityLean
+   revision 1e29da02bcc6e3c2359a5b8e0559e76d02ec4002, Apache License 2.0.
+   Each adapted file states its origin and the changes made in its header.
+
+   v1/lean/CubeWulff/CubeBrunnMinkowski.lean and
+   v2/lean/CubeWulffV2/CubeBrunnMinkowski.lean adapt the scaling identity and the
+   positive-volume argument of
+   PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean in the same
+   repository and revision.
+
+2. The files scripts/check-lean-sources.py, scripts/validate-formalization.rb
+   and scripts/verify-comparator.sh of each Lean package (v1/lean, v2/lean), and the
+   continuous-integration workflow, are based on the Palomar submission
+   template,
+   https://github.com/PalomarRegistry/PalomarTemplate, Apache License 2.0.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CubeWulffV2Challenge.mainLowerBound",
+    "CubeWulffV2Challenge.mainLowerBoundSharp",
+    "CubeWulffV2Challenge.smallAsymmetry",
+    "CubeWulffV2Challenge.mainSharpness",
+    "CubeWulffV2Challenge.theoremOne"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

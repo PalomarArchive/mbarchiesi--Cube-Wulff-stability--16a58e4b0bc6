@@ -23,8 +23,8 @@ project:
     proved assuming the cube case of Barchiesi–Julin's Lemma 3. Theorem 3 of
     the appendix (Wulff shapes K = K_1 x ... x K_m that are products of convex
     sets of dimension d) is proved with a distributional anisotropic
-    perimeter: P_K(E) - N >= c_d A_K(E)^2 / N with N = dm, and the order N^-2
-    is optimal for even m. For d >= 2 it takes the quantitative Wulff
+    perimeter: P_K(E)/N - 1 >= (c_d / N^2) A_K(E)^2 with N = dm, and the order
+    N^-2 is optimal for even m. For d >= 2 it takes the quantitative Wulff
     inequality of Figalli–Maggi–Pratelli in dimension d as a hypothesis; for
     d = 1 it is unconditional.
   authors:

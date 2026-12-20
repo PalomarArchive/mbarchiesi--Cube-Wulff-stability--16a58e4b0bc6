@@ -55,7 +55,7 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ matrix.project }}
           build: true
@@ -85,7 +85,7 @@ jobs:
           persist-credentials: false
       - name: Check Lean source requirements before builds
         run: python3 scripts/check-lean-sources.py
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: ${{ matrix.project }}
           build: false
